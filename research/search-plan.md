@@ -1,0 +1,7 @@
+# Shortest words by signature
+
+Internal prospective record, 22 December 2026. Recorded after the proof of the common length theorem, before running the breadth-first search in this project. This is a new extension question. It has no claimed external open-problem status.
+
+Does the cut construction in Census.construction have minimum full-alphabet length for *each* pair (a,q)? For n from 2 through 7, compare the constructive agent with an exact shortest-path agent on states (transformation, alphabet seen). Keep the first discovered word per rank and cycle profile. Use all letters in increasing order for breadth-first ties. A third agent identifies a strict improvement, if any, minimizing (n,r,a,q), and checks the alternative by direct iteration. If no counterexample appears, preserve a bounded result and seek a proof. If one appears, produce a Lean certificate refuting the universal claim, without extrapolating finite optimality. Use the records to seek and check a further generalization. Keep later exploration distinct.
+
+For the separate reconstruction experiment, recover a cut rule from small ranks using the grammar disclosed in code. The construction was already known when this test was designed. Training will use r ≤ 6 at n=r+1, with evaluation for 7 ≤ r ≤ 32 and n=r+1,r+3. Keep all tied hypotheses in the log. This tests proposal and certificate transport, not independent discovery.
