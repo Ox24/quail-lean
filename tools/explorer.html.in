@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Which profiles are attainable? · Witness Census</title>
+<title>Three proof experiments · Witness Census</title>
 <style>
 :root{--ink:#172e35;--soft:#516465;--rule:#c9d3cd;--bg:#fcfbf7;--green:#00675e;--accent:#b7461b;--side:#f0f3ed}
 *{box-sizing:border-box}
@@ -55,12 +55,17 @@ details code{display:block;padding:9px 10px;background:#fcfcfa;margin-top:7px}
 footer{padding-top:16px;font-size:12px;flex-wrap:wrap}a{color:var(--green)}
 @media(max-width:900px){.work{grid-template-columns:1.22fr 1fr;gap:3%}.metrics{flex-wrap:wrap}.metric{font-size:13px}.controls{grid-template-columns:120px 1fr}.controls #presets{grid-column:1/3}.plotnote{font-size:13px}}
 @media(max-width:740px){main{width:92%}.work{display:block}.chart{margin-bottom:20px}.controls{gap:9px 12px}aside{padding:18px}.metric strong{font-size:21px}.plotnote{grid-row:1/7;grid-column:6/14;padding:9px}.gridlegend{font-size:12px}.intro{font-size:15px}header{font-size:10px;letter-spacing:1px}button{padding:8px 10px}#matrix{grid-template-columns:22px repeat(12,1fr)}}
+__DEMO_CSS__
 </style>
 </head>
 <body><main>
-<header><span>Witness Census</span><span>17 states &nbsp; / &nbsp; rank 12</span></header>
+<header><span>Witness Census</span><a href="https://ox24.github.io/witness-census/">Read the paper ↗</a></header>
+__DEMO_HTML__
+<section class="demo" id="profiles" hidden>
+<div class="overline" style="margin-top:22px">17 states &nbsp; / &nbsp; rank 12</div>
 <h1>Which profiles are attainable?</h1>
-<p class="intro">Every word must use all 17 letters and leave 12 distinct outputs. Its profile records how many states return at each iterate. Select a point to see a shortest word for that profile.</p>
+<p class="intro">Every word must use all 17 letters and leave 12 distinct outputs. Its profile records how many states return at each iterate. Select a point to see a shortest word. At length 60, three agents found nine of the 15 attainable profiles. The proof identifies the six they missed.</p>
+<p class="profilesIntro"><b>Read the grid.</b> A point at (3, 2) means two cycles of three states each. Six states return every third application of the map. Green circles fit the budget with the first construction. Orange diamonds need a more efficient route. Hollow circles cost too much.</p>
 <details class="intro"><summary>How to read a word and its profile</summary>
 <p>Start with states 0 through 16. Read the letters from left to right. Letter <i>i</i> moves every current value equal to <i>i</i> one step forward, with 16 followed by 0. The whole word defines a map. Applying the map repeatedly gives cycles, all of the same length.</p>
 <p>The cut construction uses a descending block of letters followed by a sweep through the remaining states and then full rotations. The improved construction routes one start per output. A probe asks how many states return to themselves after a chosen number of applications of the map.</p>
@@ -105,8 +110,10 @@ footer{padding-top:16px;font-size:12px;flex-wrap:wrap}a{color:var(--green)}
 </div>
 <section id="probe"><div class="row"><strong class="label">Fixed probes at this budget</strong><span id="indices" class="mono"></span></div>
 <p id="response"></p></section>
-<footer><span>Timur Tasci · Witness Census 1.0.0 · Counts use the exact-length theorem.</span>
-<a href="https://github.com/Ox24/witness-census/tree/v1.0.0">Paper, data and Lean proofs</a></footer>
+<div class="lab" data-lab="profile"></div>
+</section>
+<footer><span>Timur Tasci · Witness Census 1.1.0 · Computations run offline in this page.</span>
+<a href="https://github.com/Ox24/witness-census/tree/v1.1.0">Paper, data and Lean proofs</a></footer>
 </main>
 <script>
 "use strict";
@@ -164,5 +171,6 @@ $("length").addEventListener("input",render);
 $("go").addEventListener("click",()=>setLength(selected.minimum));
 document.querySelectorAll("[data-value]").forEach(b=>b.addEventListener("click",()=>setLength(b.dataset.value)));
 render();
+__DEMO_JS__
 </script>
 </body></html>

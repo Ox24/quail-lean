@@ -1,4 +1,5 @@
-"""Generate a self-contained offline explorer for the 17-state case."""
+"""Generate the three self-contained interactive examples."""
+from itertools import product
 from pathlib import Path
 import json
 import sys
@@ -8,6 +9,9 @@ sys.path.insert(0, str(ROOT))
 from census.domain import Task, balanced, canonical, expand, optimum, spectrum, tasks, verify
 from census.probes import decode, plan
 from census.runtime import pack
+from census.maps import solve_map
+from census.tournament import circle_word
+from tools.check_tournaments import distances, targets, verify as verify_route
 
 
 def model():
@@ -53,11 +57,44 @@ def model():
     return {"profiles": results, "queries": queries}
 
 
+def interactive():
+    plans = json.loads((ROOT / "data/routing.replies.json").read_text(encoding="utf-8"))
+    words = {k: v["word"] for k, v in plans.items()}
+    arcs = [(x, (x+d) % 5) for x in range(5) for d in (1, 2)]
+    minimum = distances(5, arcs)
+    routes = {}
+    for table in targets(5):
+        row = {"best": minimum[table]}
+        for key, chosen in (("local", None), ("worker", words)):
+            result = circle_word(table, chosen)
+            if chosen and result["case"] == "direct":
+                continue
+            verify_route(5, table, result)
+            row[key] = {k: result[k] for k in ("roots", "case", "seeds", "prefix", "suffix")}
+        routes["".join(map(str, table))] = row
+    if len(routes) != 300 or sum(row["best"] == 6 for row in routes.values()) != 50:
+        raise ValueError("Unexpected distance histogram")
+    maps = {}
+    for n in (3, 4):
+        for table in product(range(n), repeat=n):
+            base = solve_map(table)
+            if "obstruction" in base:
+                row = {"error": base["obstruction"]}
+            else:
+                full = solve_map(table, full=True)
+                row = {"any": base["word"], "all": full["word"]}
+            maps["".join(map(str, table))] = row
+    return {"routes": routes, "maps": maps}
+
+
 def page():
     template = (ROOT / "tools/explorer.html.in").read_text(encoding="utf-8")
-    return template.replace("__DATA__", pack(model()).replace("<", "\\u003c"))
+    for suffix in ("html", "css", "js"):
+        content = (ROOT / f"tools/demo.{suffix}").read_text(encoding="utf-8")
+        template = template.replace(f"__DEMO_{suffix.upper()}__", content)
+    return template.replace("__DATA__", pack({**model(), **interactive()}).replace("<", "\\u003c"))
 
 
 if __name__ == "__main__":
     (ROOT / "explorer.html").write_text(page(), encoding="utf-8", newline="\n")
-    print("Wrote explorer.html and checked all 205 budgets on literal maps.")
+    print("Wrote 300 tournament targets, 283 cycle tables and 205 budgets.")

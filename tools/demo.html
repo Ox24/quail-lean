@@ -1,0 +1,120 @@
+<nav id="experiments" aria-label="Interactive examples">
+  <a href="#routes" data-panel="routes"><span>01</span> Tournament</a>
+  <a href="#maps" data-panel="maps"><span>02</span> Fixed map</a>
+  <a href="#profiles" data-panel="profiles"><span>03</span> Profiles</a>
+</nav>
+<section id="routes" class="demo">
+  <h1>Can five sites force six moves?</h1>
+  <p class="intro">Start with one numbered token at each site. A move sends <strong>all</strong> tokens at one site along a single arrow. Tokens that meet travel together from then on. Can you send each token to its target using five moves?</p>
+  <div class="scenario">
+    <div class="choices" id="routeCases" aria-label="Choose a five-site map" role="group">
+      <button data-target="41144">Six required</button>
+      <button data-target="40044">Return to a root</button>
+      <button data-target="31133">Spare site</button>
+      <button data-target="11110">Direct route</button>
+    </div>
+    <div class="match"><label for="chooseRoute">All 300 targets</label><select class="numbers" id="chooseRoute"></select></div>
+  </div>
+  <div class="stage">
+    <div class="drawing">
+      <div class="figurehead"><button id="manualSwitch" aria-pressed="false">Try your own moves</button><span id="routeStep" class="mono"></span></div>
+      <svg id="routeGraph" role="img" viewBox="0 0 500 368"></svg>
+      <div class="keys" id="destinations"></div>
+      <div id="routePlayback" class="playback"></div>
+      <div id="manual" hidden>
+        <div class="overline">Choose an arrow</div>
+        <div id="manualArcs" role="group" aria-label="Legal moves"></div>
+        <div class="choices">
+          <button id="hint">Make a best move</button><button id="undo">Undo</button><button id="restart">Reset</button>
+        </div>
+      </div>
+      <div id="moveText" class="narration" aria-live="polite"></div>
+    </div>
+    <aside aria-label="Routing analysis">
+      <div class="overline">The requested map</div>
+      <div id="routeTable" class="values"></div>
+      <div class="totals">
+        <div><strong id="routeMin"></strong><small>Shortest</small></div>
+        <div><strong id="routeActual"></strong><small id="actualLabel">This route</small></div>
+        <div><strong>6</strong><small>Worst case</small></div>
+      </div>
+      <h2 id="routeHeadline"></h2>
+      <p id="routeReason"></p>
+      <div id="solverToggle" class="choices" role="group" aria-label="Choose the source of the suffix">
+        <button data-source="worker">Agent reply</button>
+        <button data-source="local">Local search</button>
+      </div>
+      <div class="timeline" id="routeWord" aria-label="Jump to a move"></div>
+      <p id="routeAccounting"></p>
+    </aside>
+  </div>
+  <div class="lessons">
+    <article>
+      <div class="overline">From one example to all sizes</div>
+      <h2>Why the extra move matters</h2>
+      <p>A tournament has one directed arrow between every pair of sites. Here each site can send tokens one or two steps clockwise. There are 300 maps with exactly two destinations. Searching all possible moves finds 50 maps whose shortest route has length six.</p>
+      <p>The general theorem asks which strongly connected tournament has the smallest worst case. For every odd <i>n</i> from five onward, the clockwise tournament attains <i>n</i> + 1. Every competitor has a map that needs at least that many moves. This answers the rank-two part of <a href="https://doi.org/10.1007/s10801-016-0703-9">Conjecture 4.2</a>. Higher ranks are separate questions.</p>
+    </article>
+    <article>
+      <div class="overline">What the workers solved</div>
+      <h2>Save a move for each correct token</h2>
+      <p>Give every token a color for its destination. A root is a site that every token of that color can reach along same-color arrows. First plan the final moves for two roots. Each other token already correct under that ending saves a gathering move.</p>
+      <p>Three small graphs cover the difficult cases at every odd size. Each agent received one graph. The three problems admit 2,208 combinations of move sequences, but just eight combinations of resulting maps. Try the spare-site case and compare the two endings.</p>
+    </article>
+  </div>
+  <div class="lab" data-lab="route"></div>
+</section>
+<section id="maps" class="demo" hidden>
+  <h1>What does one more letter cost?</h1>
+  <p class="intro">A letter <i>i</i> moves every token at site <i>i</i> one step clockwise. Keep the final map fixed. Compare the shortest word with one that must use every letter. On four sites, that extra requirement can turn a single move into thirteen.</p>
+  <div class="scenario">
+    <div id="mapCases" class="choices" role="group" aria-label="Sample cycle maps">
+      <button data-map="1123">One extra lap</button>
+      <button data-map="001">Shared order</button>
+      <button data-map="1111">Constant</button>
+      <button data-map="0211">Impossible</button>
+    </div>
+    <div id="fullCases" class="choices" role="group" aria-label="Required support">
+      <button data-full="0">Any word</button><button data-full="1">All letters</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="drawing">
+      <div class="figurehead"><strong class="label">Edit the output for each input</strong>
+        <select id="cycleSize" aria-label="Number of sites"><option value="3">3 sites</option><option value="4" selected>4 sites</option></select>
+      </div>
+      <div id="editMap" class="values"></div>
+      <div id="mapReplay">
+        <svg id="mapGraph" viewBox="0 0 500 218" role="img"></svg>
+        <div class="figurehead"><strong class="label">Read left to right</strong><span id="mapStep" class="mono"></span></div>
+        <div class="timeline" id="mapWord" aria-label="Jump to a letter"></div>
+        <div id="mapPlayback" class="playback"></div>
+        <div id="mapText" aria-live="polite" class="narration"></div>
+      </div>
+      <p class="warning" id="mapObstruction" hidden></p>
+    </div>
+    <aside aria-label="Minimum cost">
+      <div class="overline">Same map, two requirements</div>
+      <div class="totals">
+        <div><strong id="plainCost"></strong><small>Any word</small></div>
+        <div><strong id="fullCost"></strong><small>All letters</small></div>
+        <div><strong id="premium"></strong><small>Extra moves</small></div>
+      </div>
+      <h2 id="mapMessage"></h2><p id="mapInsight"></p>
+      <div id="minCounts"></div><p id="whyCounts"></p>
+    </aside>
+  </div>
+  <div class="lessons">
+    <article><div class="overline">The order constraint</div>
+      <h2>Count whole turns</h2>
+      <p>Inputs that end at the same site form a group. Imagine unwinding the cycle onto a numbered line. Different groups must stay in order, and a group’s destination must reach its last input. A group can be forced past its nearest copy of the destination.</p>
+      <p>Try <em>Shared order</em>. The target [0, 0, 1] looks two moves away if each group travels separately. The first group would then leave input 1 behind. Its representative needs a full turn, raising the true minimum to five.</p>
+    </article>
+    <article><div class="overline">The letter counts</div>
+      <h2>Why every price agrees</h2>
+      <p>The same shortest word minimizes the count of each letter, so changing nonnegative prices cannot make another word cheaper. For a nonconstant map, using any missing letter forces every group around once more. If all tokens share one destination, the extra cost is only one.</p>
+      <p>These are exact length statements for a specified map, the question posed as P2 in <a href="https://doi.org/10.1007/s00233-024-10482-2">Wójcik’s paper</a>. The next example asks how the minimum changes if many maps count as the same answer.</p>
+    </article>
+  </div>
+  <div class="lab" data-lab="cycle"></div>
+</section>
