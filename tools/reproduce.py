@@ -16,6 +16,12 @@ from census.runtime import compare, digest, discover, pack, study, write
 from census.solve import solve
 from census.swarm import analyze, make_prompt
 from tools.check_probes import study as probe_study
+from tools.check_maps import study as map_study
+from tools.check_tournaments import study as tour_study
+from tools.check_goals import tasks as goal_tasks
+from census.goals import compile_candidate
+from census.kernel import closure
+from census.routing import trial as route_trial
 from tools.verify_evidence import archived
 
 
@@ -73,6 +79,24 @@ def reconstruct(jobs=3):
               len({(t, tuple(w)) for t,w in rows if len(w) == optimum(t)}),
               len({(t, verify(t,w)) for t,w in rows}), len({t for t,w in rows})]
     equal("word totals", totals, [302,269,229,198,199,99])
+    equal("fixed-map sweep", map_study(), saved("maps"))
+    equal("route proposals", route_trial(saved("routing.replies")), saved("routing"))
+    equal("tournament sweep", tour_study(), saved("tournaments"))
+    for name, search in goal_tasks():
+        path = "goals/" + name
+        archive = saved(path)
+        expected = {key: sha256(value.encode()).hexdigest()
+                    for key, value in closure(search.modules).items()}
+        equal(path, [search.goal, search.kind, search.evidence, expected],
+              [archive["goal"], archive["kind"], archive["evidence"], archive["sources"]])
+        if name == "BeyondBound":
+            if archive["status"] != "unknown" or "audit" in archive:
+                raise ValueError("Unexpected claim for the bounded search")
+            continue
+        selected = next(row for row in search.proposals if row.agent == archive["selected"])
+        if selected.status != archive["status"]:
+            raise ValueError("Changed conclusion for " + name)
+        batches[path] = compile_candidate(search, selected)
     for name, source in batches.items():
         archive = saved(name)
         audit = archive.get("audit", archive)

@@ -1,0 +1,39 @@
+{
+  "attempts": [
+    {
+      "agent": "enumeration",
+      "result": "refuted"
+    },
+    {
+      "agent": "linear",
+      "detail": "Goal1.lean:7:2: error: omega could not prove the goal:",
+      "result": "rejected"
+    },
+    {
+      "agent": "normalize",
+      "detail": "Goal2.lean:7:2: error: simp made no progress",
+      "result": "rejected"
+    }
+  ],
+  "audit": {
+    "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+    "submissions": {
+      "censusProof": []
+    },
+    "submitted_sha256": "4938abe9ddcb629e98efd050ead36e11b674a820a5e6f77a577b17e2817271f6"
+  },
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "evidence": {
+    "enumeration": {
+      "checked": 3,
+      "values": [
+        2
+      ]
+    }
+  },
+  "goal": "\u2200 n : Nat, n * n = n",
+  "kind": "arithmetic",
+  "selected": "enumeration",
+  "sources": {},
+  "status": "refuted"
+}

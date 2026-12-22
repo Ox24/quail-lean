@@ -1,0 +1,35 @@
+{
+  "attempts": [
+    {
+      "agent": "linear",
+      "detail": "Goal0.lean:7:2: error: omega could not prove the goal:",
+      "result": "rejected"
+    },
+    {
+      "agent": "normalize",
+      "detail": "Goal1.lean:7:2: error: simp made no progress",
+      "result": "rejected"
+    },
+    {
+      "agent": "simplify",
+      "detail": "Goal2.lean:7:2: error: simp_all made no progress",
+      "result": "rejected"
+    },
+    {
+      "agent": "inconsistent",
+      "detail": "Goal3.lean:7:2: error: omega could not prove the goal:",
+      "result": "rejected"
+    }
+  ],
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "evidence": {
+    "enumeration": {
+      "bound": 32,
+      "checked": 33
+    }
+  },
+  "goal": "\u2203 x : Nat, x * x = 2401",
+  "kind": "arithmetic",
+  "sources": {},
+  "status": "unknown"
+}

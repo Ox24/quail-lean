@@ -1,0 +1,42 @@
+{
+  "attempts": [
+    {
+      "agent": "residues",
+      "result": "proved"
+    },
+    {
+      "agent": "linear",
+      "detail": "Goal1.lean:8:2: error: omega could not prove the goal:",
+      "result": "rejected"
+    },
+    {
+      "agent": "normalize",
+      "detail": "Goal2.lean:8:134: error: omega could not prove the goal:",
+      "result": "rejected"
+    }
+  ],
+  "audit": {
+    "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+    "submissions": {
+      "censusProof": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "submitted_sha256": "e30096ed7e9e2a32ef5cfb11ee37176a2edcb110e40f2f8393abd74d15112e1c"
+  },
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "evidence": {
+    "enumeration": {
+      "bound": 32,
+      "checked": 33
+    }
+  },
+  "goal": "\u2200 n : Nat, n * (n + 1) * (n + 2) % 6 = 0",
+  "kind": "arithmetic",
+  "selected": "residues",
+  "sources": {
+    "Census.Residues": "b182268233602b4164a34a5d0aeeb0d7a0821bc7a4e4ef2db3f4037129d4d888"
+  },
+  "status": "proved"
+}

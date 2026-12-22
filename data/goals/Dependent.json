@@ -1,0 +1,38 @@
+{
+  "attempts": [
+    {
+      "agent": "linear",
+      "detail": "Goal0.lean:7:2: error: omega could not prove the goal:",
+      "result": "rejected"
+    },
+    {
+      "agent": "normalize",
+      "result": "proved"
+    },
+    {
+      "agent": "simplify",
+      "result": "proved"
+    }
+  ],
+  "audit": {
+    "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+    "submissions": {
+      "censusProof": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "submitted_sha256": "855260c7d11d47d85c2fc9d80f49efc09db79265f368f39382fe4d92671b78e6"
+  },
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "evidence": {
+    "enumeration": {
+      "checked": 0
+    }
+  },
+  "goal": "\u2200 x : Nat, \u2203 y : Nat, y = 2 * x \u2227 x \u2264 y",
+  "kind": "arithmetic",
+  "selected": "normalize",
+  "sources": {},
+  "status": "proved"
+}

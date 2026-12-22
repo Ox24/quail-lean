@@ -1,0 +1,110 @@
+{
+  "attempts": [
+    {
+      "agent": "profile",
+      "result": "proved"
+    }
+  ],
+  "audit": {
+    "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+    "submissions": {
+      "censusProof": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "submitted_sha256": "f7d40ac0f744a2c2ddc8b60926487e78f0e0e60e8b7d5d6e9e9d2bc47b1f9aeb"
+  },
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "evidence": {
+    "counts": {
+      "maps": 2,
+      "profiles": 1,
+      "valid": 2,
+      "words": 2
+    },
+    "length": 6,
+    "proposals": {
+      "balanced": {
+        "excess": 0,
+        "image": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "submission": 0,
+        "word": [
+          0,
+          1,
+          3,
+          2,
+          0,
+          3
+        ]
+      },
+      "induced": {
+        "excess": 1,
+        "image": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "submission": 1,
+        "word": [
+          0,
+          2,
+          3,
+          1,
+          0,
+          2,
+          3
+        ]
+      },
+      "rotation": {
+        "error": "At iterate 1, expected 1, found 2",
+        "word": [
+          1,
+          0,
+          2,
+          3,
+          1,
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    "winner": [
+      0,
+      1,
+      3,
+      2,
+      0,
+      3
+    ]
+  },
+  "goal": "\u2203 w, Optimal 4 2 1 1 w",
+  "kind": "profile",
+  "selected": "profile",
+  "sources": {
+    "Census.Anchors": "8b2fcd761a218ab0177030ca1ee3d5a63e549fdd41d598849ab2d64368a76abf",
+    "Census.Balanced": "0f62c16342b39cccb7c33a9b5b6bb39b7c7d3c4b64796f846c77e55f673074d0",
+    "Census.Basic": "af5cad15a8f2a52ebcf8a0c143b3289aba6b1e3aac91ab216c07eaa9c19e3b47",
+    "Census.Cut": "09ab64d0ece41b757fa9aea904723ba916c7d9a2f1f6098fc71573a6a5a149ce",
+    "Census.Lower": "04b4ee16c41ed83982ab988afad2eae9b873b2af4d4ce85998e0fb259873adc1",
+    "Census.Orbits": "e125dfb4c0ed39add276b94a70a88f273aa70223c7d72929573b848b5d431d1d",
+    "Census.Realization": "36f1f2ec12ee2b8e9788cf184f91e25d83e5ebf03baf20492ce7ec9f1f22a0c3",
+    "Census.Receipt": "c8b3bacdc8fceb3599d7fb198627eb41eb9aa10987d368577e54644ccc8508c5",
+    "Census.Representatives": "ed76ac1204ce9ddb8a30740edbf9f95ae787f64e0b5ef89676531b360d9a098a",
+    "Census.Route": "b895fa47cf9bde9623969c235b92bd334c7faeb25100b4c3bf60b0da00cb5056",
+    "Census.Sharp": "47ee85598262208920de135e348893eb9988e4612ec0ee92ada520638aa3c921",
+    "Census.Spectrum": "5f16eb4692a85dee837f72f65191c45af35d91d5af0edddeb6a4be2079569e85",
+    "Census.Uniform": "8156ce5e7079529453419409316447371112c5d14035d1e0c85398c8641066de",
+    "Census.Windows": "a7a227f9296368f78beb9a427af5132141e9d401939a85aa7626bd2a93fbffdf",
+    "Census.Word": "529f2af477403b9a76decd047a4545b98d5a04374c9c725058d17e38ad5cad12"
+  },
+  "status": "proved"
+}

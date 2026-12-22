@@ -46,6 +46,78 @@
       "Quot.sound",
       "propext"
     ],
+    "Census.MapCost.Blocks.routeAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.at_most_one_drop": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.boundaries": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.charges": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.common_laps": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.constant_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.disprove": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.full_lap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.inflate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.moves_shift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.multiplicities": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.no_match": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.pair_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.verify_map": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.weight_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.word_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Census.Probe.determines_iff": [
       "Classical.choice",
       "Quot.sound",
@@ -98,6 +170,102 @@
     ],
     "Census.Ticket.sound": [
       "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.Count.effects": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.Count.layer_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.Count.mem_solutions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.Count.nodup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.Count.short": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.Count.tally_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.Count.volume_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.circle_strong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.complete_seeds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.easy_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.hard_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.hard_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.local_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.of_routes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.rank_two_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.root_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.upper_of_routes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.verify_route": [
       "Quot.sound",
       "propext"
     ],
@@ -161,6 +329,9 @@
       "Quot.sound",
       "propext"
     ],
+    "Census.power_mod": [
+      "propext"
+    ],
     "Census.quota_iff": [
       "Classical.choice",
       "Quot.sound",
@@ -175,6 +346,11 @@
       "propext"
     ],
     "Census.route": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.route_blocks": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -216,19 +392,28 @@
   },
   "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
   "sources": {
-    "Audit.lean": "434c420ecd923956bde4a2af084a9671ac8168d2d6e53c494a0a0a530cd47de9",
-    "Census.lean": "9e69a1c2d90fe17887d6c389442deb7f094832a0cc75f7fe2e846b91b5aa7456",
+    "Audit.lean": "d56fd8ce1adf55bf9004bdeb34b5ba1dffd07fd1b326088759107d981920f4f6",
+    "Census.lean": "d695833e9600e6a6ba5d06df7fae1010c771ad7d72825d3280e3c3111a752fd9",
     "Census/Anchors.lean": "8b2fcd761a218ab0177030ca1ee3d5a63e549fdd41d598849ab2d64368a76abf",
     "Census/Balanced.lean": "0f62c16342b39cccb7c33a9b5b6bb39b7c7d3c4b64796f846c77e55f673074d0",
     "Census/Basic.lean": "af5cad15a8f2a52ebcf8a0c143b3289aba6b1e3aac91ab216c07eaa9c19e3b47",
     "Census/Catalogue.lean": "aeedd4fc4b17d4f436aa6711263026f131423bf6b8e86a01ebf34f3b95e091ee",
     "Census/Cell.lean": "00330dd073c701c3564c3b1d53970396702afd7372c2b3cb5d918b47cb096add",
+    "Census/Charge.lean": "eb5964eb151fb2d3c6b8aebe8d598e62de551bd57e06de70e9582cfe8eeeff85",
     "Census/Cut.lean": "09ab64d0ece41b757fa9aea904723ba916c7d9a2f1f6098fc71573a6a5a149ce",
     "Census/Deadline.lean": "e2bfdf3c0472a6d08bc2b8d39b4e768da870816220b8fc42415b5deeed7f7432",
     "Census/Gap.lean": "230810d29f10abc8f38e8b8766a31debcf14b85d9137c0fb92304802bbe64d2f",
     "Census/Guard.lean": "3a5ae94bb3b1f2420ebdb21dc6266fb277673c1e17f72fe4cc2a96d951657743",
+    "Census/Inflate.lean": "aa0b8cf8f046dfd63f63dc5daa8951e78d808f07ff226dfbc27d99f839d95130",
     "Census/Joint.lean": "7e941812de66fefecb771d5fa5e8dc238b22589694325e56161ae42796ec35c3",
+    "Census/Lift.lean": "2a8e5c0218a3c1e39f3a4281554193e0da3ddc17ced6424523bbbded579a8c26",
     "Census/Lower.lean": "04b4ee16c41ed83982ab988afad2eae9b873b2af4d4ce85998e0fb259873adc1",
+    "Census/MapBlocks.lean": "4de6908ccc5af396e095838d60b4f8273207d0648bb851cfbed617dc6aa839d3",
+    "Census/MapConstant.lean": "ac8ed828fab72ed7f61dc2be5b4ca197c4a39782e1be9213ae84acbbf347eed6",
+    "Census/MapCost.lean": "03b1e883013830cf43ac823f0e80404865468747d0bfeb86965db95b3d820876",
+    "Census/MapReject.lean": "159fe1fe354f27fd60c025728e53f776921e100fe7c53c90bc50dfd9ea2a1390",
+    "Census/MapRoute.lean": "8722f4233c24a80f009b7e5f304ade96285f630bd351538c73601ca955f5a89e",
+    "Census/MapSpectrum.lean": "6e297d9b32781130fa161d357806a056dcecd9121efcd61f998322a4888bc357",
     "Census/Orbits.lean": "e125dfb4c0ed39add276b94a70a88f273aa70223c7d72929573b848b5d431d1d",
     "Census/ProbeChoice.lean": "f546ffe8aa2ef4baec3fd6f34d9e230edde000d8713c6e7b5bd19da10807e40d",
     "Census/ProbeLower.lean": "e8de44dc54142f29eee40b073263da723832e194791afc6d532aa948e2b41204",
@@ -239,12 +424,22 @@
     "Census/Probes.lean": "bff2ee3e8ec09260364cb95a324596e1ddbd97e5490417760be60eeff11aec5d",
     "Census/Questions.lean": "1f53552cec180bb3208db7554232e6a0c077a0b12eff6556d87421f098d752e6",
     "Census/Quota.lean": "470b8b1e97d48937e657ebd2f926a8c037aef11aed02f7fc2c6dd158a3f9204e",
+    "Census/RankTwo.lean": "374e48de073b9284e003395b239246f15df5d1a51b555721e245dc179eb7678d",
     "Census/Realization.lean": "36f1f2ec12ee2b8e9788cf184f91e25d83e5ebf03baf20492ce7ec9f1f22a0c3",
     "Census/Receipt.lean": "c8b3bacdc8fceb3599d7fb198627eb41eb9aa10987d368577e54644ccc8508c5",
     "Census/Representatives.lean": "ed76ac1204ce9ddb8a30740edbf9f95ae787f64e0b5ef89676531b360d9a098a",
-    "Census/Route.lean": "4347c835c2ecf3552383650e9cbfc384523709ae742ba22367ee9ae450dce470",
+    "Census/Residues.lean": "b182268233602b4164a34a5d0aeeb0d7a0821bc7a4e4ef2db3f4037129d4d888",
+    "Census/Route.lean": "b895fa47cf9bde9623969c235b92bd334c7faeb25100b4c3bf60b0da00cb5056",
     "Census/Sharp.lean": "47ee85598262208920de135e348893eb9988e4612ec0ee92ada520638aa3c921",
     "Census/Spectrum.lean": "5f16eb4692a85dee837f72f65191c45af35d91d5af0edddeb6a4be2079569e85",
+    "Census/TourCases.lean": "c2f4e578de17361eae3ed795ce5d16762d885f7b8c31b42a43bc2d7b7ea1c377",
+    "Census/TourCircle.lean": "f7c79010ff1db3885780a536bf11ba044bffd74fb2bd3d901323478b8ac025a9",
+    "Census/TourCore.lean": "f70dd8f54cf46e0567b4cb2cf26da1e2b811b44d419c2393cecb43c35b961405",
+    "Census/TourCount.lean": "74bdf58533f01f0100845b6840792707725c4b7f5094422a9cb2a21a4704ce5f",
+    "Census/TourEasy.lean": "42dfbaec0f5ed5c904cf90d2633947d1633da00d332d63cd14d49bc1b5082087",
+    "Census/TourLower.lean": "2a0b06cabb7264b95d9635cc4b560c92f9156ba15c17fd8556fcd1f183608a8f",
+    "Census/TourReceipt.lean": "d7e5516575f85006f0299b5dda34ea9e940d3af1fb7e68a8244689c2a6e1dcdd",
+    "Census/TourTransfer.lean": "9fcb1e698d79e987815dcfea09bac607e06d886a52ddc5a7e03292c0bdbf1f8c",
     "Census/Uniform.lean": "8156ce5e7079529453419409316447371112c5d14035d1e0c85398c8641066de",
     "Census/Windows.lean": "a7a227f9296368f78beb9a427af5132141e9d401939a85aa7626bd2a93fbffdf",
     "Census/Word.lean": "529f2af477403b9a76decd047a4545b98d5a04374c9c725058d17e38ad5cad12"

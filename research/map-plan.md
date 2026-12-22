@@ -4,7 +4,7 @@ Design record, 22 December 2026. This is a local design record before the new fi
 
 ## Questions
 
-1. Wójcik (2024), `1 P2, asks for the least nonempty word inducing a specified transformation. Unlike P4 and P5 the original length problem allows missing symbols. Does a minimum exist simultaneously for each letter count? How does requiring every letter change it?
+1. Wójcik (2024), Section 1, P2, asks for the least nonempty word inducing a specified transformation. Unlike P4 and P5 the original length problem allows missing symbols. Does a minimum exist simultaneously for each letter count? How does requiring every letter change it?
 2. Can a command given only a Lean statement return a checked witness or proof? How should it report an unproved claim or a counterexample?
 3. Can the same proof loop work outside cycle transformations?
 

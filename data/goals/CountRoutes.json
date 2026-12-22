@@ -1,0 +1,99 @@
+{
+  "attempts": [
+    {
+      "agent": "backwards",
+      "result": "proved"
+    }
+  ],
+  "audit": {
+    "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+    "submissions": {
+      "censusProof": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "submitted_sha256": "55ea5bdd78047b21867b65ac9c652a8eb577ffa33b5c59c525d6dca0107dc12e"
+  },
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "evidence": {
+    "tables": [
+      {
+        "case": "return",
+        "effects": [
+          [
+            3,
+            0,
+            0,
+            3
+          ],
+          [
+            3,
+            0,
+            3,
+            3
+          ]
+        ],
+        "lemmas": 87,
+        "subproblems": 138,
+        "words": 4
+      },
+      {
+        "case": "coincide",
+        "effects": [
+          [
+            2,
+            3,
+            2,
+            3
+          ],
+          [
+            2,
+            3,
+            3,
+            3
+          ]
+        ],
+        "lemmas": 107,
+        "subproblems": 169,
+        "words": 4
+      },
+      {
+        "case": "separate",
+        "effects": [
+          [
+            3,
+            4,
+            3,
+            3,
+            4
+          ],
+          [
+            3,
+            4,
+            4,
+            3,
+            4
+          ]
+        ],
+        "lemmas": 347,
+        "subproblems": 560,
+        "words": 138
+      }
+    ]
+  },
+  "goal": "Tournament.Count.RouteCensus",
+  "kind": "count-routes",
+  "selected": "backwards",
+  "sources": {
+    "Census.Basic": "af5cad15a8f2a52ebcf8a0c143b3289aba6b1e3aac91ab216c07eaa9c19e3b47",
+    "Census.Charge": "eb5964eb151fb2d3c6b8aebe8d598e62de551bd57e06de70e9582cfe8eeeff85",
+    "Census.Inflate": "aa0b8cf8f046dfd63f63dc5daa8951e78d808f07ff226dfbc27d99f839d95130",
+    "Census.Lower": "04b4ee16c41ed83982ab988afad2eae9b873b2af4d4ce85998e0fb259873adc1",
+    "Census.TourCore": "f70dd8f54cf46e0567b4cb2cf26da1e2b811b44d419c2393cecb43c35b961405",
+    "Census.TourCount": "74bdf58533f01f0100845b6840792707725c4b7f5094422a9cb2a21a4704ce5f",
+    "Census.TourTransfer": "9fcb1e698d79e987815dcfea09bac607e06d886a52ddc5a7e03292c0bdbf1f8c"
+  },
+  "status": "proved"
+}

@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+from . import __version__, goal_cli
 from .cover import cover
 from .domain import Task, spectrum
 from .evidence import pilot, support
@@ -15,8 +16,10 @@ from .solve import solve
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="census", description="Search for and verify finite witnesses and Lean proofs.")
+    parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="action", required=True)
+    goal_cli.commands(sub)
     for action in ("cover", "solve", "probes", "count", "spectrum", "discover", "study", "pilot", "audit", "replay"):
         p = sub.add_parser(action)
         if action == "count":
@@ -41,6 +44,8 @@ def main():
             p.add_argument("--out", type=Path, default=Path("runs") / (action + ".json"))
     args = parser.parse_args()
     action = args.action
+    if action in ("prove", "map"):
+        return goal_cli.execute(args)
     if action == "solve":
         t = Task(args.n, args.r, args.a, args.q)
         result, statement = solve(t, args.jobs, args.lean, args.codex)

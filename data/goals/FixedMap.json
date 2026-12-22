@@ -1,0 +1,85 @@
+{
+  "attempts": [
+    {
+      "agent": "lift",
+      "result": "proved"
+    }
+  ],
+  "audit": {
+    "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+    "submissions": {
+      "censusProof": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "submitted_sha256": "0b8813b8797a2a7cb5b333b7bd4f4799f420ef8af7485077402bec4f5dda6fbc"
+  },
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "evidence": {
+    "counts": [
+      4,
+      3,
+      3,
+      3
+    ],
+    "ends": [
+      1,
+      2,
+      3
+    ],
+    "full": true,
+    "length": 13,
+    "moves": [
+      5,
+      4,
+      4,
+      4
+    ],
+    "rank": 3,
+    "starts": [
+      0,
+      2,
+      3
+    ],
+    "table": [
+      1,
+      1,
+      2,
+      3
+    ],
+    "targets": [
+      5,
+      6,
+      7
+    ],
+    "word": [
+      0,
+      3,
+      2,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0
+    ]
+  },
+  "goal": "\u2203 w, MapCost.Best [1, 1, 2, 3] true w",
+  "kind": "fixed-map",
+  "selected": "lift",
+  "sources": {
+    "Census.Basic": "af5cad15a8f2a52ebcf8a0c143b3289aba6b1e3aac91ab216c07eaa9c19e3b47",
+    "Census.Charge": "eb5964eb151fb2d3c6b8aebe8d598e62de551bd57e06de70e9582cfe8eeeff85",
+    "Census.Inflate": "aa0b8cf8f046dfd63f63dc5daa8951e78d808f07ff226dfbc27d99f839d95130",
+    "Census.Lift": "2a8e5c0218a3c1e39f3a4281554193e0da3ddc17ced6424523bbbded579a8c26",
+    "Census.Lower": "04b4ee16c41ed83982ab988afad2eae9b873b2af4d4ce85998e0fb259873adc1",
+    "Census.MapCost": "03b1e883013830cf43ac823f0e80404865468747d0bfeb86965db95b3d820876"
+  },
+  "status": "proved"
+}

@@ -6,3 +6,9 @@ import Census.Gap
 import Census.Quota
 import Census.Catalogue
 import Census.ProbeWords
+import Census.MapConstant
+import Census.MapReject
+import Census.RankTwo
+import Census.TourCount
+import Census.Residues
+import Census.TourReceipt

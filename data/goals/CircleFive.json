@@ -1,0 +1,113 @@
+{
+  "attempts": [
+    {
+      "agent": "expand",
+      "result": "proved"
+    }
+  ],
+  "audit": {
+    "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+    "submissions": {
+      "censusProof": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "submitted_sha256": "be9663ac653f9423acb2f1aec0bc91f30e04b40f6cf6d654612623b6b0e8b3e8"
+  },
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "evidence": {
+    "bound": 6,
+    "case": "coincide",
+    "embedding": [
+      0,
+      2,
+      4,
+      1
+    ],
+    "length": 6,
+    "prefix": [
+      [
+        4,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "roots": [
+      0,
+      2
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "suffix": [
+      [
+        2,
+        4
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "table": [
+      4,
+      1,
+      1,
+      4,
+      4
+    ],
+    "word": [
+      [
+        4,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  "goal": "\u2203 w, Tournament.Routes [4, 1, 1, 4, 4] w",
+  "kind": "circle-map",
+  "selected": "expand",
+  "sources": {
+    "Census.Basic": "af5cad15a8f2a52ebcf8a0c143b3289aba6b1e3aac91ab216c07eaa9c19e3b47",
+    "Census.Charge": "eb5964eb151fb2d3c6b8aebe8d598e62de551bd57e06de70e9582cfe8eeeff85",
+    "Census.Inflate": "aa0b8cf8f046dfd63f63dc5daa8951e78d808f07ff226dfbc27d99f839d95130",
+    "Census.Lower": "04b4ee16c41ed83982ab988afad2eae9b873b2af4d4ce85998e0fb259873adc1",
+    "Census.TourCircle": "f7c79010ff1db3885780a536bf11ba044bffd74fb2bd3d901323478b8ac025a9",
+    "Census.TourCore": "f70dd8f54cf46e0567b4cb2cf26da1e2b811b44d419c2393cecb43c35b961405",
+    "Census.TourReceipt": "d7e5516575f85006f0299b5dda34ea9e940d3af1fb7e68a8244689c2a6e1dcdd"
+  },
+  "status": "proved"
+}

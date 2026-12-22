@@ -1,0 +1,38 @@
+{
+  "attempts": [
+    {
+      "agent": "threshold",
+      "result": "refuted"
+    }
+  ],
+  "audit": {
+    "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+    "submissions": {
+      "censusProof": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "submitted_sha256": "9e6c47a34f175a9aac7b2ec79c8e8fececd6d035761e12f7d93dd0d06821d78f"
+  },
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "evidence": {
+    "minimum": 204
+  },
+  "goal": "UniversalLength 17 12 203",
+  "kind": "threshold",
+  "selected": "threshold",
+  "sources": {
+    "Census.Basic": "af5cad15a8f2a52ebcf8a0c143b3289aba6b1e3aac91ab216c07eaa9c19e3b47",
+    "Census.Cut": "09ab64d0ece41b757fa9aea904723ba916c7d9a2f1f6098fc71573a6a5a149ce",
+    "Census.Lower": "04b4ee16c41ed83982ab988afad2eae9b873b2af4d4ce85998e0fb259873adc1",
+    "Census.Orbits": "e125dfb4c0ed39add276b94a70a88f273aa70223c7d72929573b848b5d431d1d",
+    "Census.Questions": "1f53552cec180bb3208db7554232e6a0c077a0b12eff6556d87421f098d752e6",
+    "Census.Realization": "36f1f2ec12ee2b8e9788cf184f91e25d83e5ebf03baf20492ce7ec9f1f22a0c3",
+    "Census.Spectrum": "5f16eb4692a85dee837f72f65191c45af35d91d5af0edddeb6a4be2079569e85",
+    "Census.Uniform": "8156ce5e7079529453419409316447371112c5d14035d1e0c85398c8641066de",
+    "Census.Word": "529f2af477403b9a76decd047a4545b98d5a04374c9c725058d17e38ad5cad12"
+  },
+  "status": "refuted"
+}

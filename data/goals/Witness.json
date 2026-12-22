@@ -1,0 +1,40 @@
+{
+  "attempts": [
+    {
+      "agent": "enumeration",
+      "result": "proved"
+    },
+    {
+      "agent": "linear",
+      "detail": "Goal1.lean:7:2: error: omega could not prove the goal:",
+      "result": "rejected"
+    },
+    {
+      "agent": "normalize",
+      "detail": "Goal2.lean:7:134: error: omega could not prove the goal:",
+      "result": "rejected"
+    }
+  ],
+  "audit": {
+    "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+    "submissions": {
+      "censusProof": []
+    },
+    "submitted_sha256": "b7f5e9962435806979a5dff04c3b7c40f6c542835e8298a9372f673273c7fa22"
+  },
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "evidence": {
+    "enumeration": {
+      "checked": 200,
+      "values": [
+        6,
+        1
+      ]
+    }
+  },
+  "goal": "\u2203 x y : Nat, 17 * x + 23 * y = 125",
+  "kind": "arithmetic",
+  "selected": "enumeration",
+  "sources": {},
+  "status": "proved"
+}

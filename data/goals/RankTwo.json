@@ -1,0 +1,187 @@
+{
+  "attempts": [
+    {
+      "agent": "routes",
+      "result": "proved"
+    }
+  ],
+  "audit": {
+    "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+    "submissions": {
+      "censusProof": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "submitted_sha256": "eacc6ce3427eccf44553f787cb1fb9a06d7efd7572dd2724e664b1daabdfecd7"
+  },
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "evidence": {
+    "coincide": {
+      "fixed_budget": {
+        "states": 58,
+        "word": null
+      },
+      "local": {
+        "covered": [
+          0,
+          1,
+          3
+        ],
+        "excess": 1,
+        "final": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "moves": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "states": 116,
+        "valid": true,
+        "word": [
+          3,
+          0,
+          5,
+          3
+        ]
+      },
+      "prompt": "Find a sequence of arc indices. Start with the identity array [0, 1, 2, 3]. Arcs in zero-based order are [[0,1],[0,3],[3,1],[1,2],[2,0],[2,3]]. Applying arc [i,j] replaces every current occurrence of i with j. Apply left to right. The desired array is [2, 3, 2, 3]. Positions 0 and 1 MUST match. Other positions are optional. The number of moves must be at most one plus the TOTAL number of positions matching the desired array at the end. Return JSON with the single key word, an array of zero-based arc indices. Use no tools or files.",
+      "prompt_sha256": "f61cc82e12c69f85e72eb28defeb3b6c276644f1e83f5f908bc39380ae1cccd5",
+      "selected": "local"
+    },
+    "return": {
+      "fixed_budget": {
+        "states": 44,
+        "word": null
+      },
+      "local": {
+        "covered": [
+          0,
+          1,
+          3
+        ],
+        "excess": 1,
+        "final": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "moves": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "states": 79,
+        "valid": true,
+        "word": [
+          1,
+          0,
+          2,
+          3
+        ]
+      },
+      "prompt": "Find a sequence of arc indices. Start with the identity array [0, 1, 2, 3]. Arcs in zero-based order are [[0,1],[1,2],[1,3],[2,0],[3,0]]. Applying arc [i,j] replaces every current occurrence of i with j. Apply left to right. The desired array is [3, 0, 3, 3]. Positions 0 and 1 MUST match. Other positions are optional. The number of moves must be at most one plus the TOTAL number of positions matching the desired array at the end. Return JSON with the single key word, an array of zero-based arc indices. Use no tools or files.",
+      "prompt_sha256": "b609c732d17bd1bf9f7d6d84debb0b02e87c5e45bd34a4da944622b6abc34ec1",
+      "selected": "local"
+    },
+    "separate": {
+      "fixed_budget": {
+        "states": 188,
+        "word": null
+      },
+      "local": {
+        "covered": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "excess": 0,
+        "final": [
+          3,
+          4,
+          4,
+          3,
+          4
+        ],
+        "moves": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "states": 682,
+        "valid": true,
+        "word": [
+          3,
+          0,
+          4,
+          6
+        ]
+      },
+      "prompt": "Find a sequence of arc indices. Start with the identity array [0, 1, 2, 3, 4]. Arcs in zero-based order are [[0,1],[0,4],[4,1],[1,2],[1,3],[2,0],[2,4],[3,0],[3,2]]. Applying arc [i,j] replaces every current occurrence of i with j. Apply left to right. The desired array is [3, 4, 3, 3, 4]. Positions 0 and 1 MUST match. Other positions are optional. The number of moves must be at most one plus the TOTAL number of positions matching the desired array at the end. Return JSON with the single key word, an array of zero-based arc indices. Use no tools or files.",
+      "prompt_sha256": "5e6a70ba50c3bd631d05749059431d0c692c2ced954ca5cb28278e52303bb451",
+      "selected": "local"
+    }
+  },
+  "goal": "\u2200 m : Nat, 2 \u2264 m \u2192 Tournament.Strong (Tournament.order m) (Tournament.circle m) \u2227 (\u2200 f, Tournament.Two (Tournament.order m) f \u2192 Tournament.Short (Tournament.order m) (Tournament.circle m) f) \u2227 \u2200 E, Tournament.Strong (Tournament.order m) E \u2192 \u2203 f, Tournament.Two (Tournament.order m) f \u2227 Tournament.Exact (Tournament.order m) E f (Tournament.order m + 1)",
+  "kind": "rank-two",
+  "selected": "routes",
+  "sources": {
+    "Census.Basic": "af5cad15a8f2a52ebcf8a0c143b3289aba6b1e3aac91ab216c07eaa9c19e3b47",
+    "Census.Charge": "eb5964eb151fb2d3c6b8aebe8d598e62de551bd57e06de70e9582cfe8eeeff85",
+    "Census.Inflate": "aa0b8cf8f046dfd63f63dc5daa8951e78d808f07ff226dfbc27d99f839d95130",
+    "Census.Lower": "04b4ee16c41ed83982ab988afad2eae9b873b2af4d4ce85998e0fb259873adc1",
+    "Census.TourCases": "c2f4e578de17361eae3ed795ce5d16762d885f7b8c31b42a43bc2d7b7ea1c377",
+    "Census.TourCircle": "f7c79010ff1db3885780a536bf11ba044bffd74fb2bd3d901323478b8ac025a9",
+    "Census.TourCore": "f70dd8f54cf46e0567b4cb2cf26da1e2b811b44d419c2393cecb43c35b961405",
+    "Census.TourEasy": "42dfbaec0f5ed5c904cf90d2633947d1633da00d332d63cd14d49bc1b5082087",
+    "Census.TourLower": "2a0b06cabb7264b95d9635cc4b560c92f9156ba15c17fd8556fcd1f183608a8f",
+    "Census.TourTransfer": "9fcb1e698d79e987815dcfea09bac607e06d886a52ddc5a7e03292c0bdbf1f8c"
+  },
+  "status": "proved"
+}

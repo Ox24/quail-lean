@@ -15,7 +15,9 @@ from .runtime import ROOT, pack
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
 ORDER = ("Basic Orbits Uniform Lower Word Spectrum Cut Realization Questions Guard "
          "Cell Joint Deadline Representatives Balanced Windows Anchors Route Sharp Gap Receipt Quota Catalogue "
-         "Probes ProbeQuota ProbeChoice ProbePairs ProbeLower ProbePlan ProbeWords").split()
+         "Probes ProbeQuota ProbeChoice ProbePairs ProbeLower ProbePlan ProbeWords "
+         "Lift Charge Inflate MapCost MapBlocks MapRoute MapSpectrum MapConstant MapReject "
+         "TourCore TourLower TourCircle TourEasy TourTransfer TourCases RankTwo TourCount Residues TourReceipt").split()
 
 
 def read(path):
