@@ -1,5 +1,6 @@
 """Run trusted local workers with bounded time and deterministic aggregation."""
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -26,8 +27,8 @@ def write(path, value):
                     encoding="utf-8", newline="\n")
 
 
-def worker(request):
-    out = subprocess.run([sys.executable, "-m", "census.agents"], input=pack(request),
+def worker(request, module="census.agents"):
+    out = subprocess.run([sys.executable, "-m", module], input=pack(request),
                          text=True, capture_output=True, timeout=180, cwd=ROOT, check=False)
     if out.returncode:
         raise RuntimeError(f'{request["role"]} failed: {out.stderr[-1200:]}')
@@ -35,7 +36,12 @@ def worker(request):
 
 
 class Swarm:
-    def __init__(self, jobs=3):
+    """One trusted Python module per pool. Only JSON payloads cross the boundary."""
+
+    def __init__(self, jobs=3, module="census.agents"):
+        if not isinstance(module, str) or not all(p.isidentifier() for p in module.split(".")):
+            raise ValueError("Expected the dotted name of a trusted worker module")
+        self.module = module
         if type(jobs) is not int or not 1 <= jobs <= 16:
             raise ValueError("Use 1..16 workers")
         self.jobs, self.log = jobs, []
@@ -43,7 +49,7 @@ class Swarm:
     def dispatch(self, *requests):
         batch = [{"role": role, "payload": data} for role, data in requests]
         with ThreadPoolExecutor(max_workers=self.jobs) as pool:
-            results = list(pool.map(worker, batch))
+            results = list(pool.map(partial(worker, module=self.module), batch))
         for req, result in zip(batch, results):
             self.log.append({"role": req["role"], "input": digest(req), "output": digest(result)})
         return results

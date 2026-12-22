@@ -7,7 +7,7 @@ import sys
 
 from .cover import cover
 from .domain import Task, spectrum
-from .evidence import pilot
+from .evidence import pilot, support
 from .lean import check
 from .probes import decode, plan
 from .runtime import ROOT, compare, discover, pack, study, write
@@ -17,8 +17,10 @@ from .solve import solve
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    for action in ("cover", "solve", "probes", "spectrum", "discover", "study", "pilot", "audit", "replay"):
+    for action in ("cover", "solve", "probes", "count", "spectrum", "discover", "study", "pilot", "audit", "replay"):
         p = sub.add_parser(action)
+        if action == "count":
+            p.add_argument("records", type=Path, help="JSON triples [source, equality key, observation]")
         if action in ("cover", "probes", "spectrum"):
             for key in ("n", "r", "length"):
                 p.add_argument(key, type=int)
@@ -59,6 +61,13 @@ def main():
         print(pack(result))
     elif action == "spectrum":
         result = spectrum(args.n, args.r, args.length)
+        print(pack(result))
+    elif action == "count":
+        records = json.loads(args.records.read_text(encoding="utf-8"))
+        if type(records) is not list or any(type(row) is not list or len(row) != 3 or
+                any(type(x) is not str for x in row) for row in records):
+            raise ValueError("Expected JSON triples of strings")
+        result = {"rows": len(records), "pairs": sorted(support(records))}
         print(pack(result))
     elif action == "audit":
         result = check(args.lean)
