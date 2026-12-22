@@ -1,6 +1,6 @@
 # Experiments and provenance
 
-All experiments below took place on 22 December 2026. This is AI-assisted research. A coordinator and Codex agents contributed to the constructions, formal proofs, implementation, checks and writing. The proof work involved both proposing and criticizing mathematics, including fixing interfaces for the separate trajectory, anchor and routing lemmas. The local software implements the resulting proposal, comparison and verification procedures. It did not discover the entire theory on its own.
+All experiments below took place on 22 December 2026. The order matters for interpreting the results. The shortest-path search tested the first construction before the sharp bound was known. The later fitting study used a known construction, and the parallel trials tested coverage against the proved count.
 
 ## Order of work
 

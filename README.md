@@ -90,7 +90,7 @@ The [full replay report](data/reproduction.json) records the source digests and 
 
 [Quantifier-Scoped Neural Agents for P versus NP](https://doi.org/10.5281/zenodo.22723333) proposed a way to control dependencies between agent-generated proof obligations. This study asks what it takes to certify an entire set of answers and quantify what is still missing. Its application is finite transformation semigroups. It makes no claim about the resolution of P versus NP.
 
-The mathematical development, implementation, proofs and manuscript were AI-assisted. The limited trials support the reported demonstrations only. This is a research preprint without external peer review.
+This research preprint has not undergone external peer review. The trials demonstrate how to check coverage on the reported tasks. They provide no estimate of performance on other problems.
 
 [LaTeX source](paper/main.tex) · [BibTeX](paper/citation.bib) · [Release](https://github.com/Ox24/witness-census/releases/tag/v1.0.0) · [Google Scholar](https://scholar.google.com/citations?user=vGpBxbYAAAAJ&hl=en)
 
