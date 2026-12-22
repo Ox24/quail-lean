@@ -10,8 +10,8 @@
 \setlength{\bibsep}{0pt}
 \usepackage{microtype,url}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Certified Solution Counts for Agent Swarms and Sharp Word Lengths on a Directed Cycle},
- pdfauthor={Timur Tasci},pdfsubject={Exact return profiles, optimal words and verified solution counts},
+\hypersetup{pdftitle={Sharp Word Lengths on Cycles and Tournaments with Certified Solution Counts for Agent Swarms},
+ pdfauthor={Timur Tasci},pdfsubject={Rank-two tournament minimum, prescribed transformations and verified solution counts},
  bookmarksnumbered=true}
 \urlstyle{same}
 \setlength{\emergencystretch}{1.5em}
@@ -34,7 +34,7 @@
 \newcommand{\mylength}{L_{n,r}}
 \newcommand{\figfull}[1]{\centering\includegraphics[width=.98\textwidth]{figures/#1.pdf}}
 
-\title{Certified Solution Counts for Agent Swarms\\and Sharp Word Lengths on a Directed Cycle}
+\title{Sharp Word Lengths on Cycles and Tournaments\\with Certified Solution Counts for Agent Swarms}
 \author{\IEEEauthorblockN{Timur Tasci}
 \IEEEauthorblockA{Independent Researcher\\
 \href{mailto:0x24df@gmail.com}{0x24df@gmail.com}}}
@@ -43,13 +43,19 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A proof checker can accept every submission from a group of agents while leaving two questions unanswered. How many different solutions do the submissions represent, and which solutions are still missing? We study these questions for words of elementary transformations on a directed cycle. Each word must use every letter. We identify words of rank \(r\) when their numbers of fixed points agree at every positive iterate. For \(1\le r<n\), the possible profiles are exactly \(a\) cycles of a common length \(q\), where \(aq\le r\). Writing \(r=qc+e\) with \(0\le e<q\), we prove that the minimum word length for that profile is \(a(n-r)+(q-e)c^2+e(c+1)^2\). This gives a count at each budget and answers W\'ojcik's questions P4 and P5, including the common exact length \(nr\). We also determine the fewest fixed iterate queries that distinguish the affordable profiles for \(r\ge7\), and characterize the joint counts of distinct and shared answers under partial equality evidence. Lean 4 checks the main results. We implement the corresponding proposal and verification procedures in Witness Census. An exhaustive search through seven states exposed the failure of a first construction to minimize length in 31 of 99 cases. The sharp formula accounts for all 99. In a blind trial, three agents submitted 15 valid words but covered only nine of 15 possible profiles. The framework constructed the missing six.
+A search for proofs can return many different words that act identically. We ask how many answers exist, how much each costs and when two partial answers admit exactly the same completions. Our main result proves the rank-two clause of Conjecture~4.2 of Cameron, Castillo-Ramirez, Gadouleau and Mitchell for every odd \(n\ge5\). Among strong tournaments on \(n\) sites, the circulant minimizes the worst shortest word length at rank two, with value \(n+1\). The proof reduces all exceptional cases to three finite routing tasks. Three agents supplied valid suffixes, and a separate search found a second proof. The tasks have 2,208 combinations of acceptable words and eight combinations of induced maps. On the directed cycle we characterize all letter-count vectors for a prescribed transformation and obtain the sharp rank-\(r\) diameter \(r(2n-r-1)\) for \(2\le r<n\). On both families this diameter at a given rank equals the longest prefix needed to distinguish inequivalent suffixes. We also determine the minimum full-word length for each sequence of fixed-point counts, answering W\'ojcik's profile questions. Witness Census implements the resulting constructions, searches and Lean checks. For a five-site target the framework certifies exactly 23 shortest words of length six.
 \end{abstract}
-\begin{IEEEkeywords}formal verification, transformation semigroups, solution counting, multi-agent systems, Lean, periodic points.\end{IEEEkeywords}
+\begin{IEEEkeywords}transformation semigroups, tournaments, solution counting, multi-agent systems, formal verification, Lean.\end{IEEEkeywords}
 
 \section{Introduction}\label{sec:intro}
 
-Start with four states numbered \(0,1,2,3\). A letter \(i\) advances state \(i\) one step clockwise and leaves the other states alone. Read a word from left to right. In one run, a Codex agent proposed \(013023\), while a deterministic constructor proposed \(013203\). Both words induce the map \((0,0,0,1)\), written in order of input. A third proposal, \(0231023\), induces \((0,0,1,1)\). Each map has one fixed point at every positive iterate. The run produced three words, two maps and one answer to the return-count question in Fig.~\ref{fig:quotient}.
+Put five tokens at sites \(0,\ldots,4\). A move sends all tokens at one site one or two steps clockwise. Can the tokens reach sites \((4,1,1,4,4)\), respectively, in five moves? A search finds 23 shortest words, each of length six. A proof for this single instance can be checked by a finite computation. A generalization to any odd number of sites and every pair of destinations requires explaining which of those searches can stand for infinitely many others.
+
+Cameron et al.\ \citep[Conj.~4.2]{cameron} ask which strong tournament minimizes the largest cost of realizing a transformation of given rank. We prove their prediction at rank two for every odd order from five on. The central step is to plan the end of the word first. Each input already correct under that ending saves a move in the initial gathering phase. This gives three finite tasks on at most five sites. Each solution of each task works at all orders in the corresponding case.
+
+This reduction changes the role of the agents. They propose concrete pieces of a proof with a stated cost and a theorem specifying how those pieces suffice. We can count the alternatives, compare a worker with deterministic search and identify a restriction under which every worker must fail. A second question then arises. If two proposed endings differ, can any earlier moves make that difference matter? We give an exact criterion and a sharp testing length for two families of digraphs.
+
+The choice of output also changes the unit of counting. On a directed cycle a letter \(i\) advances the tokens at site \(i\) by one. In one four-site trial a Codex agent proposed \(013023\), while a deterministic constructor proposed \(013203\). Both words induce \((0,0,0,1)\). A third proposal, \(0231023\), induces \((0,0,1,1)\). Both maps have one fixed point at every positive iterate. The three words give two maps and one answer to the return-count question in Fig.~\ref{fig:quotient}.
 
 \begin{figure*}[t]
 \figfull{quotient}
@@ -57,17 +63,13 @@ Start with four states numbered \(0,1,2,3\). A letter \(i\) advances state \(i\)
 \label{fig:quotient}
 \end{figure*}
 
-The choice of equivalence relation changes what a research agent should do next. If the task is to find distinct maps, the third proposal adds one. If the task is to catalogue return counts, it adds none. Even perfect agreement on the answer does little to explain why five letters cannot suffice, or what other answers become possible at six.
+W\'ojcik \citep[Sec.~1]{wojcik} asks for the cost of a particular map (P2), the possible sequences of fixed-point counts at each rank (P4), and the first common length realizing all these sequences (P5). The first question allows omitted letters. The latter two involve full words. We determine the cost of prescribing the whole map, down to how many times each letter has to occur. We then compare this with the minimum over maps having just the prescribed sequence. If \(r=qc+e\), \(0\le e<q\), a profile of \(a\) cycles of length \(q\) costs
+\[
+ a(n-r)+(q-e)c^2+e(c+1)^2 .
+\]
+This gives a denominator for measuring coverage. We also determine the number of fixed iterate queries needed to identify an affordable sequence and derive joint bounds on distinct and shared answers when equality evidence is incomplete.
 
-A previous architecture for neural research agents attached explicit quantifiers and dependencies to proof obligations \citep{tasci}. Here the dependency of interest is small enough to analyze completely. A word may depend on the requested return profile, but a common length must work for every profile. The mathematical distinction is between the least cost of a specified answer and the least budget at which all answers can be represented. It suggests an evaluation in which the missing answers have a known denominator.
-
-W\'ojcik \citep{wojcik} asks for the possible fixed-point sequences at a prescribed rank on a directed cycle (P4) and whether a single exact length \(nr\) first suffices for all of them (P5). We obtain both from a finer result, the minimum length of \emph{each} sequence. The proof charges letters to disjoint trajectories and partitions the trajectories into windows bounded by periodic points. Balancing the sizes of these windows gives the lower bound. A routing construction attains it.
-
-The classification yields a second optimization problem. Given an answer known to meet a budget, how many selected iterate counts suffice to identify it? We derive an optimal set of fixed indices. Two adjacent multiples of a short period suffice to rule out every longer period. This observation lets the scheme omit many initial iterates.
-
-The results also provide a test of a more general procedure for evaluating agent output. With an exact classification, a checker can compare a submitted set against all affordable classes. With partial equality information, it can instead report the feasible combinations of distinct answers and answers supported by multiple sources. We derive the latter set explicitly. Even two observation classes can produce a hole in the feasible counts.
-
-The order of discovery matters to the interpretation of the experiments. We first proved P4 and P5 using a simple cut in the cycle. Comparing those words with shortest paths showed where the cut wasted moves. The examples suggested charging all surviving trajectories, which led to the lower bound and the matching construction. We distinguish that sequence of events from a retrospective experiment in which a small rule learner reconstructs the first construction.
+A previous study attached explicit quantifiers and dependencies to research agents' proof obligations \citep{tasci}. Here different agents can use different words, while a common length has to work for every requested observation. A candidate suffix may likewise depend on the finite task, but it must work for every larger graph covered by that task. These are the quantifier dependencies that the software checks.
 
 \section{What a solution count certifies}\label{sec:contract}
 
@@ -101,7 +103,9 @@ Shypula et al.\ \citep{shypula} study semantic diversity among outputs meeting q
 
 For the mathematical application, transformations associated with arcs have been studied for general digraphs \citep{east}. Catarino and Higgins \citep[Thm.~4.9]{catarino} exclude unequal cycle lengths in an orientation-preserving transformation. The generating-set characterization recalled by Zhao et al.\ \citep[Lem.~2.1]{zhao} includes the increasing cyclic idempotents for \(n\ge3\). Denton \citep[Prop.~6.2]{denton} gives a related generation argument for affine nondecreasing maps with the opposite displacement convention. Cameron et al.\ \citep{cameron} study shortest expressions for specified transformations, including arguments that charge moves to trajectories. An et al.\ \citep{an} count transformations by the fixed points of a single iterate.
 
-Our minimization ranges over all transformations of rank \(r\) with the prescribed sequence of fixed-point counts, subject to use of the full alphabet. The generating set, the common-period restriction and reasoning by trajectories all have precedents. The sharper question is what cost that combination of constraints forces. We found no formula for this minimum in the works above. This comparison is limited to the cited works.
+The fixed-tournament diameter of the path-like tournament \(\pi_n\) in Conjecture~4.1 is the subject of a recent preprint by Correia \citep{correia}. Our comparison is the minimum over all strong tournaments at rank two in Conjecture~4.2. The generation and common-period results cited above are used as context. The mathematical questions here concern sharp costs, admissible counts and the completions preserved by merging. The comparison with earlier work is limited to the sources examined. Formal checking establishes no claim of publication priority.
+
+\input{tournaments}
 
 \section{The directed-cycle problem}\label{sec:cycle}
 
@@ -233,6 +237,9 @@ The first step follows from \(t<c\le bc\). For \(1\le j<q\), \(a\le A_j+t<r\), s
 All intermediate values for \(1\le j<q\) exceed \(c\). At \(j=q\) the value is \(t\). Hence the first \(a\) section points lie on separate cycles of least period \(q\), and every other section point eventually enters one of them. For \(x>c\), the target of its interval is strictly larger than \(x\) and at most \(n+c\). Such a point must eventually wrap into the section. These are all the cycles. Fig.~\ref{fig:lifts} shows a case with both window sizes.
 
 Every letter satisfies \(f_i^2=f_i\). Repeating the first letter of a full word preserves its action and increases length by one. Combining this padding operation with~\eqref{eq:lower} and the construction proves Theorem~\ref{thm:main}. \hfill\(\square\)
+
+\input{maps}
+\input{continuations}
 
 \section{Counting answers and measuring omissions}\label{sec:counts}
 
@@ -412,7 +419,31 @@ For example, at \(n=7,r=5,m=15\) the periods are \(2,3,4,5\), all with \(a=1\). 
 \label{fig:architecture}
 \end{figure*}
 
-Witness Census implements two interfaces. For completely classified problems, a proposal names a code and gives a witness. For partially classified problems, a row supplies a source label, a key for proved equality and a probe result. Fig.~\ref{fig:architecture} shows the first interface for words. We describe how the mathematical obligations determine the behavior of the system.
+The implementation follows three kinds of proof obligations. A user can submit a target proposition, demand a catalogue of answer classes or supply rows with partial equality evidence. Figure~\ref{fig:architecture} shows the profile workflow. The same separation between a proposed object and its justification also applies to an entire theorem.
+
+\subsection{One goal as input}
+The command \texttt{prove} accepts a supported Lean proposition or a file declaring \texttt{def Target : Prop :=} followed by that proposition. The front end parses a restricted language into data. It never executes a submitted file. For example, the following goal requests both a witness \(w\) and a count \(k\) for the diamond graph with paths \(0\to1\to2\) and \(0\to3\to2\).
+\begin{quote}\footnotesize
+\begin{verbatim}
+import Census
+open Census
+
+def Target : Prop :=
+  exists w k, Directed.Optimum
+    [(0,1),(1,2),(0,3),(3,2)]
+    [2,2,2,2] w k
+\end{verbatim}
+\end{quote}
+The output specifies a three-move word and \(k=6\). The proof exhibits the word, rules out all shorter competitors and characterizes the number of minimum-length words. Each solution has to move sources \(0,1,3\) once. When \(0\) moves to \(1\), it must do so before \(1\) moves, giving three possible orders. The other branch contributes three more.
+
+For the universal tournament goal, the framework compiles the three replies against \texttt{Tournament.of\_routes}. This lemma assumes three successful Boolean tests. The generated module imports the reduction alone. The finished theorem and the stored schedules are absent from its imported environment. Each verified array discharges a premise. The proof of the distinguishing length consumes that result as a further premise. The choice of reduction is built into this adapter. Nothing in the trial measures automatic invention of the reduction.
+
+For elementary natural-number goals a separate parser accepts bounded syntax with quantifiers, arithmetic and logical connectives. The search tries witness terms, residues, induction, simplification and arithmetic tactics where applicable. Optional model replies select a finite tactic or supply numbers. An accepted negative result is a proof of the negation. A timeout, exhausted search or rejected candidate yields no conclusion.
+
+\subsection{An independent check of a graph search}
+Given a digraph and a target, the program searches the states in Section~\ref{sec:continuations}. Its certificate uses a separate computation. For a state \(s\) and integer \(k\), a proof node asserts that among all completions of length at most \(k\), exactly \(c\) distinct words succeed and all have length \(k\). If the number of mismatched slots exceeds \(k\), the count is zero. Each update can change only one slot. A missing label also forces zero. At \(k=0\) compare the vector with \(f\). Otherwise, for \(s\ne f\), split by the next arc when read backwards and add the children's counts at \(k-1\). The lists of completions are disjoint because these arcs differ. This is a proof by induction with shared subproblems.
+
+The root uses the length of the proposed word. An independent forward check supplies existence. For an unreachable target the prover can instead exhibit a set of live vectors containing the initial vector, closed under every live successor, and excluding \(f\). The same proof applies to a user-specified graph, with finite limits on the number of proof nodes, the size of the closure and the time allowed to Lean.
 
 \subsection{Proposal and criticism}
 A coordinator sends JSON requests to local Python processes. Each request specifies a role and its data. A bounded worker pool permits concurrent execution. The coordinator combines replies in dispatch order and logs hashes of the requests and replies. The processes run trusted software. Two processes can use the same procedure or model and make the same mistakes.
@@ -445,13 +476,56 @@ The quota characterization gives every attainable code. The list has no duplicat
 A matching cardinality on its own would allow an omission offset by a duplicate. Lean's \texttt{Catalogue.certify} checks the code list and the literal words together. For \(n=4,r=2,m=6\) the formal negative controls include two different words with the same profile and a copy with a changed label. Both batches have the expected size and both fail the test.
 
 \subsection{Trust boundary}
-Only bounded lists of natural numbers enter the generated proof templates. A proposer cannot insert a tactic or an axiom through this interface. The standard library development uses Lean 4.19.0. The audit rebuilds the project sources in a fresh directory, records their digests, and checks the reported transitive axiom dependencies of the selected declarations and generated theorems. It permits \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} \citep{leantrust}. The audit rejects warnings and unknown dependencies.
+The compiler renders the parsed statement and trusted proof templates. Workers supply only restricted data such as indices or integer arrays. A proposer cannot insert an arbitrary tactic or an axiom through this interface. The standard library development uses Lean 4.19.0. The audit rebuilds the project sources in a fresh directory, records their digests, and checks the reported transitive axiom dependencies of the selected declarations and generated theorems. It permits \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} \citep{leantrust}. The audit rejects warnings and unknown dependencies.
 
 The trust assumptions include the Lean installation, the formal definitions and their correspondence to the intended problem. The Python coordinator, the graphics, the search chronology and the performance tables are outside the kernel. A supplied equality key in a new domain also needs its own justification. A successful Python replay is labeled separately from a Lean check.
 
 \section{Experiments}\label{sec:experiments}
 
-We ask four questions. Does search find a concrete failure of the initial construction? Can a small fitting procedure recover that construction? Can a batch close a measured coverage deficit? What remains identifiable from incomplete equality evidence on actual agent submissions?
+We first test the reduction, the graph verifier and the fixed-map formula. We then examine the earlier search that led to the optimal profile construction, its reconstruction by a small rule learner, and two trials in which workers proposed entire words.
+
+\subsection{Routing with and without extra credit}
+
+The three abstract graphs and the rule for charging successful inputs were fixed before this trial. The local design record already anticipated a possible four-move schedule. Each fresh read-only Codex CLI process received one arc list, the desired outputs, the two required inputs and the budget rule. No move sequence or preferred extra input was supplied. Each had one attempt and was asked to use no tools. The three recorded replies, all reporting the same model identifier, appear in Table~\ref{tab:routes}. All passed without repair.
+
+With a fixed three-move limit, breadth-first search exhausted \(44,58,188\) reachable maps respectively and returned no answer. Allowing extra credit, it returned
+\[
+  (12,01,13,20),\quad (12,01,23,12),\quad (12,01,13,24).
+\]
+In the third task the four-move search result solves four inputs. The five-move worker result solves five. After gathering, both cost \(n\). Ranking the suffixes solely by their own length would discard this tie. Each triple separately produced a checked proof of Theorem~\ref{thm:two}.
+
+\begin{table}[t]
+\caption{All rank-two targets on five circulants. The last column counts local constructions exceeding the shortest length by one where distances were computed.}
+\label{tab:sweep}
+\centering\footnotesize
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Order & Targets & Exceptional & Above \(n+1\) & One longer\\
+\midrule
+5 & 300 & 20 & 0 & 10\\
+7 & 2,646 & 63 & 0 & 79\\
+9 & 18,360 & 144 & 0 & ---\\
+11 & 112,530 & 275 & 0 & ---\\
+13 & 638,820 & 468 & 0 & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We expanded the construction on all 772,656 targets in Table~\ref{tab:sweep}, checking the action by forward substitution. The worker replies were also expanded on all 970 exceptional targets. Independent full-map searches on \(\kappa_3,\kappa_5,\kappa_7\) recovered worst costs \(6,6,8\), as in \citep[Table~2]{cameron}. All remaining local words at orders five and seven were shortest. We separately enumerated the \(2,24,544\) labeled strong tournaments of orders \(3,4,5\). Their minima were \(6,8,6\). Only 24 of the 544 at order five attained six.
+
+\subsection{Checking the quotient and the search}
+
+We compared ordinary forward distances and shortest-word multiplicities with backward search on all 64 loopless three-site digraphs and all their target tables. Further checks used directed cycles of orders two through five, circulants of orders three and five, and the path-like tournaments of orders four and five. The 11,673 graph--table comparisons, including repeats across families and unreachable targets, all agreed.
+
+We also built the unprojected backwards automata and refined the accepting partition to stability \citep{moore}. For one most expensive map per attainable proper image, including cycles through order six, all 194 partitions matched the predicted equivalences. The final refinement depth, maximized at each rank, matched the independently computed diameter. For Fig.~\ref{fig:tournament}, 285 shared proof nodes certify the minimum and count. The diamond, a directed path with an impossible target and the general distinguishing theorem are separate inputs to the same command.
+
+\subsection{Every letter of a prescribed map}
+
+For cycles of orders two through eight, breadth-first search on the current map and the set of letters used gives both the ordinary and full lengths. For each letter we repeated the calculation with edge cost one for that letter and zero for all others. Across 66,867 attainable maps we compared 133,734 lengths and 1,030,146 component minima. All agreed with Theorem~\ref{thm:specified}. The full-support premium was one for 35 constants and \(nr\) for 8,745 nonconstant maps. It vanished for the rest. Taking the nearest output for each representative independently underestimated the true length 25,946 times. We also compared the reachability criterion against all 50,068 tables through order six.
+
+\subsection{Goal outcomes}
+
+The archive contains 21 runs with 15 proofs, five proofs of negations and one inconclusive search. These are selected tests, including replays and a repeated target. For \(\exists x\in\N,\ x^2=2401\) the initial enumeration stopped at 32. Increasing the bound to 49 gave a verified witness. The other examples include the divisibility of \(n(n+1)(n+2)\) by six, a false threshold for a common word length, and target tables outside the generated semigroup. The outcome counts describe the archive, with no inference about success rates on unseen mathematics.
 
 \subsection{Counterexample search}
 The repository records the search question and grid in an internal commit before the comparison. The protocol is a local design record. The first construction was already available. Table~\ref{tab:explore} reports all results for the specified grid. Each case is a tuple \((n,r,a,q)\). At fixed \(n\), the rank ranges from 1 to \(n-1\).
@@ -551,40 +625,44 @@ At \(k=12\) the probes suffice to prove equality. The seven pairs left in the no
 
 \section{Scope, limitations and reproducibility}\label{sec:scope}
 
-\begin{table}[t]
-\caption{Selected formal results. Names are relative to the \texttt{Census} namespace.}
+\begin{table*}[t]
+\caption{Selected formal results. Names are relative to \texttt{Census}. A generated file checks the actual data used in that trial.}
 \label{tab:formal}
 \centering\footnotesize
 \begin{tabular}{@{}ll@{}}
 \toprule
-Claim & Lean declaration\\
+Claim & Lean declaration or generated file\\
 \midrule
-Common return times & \texttt{uniform}\\
-Classification and length & \texttt{p4}, \texttt{p5}\\
-Trajectory bounds & \texttt{tracks}, \texttt{anchors}, \texttt{window\_bound}\\
-Ordered routing & \texttt{route}\\
-Individual minimum & \texttt{individual\_lower}, \texttt{sharp}\\
-Cut excess & \texttt{cut\_gap}\\
-Budget and unique codes & \texttt{spectrum\_at}, \texttt{returns\_injective}\\
-Minimum probes & \texttt{Probe.minimum\_test}\\
+Gathering and universal lower witness & \texttt{Tournament.complete\_seeds}, \texttt{Tournament.hard\_exists}\\
+Three tasks suffice & \texttt{Tournament.of\_routes}\\
+Rank-two minimum with each set of schedules & \texttt{Tournament.rank\_two\_minimum}, \texttt{Tournament.local\_minimum}\\
+Exact task totals, effects and minimum length & \texttt{Tournament.Count.effects}, \texttt{data/goals/CountRoutes.lean}\\
+Finite graph optimum, number of words, exclusion & \texttt{Directed.receipt}, \texttt{Directed.exclude}\\
+Sharp rank-two distinguishing length & \texttt{Tournament.Continuation.sharp}, \texttt{data/goals/Horizon.lean}\\
+Per-letter minima, spectra and constants & \texttt{MapCost.multiplicities}, \texttt{MapCost.constant\_cost}\\
+Worst fixed-map cost by rank & \texttt{MapCost.spread}, \texttt{MapCost.maximum}\\
+Common return times and profile questions & \texttt{uniform}, \texttt{p4}, \texttt{p5}\\
+Trajectory bounds and routing & \texttt{tracks}, \texttt{anchors}, \texttt{window\_bound}, \texttt{route\_blocks}\\
+Individual minimum and cut excess & \texttt{individual\_lower}, \texttt{sharp}, \texttt{cut\_gap}\\
+Budget, distinct codes and minimum probes & \texttt{spectrum\_at}, \texttt{returns\_injective}, \texttt{Probe.minimum\_test}\\
 Joint support and gap & \texttt{real\_iff}, \texttt{joint\_iff}, \texttt{hole}\\
-Submitted words & \texttt{verify\_word}, \texttt{verify\_optimal}\\
-Complete catalogue & \texttt{Catalogue.certify}\\
-Deadline census & \texttt{Deadline.census\_counts}\\
+Submitted words, catalogue and deadline census & \texttt{verify\_word}, \texttt{verify\_optimal}, \texttt{Catalogue.certify}, \texttt{Deadline.census\_counts}\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-The development formalizes the two mathematical questions as statements about positive iterates. P4 asks for ranks \(2,\ldots,n-1\). The rank-one case follows from the same argument. Allowing non-full words as sources of target profiles in P5 does not enlarge the target set, since Lemma~\ref{lem:uniform} gives necessity without fullness and our witnesses are full. Table~\ref{tab:formal} locates the core proofs. The asymptotic evaluation in Theorem~\ref{thm:loss}, the capacity refinement for partial probes and the general discussion of answer classes are mathematical arguments in the paper. They are outside the formal development.
+The development formalizes P4 and P5 as statements about positive iterates. P4 asks for ranks \(2,\ldots,n-1\). The rank-one case follows from the same argument. Allowing non-full words as sources of target profiles in P5 does not enlarge the target set, since Lemma~\ref{lem:uniform} gives necessity without fullness and our witnesses are full. Table~\ref{tab:formal} locates the core proofs. The asymptotic evaluation in Theorem~\ref{thm:loss}, the capacity refinement for partial probes and the general discussion of answer classes are mathematical arguments in the paper. These are outside the formal development. The same applies to the exceptional frequency in~\eqref{eq:rare}, the arbitrary-rank extension of Theorem~\ref{thm:horizon}, and the state counts in~\eqref{eq:minstates} and~\eqref{eq:cyclestates}. The formal distinguishing theorem covers the rank-two circulant and the matching lower bound over strong tournaments. The letter-count proof extracts blocks from a realizing word. The displayed descent criterion and closed formula for the least lift give the corresponding mathematical construction.
 
 The first construction preceded the executable search. Comparing its lengths with the shortest paths exposed a gap on four states and motivated the sharp bound. The fitting study used a hypothesis class designed with that construction in hand. Its 3,366 test cases measure how often the fitted rule produces a valid word and how often that word has minimum length. The framework can check proposed words and complete a catalogue once the relevant invariant and length bound are known. Finding and proving those bounds remains a separate mathematical task. The pilots used related proposers on too few tasks to estimate performance in other domains.
 
-The release at \url{https://github.com/Ox24/witness-census} includes source, figures, prompts for the proposal tasks, recorded replies, search outputs, theorem statements and checking instructions. The deterministic procedures require Python and the formal checks require the pinned Lean toolchain. Replaying a recorded array requires no access to the model that generated it. A fresh hosted call can return a different array. Literal reduction in Lean also has practical resource limits even when the abstract theorem applies to arbitrarily large parameters.
+Release 1.1.0 at \url{https://github.com/Ox24/witness-census} includes source, figures, prompts for the proposal tasks, recorded replies, search outputs, theorem statements and checking instructions. The deterministic procedures require Python and the formal checks require the pinned Lean toolchain. Replaying a recorded array requires no access to the model that generated it. A fresh hosted call can return a different array. Literal reduction in Lean also has practical resource limits even when the abstract theorem applies to arbitrarily large parameters.
 
 \section{Conclusion}
-The minimum length of a directed-cycle word with prescribed return counts separates into a cost \(a(n-r)\) and a sum of squares forced by ordered trajectories. This identifies every attainable profile at each length and gives a checkable stopping condition for a collection of agents. The first construction reached the correct common length while missing cheaper representatives. The gap between these two claims was the most useful signal from the search.
+A proof obligation can be small even when its quantifiers range over arbitrarily large graphs. In the tournament proof the essential quantity is \(|v|-|S|\). The extra move in one worker reply costs nothing after gathering, and the same three checked replies suffice at every odd order from five. The exact count of legal alternatives gives a separate way to assess how selective the task is.
 
-The probe theorem gives an exact price for identifying a single promised profile with fixed queries. The joint support theorem describes what remains possible when the evidence is incomplete. An open direction within this framework is to choose probes adaptively when the evaluator only needs the two totals. Identifying every row may then be more work than those totals require.
+On cycles, the minimum for a specified map is determined by one common shift of the block outputs. Prescribing only the return profile permits a further minimization, leading to balanced sums of squares. For agents searching from the end, the highest cost of a specified map has a second interpretation as an exact distinguishing length.
+
+For rank three the gathering lemma still applies, but a classification of the terminal configurations would need to control three interacting colors. Whether a bounded list of small routing tasks can settle the next clause of Conjecture~4.2 remains a concrete question. A separate direction is adaptive probing when only the total numbers of distinct and shared answers are needed.
 
 \appendices
 \section{A submitted word and its certificate}\label{app:trace}
@@ -624,8 +702,8 @@ example : Optimal 7 5 1 2
 The conclusion quantifies over all words satisfying the same specification. Only its instantiation uses this particular array. The submitted version is \texttt{submission5} in \texttt{data/swarm.lean}, with zero-based numbering. In the same file the theorem \texttt{catalogue} checks this word and three others against the ordered code list. The four witnesses can thus be checked without trusting a model to know how many answers exist.
 
 \FloatBarrier
-% Balance the final pair of columns in the release build.
-\enlargethispage{-265pt}
+% Align the last two columns for this version of the preprint.
+\enlargethispage{-46pt}
 \bibliographystyle{IEEEtranN}
 \bibliography{references}
 \end{document}

@@ -10,8 +10,27 @@ All experiments below took place on 22 December 2026. The order matters for inte
 4. The small rule learner was a retrospective experiment. Its 360 hypotheses were designed knowing the first construction. Version-space filtering selected a single rule. The rotation and balanced procedures are deterministic controls. There was no training of a neural network.
 5. The quota result led to whole-catalogue verification. The fixed-probe question arose during the analysis of partial evidence. The extra eight-state search and the checks of 406 probe panels were supplementary.
 6. Two subsequent sets of parallel model calls tested whether the verifier could distinguish validity from coverage. [Trial one](swarm-plan.md) was specified in `1e7d5ae` with the runner committed in `4915702`. [Trial two](stress-plan.md) was designed after observing trial one and committed in `2a24591` before its new calls.
+7. The [fixed-map design](map-plan.md) in `17c5795` recorded the conjectured per-letter costs and full-alphabet premium before the new map sweeps. The fixed-map, goal-file and arbitrary-graph tests use local search and arithmetic tactics unless a recorded reply is explicitly named.
+8. The [tournament design](tournament-plan.md) in `8cf6b9e` records the geometric reduction after exploratory small tournaments. The three tasks and runner were committed in `eb56f53`. Three fresh worker calls supplied [these arc indices](../data/routing.replies.json). The design already suggested a four-step plan. The prompts withheld all sequences and choices of extra inputs.
+9. The [continuation plan](continuations-plan.md) in `269bef9` recorded the predicted minimum automata, distinguishing lengths and cycle diameters before the new comparisons. The projection had already been used to count puzzle certificates. Subsequent work proved the sharp cycle diameter and the rank-two distinguishing result in Lean.
 
-## What was observed
+## New checks in 1.1.0
+
+| Test | Result | Interpretation |
+|---|---|---|
+| [Routing trial](../data/routing.json) | Three single replies of lengths 4, 4 and 5, all accepted | Each solves one finite task covering a family of orders. No retries or repairs in this trial. |
+| [Independent search](../data/goals/RankTwo.lean) | Three shortest suffixes, lengths 4, 4 and 4 | Fixed budget three failed on all three tasks. Four moves with four credits tie five moves with five credits. |
+| [Schedule census](../data/goals/CountRoutes.lean) | 4 × 4 × 138 = 2,208 triples, eight action triples | Includes idle moves. Counts apply to the designated arc lists, not to all proofs of the conjecture. |
+| [Rank-two expansion](../data/tournaments.json) | 772,656 targets of orders 5, 7, 9, 11 and 13 | All within the bound. Replayed worker endings on the 970 exceptional targets. The local construction used one avoidable move for 10 of 300 and 79 of 2,646 targets at five and seven sites. |
+| [Fixed maps](../data/maps.json) | 66,867 maps through order eight, 133,734 lengths, 1,030,146 component minima | An independent search verified the ordinary and full lengths and each individual letter count. Nearest representatives alone underestimated length 25,946 times. |
+| [Continuation tests](../data/continuations.json) | 11,673 comparisons, 194 unprojected automata minimized | Includes all 64 loopless three-site graphs and repeats across named families. The three-site fork demonstrates that safe merging can retain redundant states. |
+| [Goal archive](../data/goals) | 21 runs with 15 proofs, five refutations, one inconclusive run | Includes both sets of route replies and two bounds on one arithmetic problem. These are selected tests, not a held-out benchmark. |
+
+The three tournament workers were separate read-only Codex CLI processes with one puzzle per call. Each prompt requested an array of arc indices and no tool or file use. All reported `gpt-6.3-astra`. The [worker proof](../data/goals/RankTwoReplay.lean) imports the reduction and supplies the three arrays as arc pairs. Local search alone is sufficient for these small tasks. The experiment demonstrates integration and a difference between two cost criteria. It cannot establish that the workers discovered the reduction or that a model is necessary.
+
+The [five-site target](../data/goals/Shortest.json) has 23 minimum words of length six. Its backward search reaches 172 live states by the first successful level. Its proof has 285 subproblems because remaining budget is part of the proof node. An independent forward search and the demo check the count. The [diamond](../data/goals/Diamond.json) and [unreachable path](../data/goals/NoPath.json) use caller-supplied graphs. [BeyondBound](../data/goals/BeyondBound.json) was unknown at 32. [Recovered](../data/goals/Recovered.json) proves the same statement with a larger search bound of 49.
+
+## Earlier profile and deadline checks
 
 | Artifact | Unit of analysis | Observation |
 |---|---|---|

@@ -345,7 +345,163 @@ def chronology():
                      arrowstyle="-|>",mutation_scale=7,color=I,lw=.8,shrinkA=0,shrinkB=0))
     save(fig,"counterexample")
 
+def tournament():
+    from math import cos, sin, pi, hypot
+    from census.tournament import circle_word
+    fig,ax=page(177)
+    lab(ax,3,9,"(a)   Five-site tournament",8.6,True)
+    lab(ax,155,9,"(b)   A six-move realization",8.6,True)
+    lab(ax,345,9,"(c)   All 300 rank-two maps",8.6,True)
+    for x1,x2 in [(3,140),(155,329),(345,491)]:
+        line(ax,x1,20,x2,20,I,.85)
+    xy=[(71+56*sin(2*pi*i/5),87-56*cos(2*pi*i/5)) for i in range(5)]
+    table=[4,1,1,4,4]
+    for i,(x,y) in enumerate(xy):
+        for d in [1,2]:
+            xx,yy=xy[(i+d)%5]
+            length=hypot(xx-x,yy-y)
+            dx,dy=(xx-x)/length,(yy-y)/length
+            arrow(ax,x+11*dx,y+11*dy,xx-12.5*dx,yy-12.5*dy,c=G if d==2 else I,
+                  lw=.75 if d==2 else 1.08)
+        node(ax,x,y,i,table[i]==4,9.2)
+    for x,t,c in [(4,"Target 4",True),(75,"Target 1",False)]:
+        ax.add_patch(Circle((x+7,157),3.7,facecolor=I if c else "white",edgecolor=I,lw=.8))
+        lab(ax,x+16,157,t,7.8)
+    plans={k:v["word"] for k,v in data("routing.replies").items()}
+    solution=circle_word(table,plans)
+    word=solution["word"]
+    assert len(word)==6 and len(solution["prefix"])==2
+    image=list(range(5))
+    lab(ax,157,31,"Move",7.6,True)
+    lab(ax,268,31,"Sites of tokens 0 to 4",7.6,True,"center")
+    for step in range(7):
+        y=47+step*17
+        if step==2:
+            line(ax,155,y+8.5,329,y+8.5,G,.65,"--")
+        if step:
+            i,j=word[step-1]
+            prev=image
+            image=[j if a==i else a for a in image]
+            label=f"{i}  →  {j}"
+        else:
+            label="Start"
+        if step>=3:
+            box(ax,155,y-7,37,14,P,"white")
+        lab(ax,157,y,label,7.8,step==0)
+        for k,pos in enumerate(image):
+            x=215+k*25
+            if step and prev[k]!=pos:
+                box(ax,x-7,y-6,14,12,I,I)
+                lab(ax,x,y,pos,7.9,True,"center","white")
+            else:
+                lab(ax,x,y,pos,7.9,False,"center")
+    assert image==table
+    line(ax,155,159,329,159,G,.6)
+    lab(ax,155,169,"Two gathering moves, four final moves",7.6)
+    counts=data("tournaments")["circulants"][1]["distances"]
+    lab(ax,346,31,"Minimum",7.6,True)
+    lab(ax,393,31,"Number of targets",7.6,True)
+    for j in range(3,7):
+        val=counts[str(j)]
+        y=51+(j-3)*20
+        lab(ax,356,y,j,8.0,True,"center")
+        box(ax,376,y-5.8,val*.8,11.6,I if j==6 else "#cccccc",I if j==6 else "#cccccc")
+        lab(ax,381+val*.8,y,val,7.7,True)
+    line(ax,345,126,491,126,G,.6)
+    example=data("goals/Shortest")["evidence"]
+    assert example["table"]==table and example["length"]==6
+    lab(ax,346,138,"The target in (b)",7.9,True)
+    lab(ax,346,152,str(example["count"])+" shortest words",8.0)
+    lab(ax,346,166,"No word of length five or less",7.7)
+    save(fig,"tournament")
+
+
+def fixed():
+    from census.maps import solve_map
+    fig,ax=page(139)
+    lab(ax,3,9,"(a)   A map made with one letter",8.6,True)
+    lab(ax,245,9,"(b)   The cost of requiring all four letters",8.6,True)
+    for x1,x2 in [(3,222),(245,491)]:
+        line(ax,x1,20,x2,20,I,.85)
+    lab(ax,3,34,"Input",7.7,True)
+    lab(ax,3,92,"Output",7.7,True)
+    for i,j in enumerate([1,1,2,3]):
+        x=63+46*i
+        node(ax,x,34,i,i==0)
+        node(ax,x,92,i,i==1)
+        if i==0:
+            arrow(ax,x+6,42,x+39,83,c=I,lw=1.1)
+        else:
+            arrow(ax,x,44,x,82)
+    lab(ax,3,114,"The one-letter word 0 already sends",7.95)
+    lab(ax,3,128,"all four inputs to the prescribed outputs.",7.95)
+    lab(ax,246,33,"Input block",7.7,True)
+    for x in range(9):
+        xx=321+x*20.8
+        lab(ax,xx,33,x,7.7,False,"center")
+        line(ax,xx,42,xx,99,"#d4d4d4",.5)
+    for i,(label,start,end) in enumerate([("0 and 1",0,1),("2",2,2),("3",3,3)]):
+        y=51+i*21
+        lab(ax,246,y,label,8)
+        x=321+start*20.8
+        xx=321+end*20.8
+        if start!=end:
+            arrow(ax,x,y,xx-2,y,c=I,lw=1.4)
+        ax.add_patch(Circle((x,y),2.3,facecolor=I,edgecolor=I,zorder=4))
+        arrow(ax,xx+2,y,xx+4*20.8,y,c=G,lw=1.05,style="--")
+    a,b=[solve_map([1,1,2,3],q)["counts"] for q in (False,True)]
+    assert a==[1,0,0,0] and b==[4,3,3,3]
+    lab(ax,246,114,"Ordinary counts",7.9,True)
+    lab(ax,337,114,"(1, 0, 0, 0)",7.9)
+    lab(ax,427,114,"Length 1",7.9)
+    lab(ax,246,128,"Full counts",7.9,True)
+    lab(ax,337,128,"(4, 3, 3, 3)",7.9)
+    lab(ax,427,128,"Length 13",7.9)
+    save(fig,"fixed-map")
+
+
+def residuals():
+    fig,ax=page(151)
+    lab(ax,3,9,"(a)   Endings tested against target (4, 1, 1, 4, 4)",8.6,True)
+    lab(ax,310,9,"(b)   Backward search",8.6,True)
+    for x1,x2 in [(3,291),(310,491)]:
+        line(ax,x1,20,x2,20,I,.85)
+    for x,label in [(3,"Ending"),(59,"Projected outputs"),(186,"Prefix comparison")]:
+        lab(ax,x,32,label,7.7,True)
+    labels=["Empty","0 → 2","0 → 1","4 → 1"]
+    states=[list(range(5)),[2,1,2,3,4],[1,1,2,3,4],[0,1,2,3,1]]
+    notes=["Reference","Same completions","Adds completions","Loses target 4"]
+    for row,(name,xs,note) in enumerate(zip(labels,states,notes,strict=True)):
+        y=49+row*20
+        lab(ax,3,y,name,7.9)
+        for j,v in enumerate(xs):
+            x=65+23*j
+            if v in (1,4):
+                box(ax,x-8,y-7,16,14,I if v==4 else "white",I)
+                lab(ax,x,y,v,8.0,True,"center","white" if v==4 else I)
+            else:
+                lab(ax,x,y,"–",8.2,True,"center",G)
+        lab(ax,186,y,note,7.8)
+    line(ax,3,121,291,121,G,.55)
+    lab(ax,3,136,"3,006 maps reduce to 181 continuation classes.",7.9)
+    row=data("goals/Shortest")["evidence"]
+    widths=row["widths"]
+    assert sum(widths)==172
+    lab(ax,310,32,"New live states at each depth",7.7,True)
+    for j,h in enumerate(widths):
+        x=321+26.2*j
+        box(ax,x-7,109-h,14,h,I if j==6 else "#bdbdbd",I if j==6 else "#bdbdbd")
+        lab(ax,x,102-h,h,7.7,True,"center")
+        lab(ax,x,118,j,7.5,False,"center")
+    line(ax,310,109,490,109,G,.65)
+    lab(ax,310,136,"172 states seen by the first hit at six",7.9)
+    save(fig,"continuations")
+
+
 if __name__=="__main__":
+    tournament()
+    fixed()
+    residuals()
     quotient()
     lifts()
     budget()

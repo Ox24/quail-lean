@@ -1,0 +1,53 @@
+\section{When two endings admit the same prefixes}\label{sec:continuations}
+
+Consider agents that propose suffixes of words realizing a fixed map \(f\) on a digraph \(G\). A search can discard one suffix in favor of a shorter one if they admit the same prefixes. To count shortest words it must also retain the multiplicity of equal-cost proposals. Let
+\begin{equation}\label{eq:equivalent}
+ u\equiv_f v\quad\Longleftrightarrow\quad
+ \forall w,\quad (g_{wu}=f\ \Longleftrightarrow\ g_{wv}=f),
+\end{equation}
+where words are legal and may be empty. This is the usual residual-language equivalence for recognizing words read backwards \citep{nerode,moore}. We impose no full-support requirement here.
+
+For \(D=\im f\) use the marked vector \(s_v\) of Section~\ref{sub:certcounts}. A vector is \emph{live} if every element of \(D\) occurs. Merge all other vectors into one dead state. Prepending arcs can only copy available entries, so a missing value cannot reappear. Equal live vectors or two dead vectors always imply~\eqref{eq:equivalent}. The converse can fail. On three sites with only \(2\to0,2\to1\), let \(f=(0,1,0)\). The empty ending and the ending \(2\to1\) differ at site 2, yet accept exactly the prefixes whose first arc is \(2\to0\). There are three live vectors and only two equivalence classes.
+
+\begin{definition}
+The distinguishing length \(H(G,r)\) is the smallest \(d\) such that, for every attainable target of rank \(r\), testing all prefixes of length at most \(d\) suffices to decide~\eqref{eq:equivalent} for every pair of suffixes.
+\end{definition}
+
+\begin{theorem}[Sharp distinguishing length]\label{thm:horizon}
+For a strong tournament or directed cycle \(G\) and \(1\le r<n\), the marked vectors with all dead states merged give exactly the classes of~\eqref{eq:equivalent}. Moreover,
+\begin{equation}\label{eq:horizon}
+ H(G,r)=\ell(G,r).
+\end{equation}
+In particular \(\kappa_n\) minimizes \(H(T,2)\) over strong tournaments at odd \(n\ge5\), with value \(n+1\).
+\end{theorem}
+\begin{proof}
+Suppose two marked vectors remain distinct. Interchange the suffixes if needed so that \(u\) is live and at some site \(x\) we have \(s_u(x)=a\in D\), \(s_v(x)\ne a\). If \(v\) is dead, take \(a\) to be a missing value. Otherwise at a differing entry at least one mark is nonblank. Choose one preimage \(x_b\) under \(g_u\) of each \(b\in D\), choosing \(x_a=x\). Put
+\[
+                        h(i)=x_{f(i)}.
+\]
+Then \(h\) has rank \(r\). For strong tournaments, every singular transformation is available \citep[Sec.~3]{cameron}. For directed cycles and \(r\ge2\), the chosen preimages occur in the same cyclic order as their target labels because \(g_u\) preserves cyclic order. This also holds if \(u\) is empty. The blocks of \(h\) are the blocks of \(f\), with values relabeled in that order. Thus \(h\) is attainable by Section~\ref{sec:maps}. For \(r=1\) it is constant. A shortest word for \(h\) finishes correctly with \(u\) and fails with \(v\). Its length is at most \(\ell(G,r)\).
+
+Conversely, take a target achieving \(\ell(G,r)\). Compare the empty suffix with a constant suffix to a site outside \(D\). Only a word realizing \(f\) distinguishes them. This proves sharpness. For rank two, one can use just a single arc between the two target labels to destroy a value in a tournament. The Lean proof uses that arc, the rank-two construction and Lemma~\ref{lem:hard}, avoiding any reliance on a general generation theorem.
+\end{proof}
+
+\subsection{The exact number of classes}
+
+For a strong tournament with \(r\le n-2\), every vector containing all \(r\) labels is attainable. Replace each blank by the same site outside \(D\). The resulting map has rank at most \(r+1<n\). Inclusion--exclusion gives the minimum number of states, counting the dead state,
+\begin{equation}\label{eq:minstates}
+  1+\sum_{j=0}^r(-1)^j\binom rj(r+1-j)^n .
+\end{equation}
+At \(r=n-1\), a live vector with a blank lifts only to a permutation. Only the identity is possible, since any first arc identifies two inputs. The vectors without blanks have one repeated label. This gives \(2+\binom n2 r!\) classes including the identity and the dead state.
+
+For a cycle and \(r\ge2\), let \(g\) count the gaps between consecutive required labels that contain at least one site outside \(D\). Choose the start of the first required block in \(n\) ways. Each of the \(r\) labeled blocks has positive length. Each of the \(g\) allowed intervening blank blocks has nonnegative length. A blank block can be realized using a single value from the corresponding gap. Thus the number of classes is
+\begin{equation}\label{eq:cyclestates}
+ 1+n\binom{n+g-1}{r+g-1}-(n-1)\ind{r+g=n}.
+\end{equation}
+Indeed, a lift could be forced to be a permutation only if all \(n\) inputs form singleton blocks after filling the blanks. This requires \(r+g=n\). The all-singleton pattern then has \(n\) rotations, of which only the identity is attainable. All other patterns lift to singular maps in cyclic order. At \(r=1\), a proper nonempty marked interval gives \(n(n-1)\) choices. Add the all-marked and dead vectors and remove one impossible rotation when \(n=2\).
+
+\begin{figure*}[t]
+\figfull{continuations}
+\caption{\textbf{Searching from the end.} A dash represents any output outside \(\{1,4\}\). The first two endings admit exactly the same prefixes. The third accepts extra prefixes. The last can never supply site 4. In (b) each bar counts newly reached live vectors. The search completes the first successful level so that all shortest words are counted.}
+\label{fig:continuations}
+\end{figure*}
+
+For the target in Fig.~\ref{fig:tournament}, the full transformation graph has \(5^5-5!+1=3{,}006\) states. Equation~\eqref{eq:minstates} gives \(3^5-2\cdot2^5+2=181\) residual classes. Figure~\ref{fig:continuations} shows the vectors reached by the shortest-word search. A shortest path to each vector suffices for optimization. For counting, every incoming arc from the preceding level adds its predecessor's multiplicity. A later arrival can be discarded because the prefix that would complete it also completes an earlier arrival. With \(M\) reachable marked states, this takes at most \(M|E|\) transition examinations, each costing \(O(n)\) for explicit arrays, apart from integer arithmetic. \(M\) can be exponential.

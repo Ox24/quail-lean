@@ -1,0 +1,144 @@
+\section{The rank-two tournament minimum}\label{sec:tournament}
+
+An arc \(ij\) of a loopless digraph \(G\) on \(X_n=\{0,\ldots,n-1\}\) sends \(i\) to \(j\) and fixes all other sites. We read arcs left to right. The map \(g_w\) of a word \(w\) records where each of the \(n\) initial tokens finishes. Thus \(g_{uv}=g_v\circ g_u\). Tokens at the same site move together forever. Write \(\ell_G(f)\) for the least word length realizing \(f\), and
+\[
+ \ell(G,r)=\max\{\ell_G(f):|\im f|=r,\ \ell_G(f)<\infty\}.
+\]
+The empty word acts as identity. All ranks in the maximum will be strictly less than \(n\).
+
+A tournament has precisely one arc on each unordered pair. It is strong if each nonempty proper subset has an outgoing arc. At odd order \(n=2m+1\), let \(\kappa_n\) have arcs from \(x\) to \(x+1,\ldots,x+m\) modulo \(n\). This tournament is strong since a clockwise trip of at most \(2m\) steps splits into at most two arcs.
+
+\begin{theorem}[Rank two]\label{thm:two}
+For every odd \(n\ge5\), with the minimum taken over strong tournaments of order \(n\),
+\begin{equation}\label{eq:ranktwo}
+ \min_T \ell(T,2)=\ell(\kappa_n,2)=n+1.
+\end{equation}
+In fact every strong \(T\) has a rank-two map of minimum length exactly \(n+1\). On \(\kappa_n\) every two-valued map can be realized within this bound.
+\end{theorem}
+
+This proves the rank-two clause of Cameron et al.'s Conjecture~4.2 \citep{cameron} in the indicated range. The numerical formula needs a restriction at order three. The paper's own Table~2 gives six there, also obtained for a reverse arc at distance two by its Lemma~3.10. We make no assertion about the higher ranks or uniqueness of the minimizer.
+
+\subsection{How to charge a final sequence of moves}
+
+Color each input \(i\) by its requested output \(f(i)\). Call a site \(x\) a \emph{root} of its color if every vertex of that color has a path of that color to \(x\), allowing a path of length zero. Every nonempty induced subtournament has a root. Scan its vertices, keeping a current root. Replace the root by a newly scanned vertex if the current root points to it. Otherwise that vertex already reaches the root. This is the gathering step used in \citep[Lem.~3.9]{cameron}.
+
+\begin{lemma}[Completion from a suffix]\label{lem:credit}
+Let \(G\) be any finite digraph and \(f\) any target. A legal suffix \(v\) has a set \(S\) of successful inputs if \(g_v(i)=f(i)\) for \(i\in S\). Suppose every input has a monochromatic path to \(S\). Then some prefix \(u\) satisfies
+\begin{equation}\label{eq:credit}
+ g_{uv}=f,\qquad |uv|=n+|v|-|S|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Unless \(S=X_n\), follow a path from outside \(S\) to its first entry. The crossing arc \(ij\) has \(i\notin S\), \(j\in S\) and \(f(i)=f(j)\). Prepend it to \(v\). Every input of \(S\) retains its old result and input \(i\) now finishes at \(g_v(j)=f(i)\). Enlarge \(S\) by \(i\). All original paths still meet the enlarged set. After \(n-|S|\) such steps the word is complete.
+\end{proof}
+
+For two colors it suffices to include a root of each. Charging exactly two roots gives a budget of three arcs for \(v\). Charging every successful input permits
+\[
+                         |v|\le |S|+1 .
+\]
+This change has a measurable effect. The three finite tasks below all fail at a fixed budget of three. Each becomes feasible with the additional credit.
+
+\subsection{A lower bound in every strong tournament}
+
+\begin{lemma}\label{lem:hard}
+Every strong tournament of order \(n\ge3\) realizes a rank-two map of minimum length \(n+1\).
+\end{lemma}
+\begin{proof}
+Choose a directed triangle \(b\to c\to a\to b\). For existence, take an outgoing arc from the set of out-neighbors of \(b\), say \(c\to a\). Its head cannot be \(b\), so \(a\to b\). Prescribe \(f(b)=a\) and \(f(i)=b\) for \(i\ne b\).
+
+Every input changes site. Each vertex must occur as a source, hence a word of at most \(n\) arcs must use each source exactly once. When \(b\) first moves, its destination \(j\) differs from both \(a\) and \(b\). If \(j\) has yet to move, its token merges with that of \(b\), although their outputs differ. If \(j\) has already moved, the token from \(b\) can never leave \(j\). Both alternatives are impossible.
+
+For attainment let \(R\) consist of all roots of \(X_n\setminus\{b\}\). Any out-neighbor of a root inside this color is another root. Strong connectivity therefore gives \(x\in R\) with \(x\to b\). In particular \(x\ne c\). The three arcs \(bc,xb,ca\) send \(b\) to \(a\) and \(x\) to \(b\). Apply Lemma~\ref{lem:credit} with \(S=\{b,x\}\).
+\end{proof}
+
+\subsection{When either root can finish directly}
+
+Let the target values be \(a,b\), with fibers \(A,B\). Suppose one fiber, say \(A\), has a root \(x\) with \(x=a\) or \(x\to a\). Take any root \(y\) of \(B\). We can send both roots to their targets in at most three moves.
+
+First suppose \(x=a\). Keep it there. If \(y\ne b\) and \(y\) has no arc to \(b\), use \(y\to y+m\to b\). If \(y+m=x\), use \(y\to y+1\to y+m+1\to b\), omitting the last arc when its ends coincide. Both intermediate sites avoid \(x\) because \(m\ge2\). The shorter cases need at most a single arc.
+
+Now suppose \(x\to a\). If \(y=b\) this one arc suffices. For \(y\to b\), move \(x\) first unless \(a=y\), in which case move \(y\) first. A two-way swap by direct arcs is impossible in a tournament. For a route \(y\to z\to b\), the following orders work:
+\[
+ \begin{array}{c|c}
+ z=x & xa,\ yx,\ xb\\
+ z=a & ya,\ ab,\ xa\\
+ z\notin\{x,a\} & yz,\ xa,\ zb
+ \end{array}
+\]
+In the first row \(a\ne y\) and in the second \(b\ne x\), by asymmetry of the arcs. Thus the two required tokens never merge. Apply Lemma~\ref{lem:credit} to the two roots.
+
+\subsection{Three tasks suffice at every remaining order}
+
+If neither color has such a root, every root of \(A\) lies strictly within the forward semicircle from \(a\). Choose \(x\) furthest clockwise from \(a\) among those roots. Every out-neighbor of \(x\) must lie in \(B\). Otherwise that neighbor is another root of \(A\), further clockwise from \(a\), since the combined displacement is at most \(2m<n\). Make the analogous choice \(y\) for \(B\). Exchange the names of the colors if needed so that \(x\to y\), then rotate to \(x=0\). If \(y<m\), vertex \(m\) is a common out-neighbor, which would require it to have both colors. We obtain
+\begin{align}
+ y&=m,& A&=\{0,m+1,\ldots,2m\},\nonumber\\
+ B&=\{1,\ldots,m\},&
+ a&\in[m+1,2m],\quad b\in[0,m-1].\label{eq:terminal}
+\end{align}
+Here the ranges are ordinary integer intervals. In particular \(m\to a\) and \(a\to0\).
+
+\begin{table*}[t]
+\caption{Three finite routing tasks and the first worker replies. Indices in an arc refer to positions in the sites column, starting at zero.}
+\label{tab:routes}
+\centering\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Case & Sites in index order & Target indices & Allowed arcs & Worker word & Successful indices\\
+\midrule
+\(b=0\) & \(0,m,w,a\) & \(3033\) & \(01,12,13,20,30\) & \(12,01,13,20\) & \(0,1,3\)\\
+\(b>0,\ a=2m\) & \(0,m,a,b\) & \(2323\) & \(01,03,31,12,20,23\) & \(12,23,01,12\) & \(0,1,3\)\\
+\(b>0,\ a<2m\) & \(0,m,2m,a,b\) & \(34334\) & \(01,04,41,12,13,20,24,30,32\) & \(20,12,24,01,13\) & \(0,1,2,3,4\)\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+In the first row of Table~\ref{tab:routes}, choose \(w\in[m+1,2m]\setminus\{a\}\), possible since \(m\ge2\). In the second and third rows, \(2m\to b\) since the displacement is \(b+1\le m\). In the third, \(a\to2m\). All other listed arcs follow from~\eqref{eq:terminal} by taking forward differences. Unspecified arcs can be ignored.
+
+The listed sites are distinct in each row. Replacing indices by these sites commutes with applying every listed arc. Thus every successful index in a row gives a successful input of the full problem. The first two indices are always the two roots. Direct application gives the last column. The three costs \(|v|-|S|\) are \(1,1,0\). Lemma~\ref{lem:credit} supplies the remaining moves. Together with Lemma~\ref{lem:hard} this proves Theorem~\ref{thm:two}. \hfill\(\square\)
+
+\begin{figure*}[t]
+\figfull{tournament}
+\caption{\textbf{The second task at \(m=2\).} Vertices in (a) are shaded by requested destination. The entries highlighted in (b) change on that move. The four final arcs already solve inputs \(0,1,2\), including roots \(0,2\). The first two arcs gather the other inputs. The bars in (c) count distinct maps by their minimum length. For this particular map Lean also checks that exactly 23 words attain length six.}
+\label{fig:tournament}
+\end{figure*}
+
+\subsection{How often the exceptional tasks occur}
+
+Conversely, both induced subtournaments in~\eqref{eq:terminal} are transitive with unique roots at their clockwise ends. Neither root can finish directly. The larger fiber determines the rotation uniquely. Hence there are \(nm^2\) such targets, split as \(nm,n(m-1),n(m-1)^2\) in table order. There are \(\binom n2(2^n-2)\) two-valued maps, so the exceptional fraction is
+\begin{equation}\label{eq:rare}
+ \frac{nm^2}{\binom n2(2^n-2)}=\frac{m}{2^n-2}.
+\end{equation}
+At \(n=13\) the three tasks govern 468 of 638,820 targets. A test set of 100 independent uniform targets misses all three tasks with probability \((1-6/8190)^{100}\), about \(0.929\). A proof by cases makes this small set obligatory.
+
+\subsection{Counting the possible certificates}\label{sub:certcounts}
+
+Write \(p\) for one row's finite graph with \(k\) sites, edge list \(E_p\) and requested map \(h\). A word is accepted if it solves indices \(0,1\) and has length at most one plus its number of successful inputs. This allows idle moves. Put \(D=\im h\). For a suffix \(v\), retain the vector
+\[
+ s_v(i)=\begin{cases}g_v(i)&g_v(i)\in D,\\ \bot&\text{otherwise.}\end{cases}
+\]
+Prepending arc \(ij\) replaces only entry \(i\) by entry \(j\). Denote this update by \(P_{ij}\). Let \(A_d(s)\) be the indicator of acceptance at length \(d\), computed by matching \(s(i)\) to \(h(i)\). For \(d\le k+1\), set
+\begin{align}
+ B_{k+1}(s)&=A_{k+1}(s),\nonumber\\
+ B_d(s)&=A_d(s)+\sum_{ij\in E_p}B_{d+1}(P_{ij}s)
+                       \quad(d\le k).\label{eq:back}
+\end{align}
+The total is \(B_0(s_\epsilon)\). Indeed no acceptable word can exceed \(k+1\) letters. Every nonempty extension of a given suffix has a unique next arc when read backwards. Induction proves~\eqref{eq:back}. Two arcs leading to the same vector contribute twice. At each depth there are at most \(3^k\) vectors.
+
+\begin{table}[t]
+\caption{Accepted suffix words and their induced maps for Table~\ref{tab:routes}. No word of length below four succeeds.}
+\label{tab:wordcounts}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Task & 4 & 5 & 6 & Total & Induced maps\\
+\midrule
+Return & 2 & 2 & 0 & 4 & \(3003,\;3033\)\\
+Coincide & 2 & 2 & 0 & 4 & \(2323,\;2333\)\\
+Separate & 3 & 63 & 72 & 138 & \(34334,\;34434\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The totals in Table~\ref{tab:wordcounts} give \(4\cdot4\cdot138=2{,}208\) ordered choices of one certificate per row. Identifying words that act identically on every site leaves \(2^3=8\) choices. These counts refer to the displayed arc lists. Enlarging a graph or identifying words under further symmetries changes the problem.
+
+The formal calculation proves the recurrence equal to counting distinct acceptable words. A generator shares 541 intermediate lemmas across the three evaluations. It also supplies lists of \(4,4,138\) distinct passing words. Equality with the totals proves exhaustiveness, allowing Lean to check the two effects and the minimum length in each row. A separate forward calculation on complete maps gives the breakdown by length.

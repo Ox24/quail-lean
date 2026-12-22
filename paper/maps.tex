@@ -1,0 +1,73 @@
+\section{The cost of a specified map}\label{sec:maps}
+
+We now fix the entire transformation \(f\), as in P2 of \citep{wojcik}. The minimum in that question ranges over all nonempty words. We also compute the cost of requiring the full alphabet. For a word \(w\), let \(d_j(w)\) be the number of copies of letter \(j\). Inequalities of count vectors are componentwise.
+
+\subsection{Blocks and the least lift}
+
+A constant map is always attainable. A nonconstant table \(f(0),\ldots,f(n-1)\) of rank \(r\) is attainable by a nonempty word exactly when \(r<n\) and there is one strict descent, counting the last-to-first comparison. To see necessity, the first letter identifies two adjacent inputs. Each letter lifts to the nondecreasing function
+\[
+ t\longmapsto t+\ind{t\bmod n=j}
+\]
+on \(\Z\). Consequently the lift \(F_w\) of the word satisfies
+\[
+ F_w(t+n)=F_w(t)+n,\qquad F_w(t)\ge t .
+\]
+In moving through one period a monotone lift can cross a residue boundary only once. A nonconstant cyclic list must descend somewhere. For sufficiency, cut the table just after its descent. Its equal-value blocks occur in increasing order and each output has one cyclic block. The construction below realizes it.
+
+Take the block starts \(B_0<\cdots<B_{r-1}\) in \([0,n)\), marked by \(f(B_i-1)\ne f(B_i)\), with arguments reduced modulo \(n\). Extend by \(B_{i+r}=B_i+n\). Let \(e_i=B_{i+1}-1\). Choose strictly increasing lifts \(U_i\) of \(f(B_i)\) with \(U_0=f(B_0)\), \(U_{i+r}=U_i+n\). Define
+\begin{equation}\label{eq:commonshift}
+ h=\max_{0\le i<r}\left\lceil\frac{e_i-U_i}{n}\right\rceil,\qquad
+ T_i=U_i+nh .
+\end{equation}
+This shift is common to all the blocks. Set
+\begin{equation}\label{eq:countvector}
+ c_j=\sum_{i=0}^{r-1}\#\{t\in[B_i,T_i):t\equiv j\bmod n\}.
+\end{equation}
+
+\begin{theorem}[Letter counts for a fixed map]\label{thm:specified}
+For an attainable nonconstant \(f\), the possible count vectors \(d\) are exactly those satisfying one of
+\begin{align}
+ &d\ge c,\quad \operatorname{supp}d=\operatorname{supp}c,\label{eq:firstcone}\\
+ &d\ge c+r\mathbf{1}.\label{eq:secondcone}
+\end{align}
+The ordinary minimum length is \(\sum_i(T_i-B_i)\). If \(c\) omits a letter, requiring any one omitted letter forces full support and raises the minimum by exactly \(nr\). Otherwise the ordinary minimum is already full. For a constant map to \(b\), the attainable vectors are exactly those with \(d_j\ge1\) for \(j\ne b\). Its two minima are \(n-1\) and \(n\).
+\end{theorem}
+\begin{proof}
+The construction in Lemma~\ref{lem:route} works after translating the origin and weakening its domination condition to \(T_i\ge e_i\). Its invariant \(\max(x,Z_i)\) still sends the last input of each block to \(T_i\). Each emitted letter advances exactly one representative. Thus the construction realizes \(c\). Translating all \(T_i\) by a further \(n\) adds exactly \(r\) occurrences of every letter.
+
+For any competing word, two consecutive inputs in the same block have equal lifted outputs. Their difference would otherwise be \(n\), consuming the entire increase of one period and making the residue map constant. At block changes the lift increases strictly. The lifted block outputs therefore differ from \(T_i\) by a common multiple \(kn\). They must reach their last inputs, so~\eqref{eq:commonshift} implies \(k\ge0\). Representatives with distinct final outputs can never merge. Counting their crossings of site \(j\) gives \(d_j\ge c_j+kr\) independently for every \(j\).
+
+If \(k=0\), every input has the same displacement as under the constructed word. Input \(j\) moves at least once exactly when letter \(j\) occurs. Indeed its first move requires that letter, and the first occurrence of \(j\) must move the token initially there. Hence the supports agree. If \(k>0\), the second inequality follows. Conversely \(f_j^2=f_j\) lets us repeat any present letter arbitrarily, yielding every vector in~\eqref{eq:firstcone} or~\eqref{eq:secondcone} from the respective construction.
+
+For the constant map, every input except \(b\) must move. The cyclic list \(b+1,\ldots,b+n-1\) modulo \(n\) sends them all to \(b\). Prepending \(b\) leaves the result constant. Repetition proves the claim.
+\end{proof}
+
+All nonnegative letter prices have a common minimizing word, both with and without the full-alphabet requirement. For the map \((0,0,1)\), taking the nearest copy of each block output separately would predict two moves. The first block must reach input 1, so its target 0 lifts to 3. The next output must then lift to 4. The true cost is \((3-0)+(4-2)=5\).
+
+\begin{figure*}[t]
+\figfull{fixed-map}
+\caption{\textbf{Three additional turns.} The single letter \(0\) realizes \((1,1,2,3)\). In (b) the solid segment accounts for this step. Dashed segments show one extra turn for each of the three representatives on the unrolled cycle. Using any omitted letter forces all three turns, even at zero price for some letters.}
+\label{fig:fixed}
+\end{figure*}
+
+\subsection{The worst map at each rank}
+
+\begin{theorem}[Directed-cycle diameter at rank \(r\)]\label{thm:worst}
+Write \(C_n^\to\) for the directed cycle. For \(2\le r<n\),
+\begin{equation}\label{eq:diam}
+ \ell(C_n^\to,r)=r(2n-r-1).
+\end{equation}
+At rank one the value is \(n-1\).
+\end{theorem}
+\begin{proof}
+Let \(F\) be the least lift and \(p_x=F(x)-x\). Some \(x\) satisfies \(p_x<n\), since otherwise subtracting \(n\) everywhere would still reach every input. For any \(y\), choose its translate \(z\) in \((x,x+n]\). Count the image using the interior inputs \(x+1,\ldots,z-1\) and the lifted outputs available on \([z,x+n]\). Then
+\begin{align}
+ r&\le (z-x-1)+(F(x+n)-F(z)+1)\nonumber\\
+  &= n+p_x-p_y .
+\end{align}
+Every displacement is at most \(2n-r-1\). Sum over the \(r\) representatives in~\eqref{eq:countvector}.
+
+For equality take starts \(B_i=i\) for \(0\le i<r\), with \(B_r=n\). Give every representative displacement \(2n-r-1\). The lifted targets increase in the required order, and the last input \(n-1\) moves precisely \(n-1\) times. This precludes subtracting a turn. Thus the prescribed lift is least and achieves~\eqref{eq:diam}. The constant case follows from Theorem~\ref{thm:specified}.
+\end{proof}
+
+At \(n=5,r=2\), the worst specified map costs 14. The common full-word length for observing every return profile is 10. The latter task can choose its own representative of each profile.

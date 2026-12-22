@@ -46,6 +46,27 @@
       "Quot.sound",
       "propext"
     ],
+    "Census.Directed.branch": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Directed.exclude": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Directed.finish": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Directed.mismatch": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Directed.receipt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Census.MapCost.Blocks.routeAt": [
       "Classical.choice",
       "Quot.sound",
@@ -85,6 +106,11 @@
       "Quot.sound",
       "propext"
     ],
+    "Census.MapCost.maximum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Census.MapCost.moves_shift": [
       "Quot.sound",
       "propext"
@@ -99,6 +125,11 @@
       "propext"
     ],
     "Census.MapCost.pair_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.MapCost.spread": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -169,6 +200,27 @@
       "propext"
     ],
     "Census.Ticket.sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.Continuation.coarsest": [
+      "propext"
+    ],
+    "Census.Tournament.Continuation.complete": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.Continuation.merge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.Continuation.necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Tournament.Continuation.sharp": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -435,6 +487,16 @@
       },
       "submitted_sha256": "855260c7d11d47d85c2fc9d80f49efc09db79265f368f39382fe4d92671b78e6"
     },
+    "goals/Diamond": {
+      "submissions": {
+        "censusProof": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "submitted_sha256": "0bd9f4b3efd42c54d5a1f965a23160f7e6bdc9ee340d514a3b236e4f6b649c35"
+    },
     "goals/FixedMap": {
       "submissions": {
         "censusProof": [
@@ -445,6 +507,16 @@
       },
       "submitted_sha256": "0b8813b8797a2a7cb5b333b7bd4f4799f420ef8af7485077402bec4f5dda6fbc"
     },
+    "goals/Horizon": {
+      "submissions": {
+        "censusProof": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "submitted_sha256": "c6f6a9d8ee29ee279a990b6bd5b75516938f073fbaace660f6322961777ce351"
+    },
     "goals/Impossible": {
       "submissions": {
         "censusProof": [
@@ -454,6 +526,15 @@
         ]
       },
       "submitted_sha256": "13813ac66fa7dcb91ef937b5a065b444fdc37f81a8c6e01e45de3d75a64d52c3"
+    },
+    "goals/NoPath": {
+      "submissions": {
+        "censusProof": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "submitted_sha256": "72cb69371b5cb64fa2ef4db321538607b30fd380971a19a3292a73b81f858b02"
     },
     "goals/Power": {
       "submissions": {
@@ -508,6 +589,16 @@
         ]
       },
       "submitted_sha256": "e30096ed7e9e2a32ef5cfb11ee37176a2edcb110e40f2f8393abd74d15112e1c"
+    },
+    "goals/Shortest": {
+      "submissions": {
+        "censusProof": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "submitted_sha256": "b7d4ee4a34e6e267e163811aa6246526f19db2bc43afdbd20adfbf4484abd188"
     },
     "goals/Threshold": {
       "submissions": {
@@ -2277,16 +2368,18 @@
   },
   "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
   "sources": {
-    "Audit.lean": "d56fd8ce1adf55bf9004bdeb34b5ba1dffd07fd1b326088759107d981920f4f6",
-    "Census.lean": "d695833e9600e6a6ba5d06df7fae1010c771ad7d72825d3280e3c3111a752fd9",
+    "Audit.lean": "340ceba9daef29fea818886c3ea7fbebe8fe7aff645f93e432732056730761c3",
+    "Census.lean": "00641062694c9c76275b04b6a42d70514895c41c0dfc8cb96121ee0a47c0e8b9",
     "Census/Anchors.lean": "8b2fcd761a218ab0177030ca1ee3d5a63e549fdd41d598849ab2d64368a76abf",
     "Census/Balanced.lean": "0f62c16342b39cccb7c33a9b5b6bb39b7c7d3c4b64796f846c77e55f673074d0",
     "Census/Basic.lean": "af5cad15a8f2a52ebcf8a0c143b3289aba6b1e3aac91ab216c07eaa9c19e3b47",
     "Census/Catalogue.lean": "aeedd4fc4b17d4f436aa6711263026f131423bf6b8e86a01ebf34f3b95e091ee",
     "Census/Cell.lean": "00330dd073c701c3564c3b1d53970396702afd7372c2b3cb5d918b47cb096add",
     "Census/Charge.lean": "eb5964eb151fb2d3c6b8aebe8d598e62de551bd57e06de70e9582cfe8eeeff85",
+    "Census/Continuation.lean": "5939d18de6017603522b51f6493d39aa58f87f89d184b05f523e94d361acc56d",
     "Census/Cut.lean": "09ab64d0ece41b757fa9aea904723ba916c7d9a2f1f6098fc71573a6a5a149ce",
     "Census/Deadline.lean": "e2bfdf3c0472a6d08bc2b8d39b4e768da870816220b8fc42415b5deeed7f7432",
+    "Census/Directed.lean": "2f84d94404113e29912d3d80ef6a3f9d717c0490ba94f0de3c27e4cc69c78cd6",
     "Census/Gap.lean": "230810d29f10abc8f38e8b8766a31debcf14b85d9137c0fb92304802bbe64d2f",
     "Census/Guard.lean": "3a5ae94bb3b1f2420ebdb21dc6266fb277673c1e17f72fe4cc2a96d951657743",
     "Census/Inflate.lean": "aa0b8cf8f046dfd63f63dc5daa8951e78d808f07ff226dfbc27d99f839d95130",
@@ -2296,6 +2389,7 @@
     "Census/MapBlocks.lean": "4de6908ccc5af396e095838d60b4f8273207d0648bb851cfbed617dc6aa839d3",
     "Census/MapConstant.lean": "ac8ed828fab72ed7f61dc2be5b4ca197c4a39782e1be9213ae84acbbf347eed6",
     "Census/MapCost.lean": "03b1e883013830cf43ac823f0e80404865468747d0bfeb86965db95b3d820876",
+    "Census/MapMaximum.lean": "36a0fa5b3f8f3e9757f3428bfbf51f9d4e487734f12a31dfe902fdf1509a3ba9",
     "Census/MapReject.lean": "159fe1fe354f27fd60c025728e53f776921e100fe7c53c90bc50dfd9ea2a1390",
     "Census/MapRoute.lean": "8722f4233c24a80f009b7e5f304ade96285f630bd351538c73601ca955f5a89e",
     "Census/MapSpectrum.lean": "6e297d9b32781130fa161d357806a056dcecd9121efcd61f998322a4888bc357",

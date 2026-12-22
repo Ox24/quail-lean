@@ -2,7 +2,35 @@
 
 All names below live under `Census`. The development uses the Lean 4.19.0 standard library. The main entry points are [Census.lean](../lean/Census.lean) and [Audit.lean](../lean/Audit.lean).
 
-## What the variables mean
+## The tournament proof
+
+The problem is [Cameron et al., Conjecture 4.2](https://doi.org/10.1007/s10801-016-0703-9) at rank two for odd orders `n = 2m+1` with `m ≥ 2`. An arc moves all tokens at the source. `Strong` means a tournament on the first `n` sites with an outgoing arc from every nonempty proper cut. `Two` requires exactly two outputs, both in range and both attained. `Exact` gives existence and a lower bound against all legal competitors.
+
+| Formal step | Location |
+|---|---|
+| Complete a suffix by prepending one arc per uncovered input, for any number of colors on a finite digraph | [`Tournament.complete_seeds`](../lean/Census/TourCore.lean) |
+| A specific rank-two map of exact length `n+1` in every strong tournament | [`Tournament.hard_exists`](../lean/Census/TourLower.lean) |
+| The geometry of the circulant and the direct case | [`terminal`](../lean/Census/TourCircle.lean), [`easy_bound`](../lean/Census/TourEasy.lean) |
+| Injectively transport solutions to the three abstract graphs | [`transfer`](../lean/Census/TourTransfer.lean) |
+| Reduce the infinite proposition to three finite conditions | [`RankTwoMinimum` and `of_routes`](../lean/Census/TourCases.lean) |
+| Two separate proofs from different schedules | [`rank_two_minimum` and `local_minimum`](../lean/Census/RankTwo.lean) |
+| Count all legal suffixes by length, prove no omissions in the lists and determine the induced maps | [`Count.tally_eq`, `volume_eq` and `effects`](../lean/Census/TourCount.lean), [generated proof](../data/goals/CountRoutes.lean) |
+
+To see the quantifiers without shorthand read [the input](../examples/goals/RankTwo.lean) alongside [the output](../data/goals/RankTwoReplay.lean). The goal for a single target, `Tournament.Routes`, promises a legal word of length at most `n+1`. Its specification does not require the shortest individual word.
+
+## Prefixes and arbitrary digraphs
+
+In [`Tournament.Continuation`](../lean/Census/Continuation.lean), `Same` compares which required labels each suffix still supplies at each site. All suffixes missing a required output are merged. `Agree` quantifies over all legal prefixes. `Tested` imposes a length bound. `merge` proves safety for any finite graph. `coarsest` proves the converse for two-valued goals under a rank-two realization bound. `necessary` forces the distinguishing horizon to be at least the cost of a hardest target. [The resulting theorem](../data/goals/Horizon.lean) gives an optimal horizon of `n+1` on the odd circulant from order five.
+
+[`Directed.Optimum`](../lean/Census/Directed.lean) is a separate definition for arbitrary arc lists. A proof supplies a word of minimum length and the cardinality of an exhaustive duplicate-free list of all shortest words. `Directed.receipt` checks a backward recurrence and a forward action. `Directed.exclude` certifies an inductive set excluding the requested vector. The [generated graph proofs](../data/goals) include examples of both outcomes. The arbitrary-rank formula for the horizon, exact state counts and frequencies of exceptional configurations have written proofs in the paper.
+
+## One specified cycle map
+
+The [map spectrum](../lean/Census/MapSpectrum.lean) gives all possible letter-count vectors for each nonconstant map realized by a nonempty word. For base counts $c$ and rank $r$, either $d\ge c$ on the same support or $d\ge c+r\mathbf 1$. The proof [extracts blocks](../lean/Census/MapBlocks.lean), [routes the least lift](../lean/Census/MapRoute.lean) and [charges each representative](../lean/Census/Charge.lean). [Constant maps](../lean/Census/MapConstant.lean) have minima $n-1$ and $n$. [`MapCost.maximum`](../lean/Census/MapMaximum.lean) proves both the upper bound and attainment of $r(2n-r-1)$ for $2\le r<n$.
+
+`MapCost.Best` compares an actual table against all nonempty realizing words with the requested alphabet constraint. The [table checker](../lean/Census/MapCost.lean) and [exclusion theorems](../lean/Census/MapReject.lean) prove individual cases. The paper presents the common-shift formula directly from the table. The general Lean existence proof starts from a realizing word.
+
+## Profile variables
 
 - The alphabet and states are `0, …, n-1`. Words are lists of natural numbers read from left to right. `Full n w` is the equivalence between membership in the word and being less than `n`. It enforces both coverage and the upper bound.
 - `Rank n f r` exhibits a duplicate-free list of length `r` representing exactly the image on the first `n` inputs. The functions are total on natural numbers. Theorems about states explicitly restrict inputs to that finite domain.
