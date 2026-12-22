@@ -1,0 +1,7 @@
+# Unguided catalogue trial
+
+Design recorded on 22 December 2026 after the mathematical results, before the new parallel CLI calls. This is a local design record for one demonstration.
+
+Use three fresh Codex CLI processes and the same prompt in [swarm-prompt.txt](../data/swarm-prompt.txt). Ask each for five full words of length 15 and rank 5 on seven states. Reveal the meaning of distinct profiles and no target profiles, counts or example words. Use the local CLI default with a read-only sandbox and a fresh working directory per process. No retries for invalid mathematics. Preserve all returned integer arrays and source order. If a call fails at the transport or schema level, record that failure. Record any separately attempted rerun and its reason.
+
+Evaluate each word by literal execution. Report counts for attempted, accepted, distinct words, distinct maps, distinct profiles and profiles shared across two or more processes. For a profile, the same source can count at most once toward sharing. Compare the union to the provable list of four profiles. Give the deterministic constructor only the missing codes, measure how many it adds separately and submit the combined catalogue to Lean. The constructor can already solve all four cases on its own. This is an integration test of the coordinator, the semantic count and the stopping criterion. It cannot establish a model success rate, model independence or an advantage over deterministic construction.

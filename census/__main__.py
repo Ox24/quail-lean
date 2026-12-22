@@ -1,0 +1,95 @@
+"""Run via python -m census from the repository root."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from .cover import cover
+from .domain import Task, spectrum
+from .evidence import pilot
+from .lean import check
+from .probes import decode, plan
+from .runtime import ROOT, compare, discover, pack, study, write
+from .solve import solve
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="action", required=True)
+    for action in ("cover", "solve", "probes", "spectrum", "discover", "study", "pilot", "audit", "replay"):
+        p = sub.add_parser(action)
+        if action in ("cover", "probes", "spectrum"):
+            for key in ("n", "r", "length"):
+                p.add_argument(key, type=int)
+        if action == "probes":
+            p.add_argument("--values", nargs="*", type=int, help="Return counts in probe order")
+        if action == "solve":
+            for key in ("n", "r", "a", "q"):
+                p.add_argument(key, type=int)
+            p.add_argument("--codex", action="store_true", help="Opt in to up to two Codex CLI calls")
+        if action == "discover":
+            p.add_argument("--limit", type=int, default=7)
+        if action in ("cover", "solve", "discover", "study", "replay"):
+            p.add_argument("--jobs", type=int, default=3)
+        if action in ("cover", "solve", "audit"):
+            p.add_argument("--lean", default="lean" if action == "audit" else None,
+                           help="Path to Lean 4.19.0")
+        if action != "replay":
+            p.add_argument("--out", type=Path, default=Path("runs") / (action + ".json"))
+    args = parser.parse_args()
+    action = args.action
+    if action == "solve":
+        t = Task(args.n, args.r, args.a, args.q)
+        result, statement = solve(t, args.jobs, args.lean, args.codex)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.with_suffix(".lean").write_text(statement, encoding="utf-8", newline="\n")
+        print(result["assurance"], result["counts"])
+        print("Minimum", result["optimum"], "word", result["winner"])
+    elif action == "cover":
+        result, statement = cover(args.n, args.r, args.length, args.jobs, args.lean)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.with_suffix(".lean").write_text(statement, encoding="utf-8", newline="\n")
+        print(result["assurance"], result["target"])
+        print(result["rounds"])
+    elif action == "probes":
+        result = plan(args.n, args.r, args.length)
+        if args.values is not None:
+            result["decoded_a_q"] = decode(result, args.values)
+        print(pack(result))
+    elif action == "spectrum":
+        result = spectrum(args.n, args.r, args.length)
+        print(pack(result))
+    elif action == "audit":
+        result = check(args.lean)
+        print(result["compiler"], len(result["axioms"]), "theorem checks")
+    elif action == "discover":
+        result = discover(args.limit, args.jobs)
+        print(result["summary"])
+        print("Agreement with the subsequent sharp formula", compare(result))
+    elif action == "study":
+        result = study(args.jobs)
+        print(result["summary"])
+    elif action == "pilot":
+        result = pilot(json.loads((ROOT / "data/proposals.json").read_text(encoding="utf-8")))
+        print(result["distinct"], "distinct,", result["shared"], "shared")
+    else:
+        def stored(key):
+            return json.loads((ROOT / "data" / (key + ".json")).read_text(encoding="utf-8"))
+        search = discover(7, args.jobs)
+        for key, actual in [("discovery", search), ("study", study(args.jobs)),
+                            ("pilot", pilot(stored("proposals")))]:
+            if pack(actual) != pack(stored(key)):
+                raise RuntimeError(f"Replay mismatch in {key}")
+            print(key, "matches")
+        print(compare(search), "shortest paths verified against the formula")
+        return
+    write(args.out, result)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        print(error, file=sys.stderr)
+        sys.exit(1)

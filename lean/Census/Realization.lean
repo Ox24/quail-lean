@@ -7,20 +7,25 @@ namespace Census
 
 variable {n r a q c u x y : Nat} {f : Nat → Nat}
 
-private theorem seed_disjoint (p : Params r a q c u) (hf : Acts f r a c u)
+structure Section (n a q : Nat) (f : Nat → Nat) : Prop where
+  pos : 0 < q
+  bound : a ≤ n
+  first : ∀ {x}, x < a → First f q x
+  away : ∀ {x j}, x < a → 0 < j → j < q → a ≤ it f j x
+
+private theorem seed_disjoint (s : Section n a q f)
     (hx : x < a) (hy : y < a) (ne : x ≠ y) :
     ∀ z, z ∈ orbit f q x → z ∉ orbit f q y := by
   intro z hz hzy
   obtain ⟨i,hi,e⟩ := mem_orbit.mp hz
-  have h := orbit_stable (Nat.zero_lt_of_lt p.short) (seed_first p hf hy).1 hzy (q-i)
-  rw [← e, ← it_add, Nat.add_sub_of_le (Nat.le_of_lt hi), (seed_first p hf hx).1] at h
+  have h := orbit_stable s.pos (s.first hy).1 hzy (q-i)
+  rw [← e, ← it_add, Nat.add_sub_of_le (Nat.le_of_lt hi), (s.first hx).1] at h
   obtain ⟨j,hj,h'⟩ := mem_orbit.mp h
   cases j with
   | zero => exact ne h'.symm
   | succ j =>
-    have gt := above_seed p hf hy (Nat.succ_pos j) hj
+    have gt := s.away hy (Nat.succ_pos j) hj
     rw [h'] at gt
-    have := p.cap
     omega
 
 def cycles (f : Nat → Nat) (q b : Nat) : List Nat :=
@@ -29,7 +34,7 @@ def cycles (f : Nat → Nat) (q b : Nat) : List Nat :=
 theorem mem_cycles {b : Nat} : y ∈ cycles f q b ↔ ∃ z, z < b ∧ y ∈ orbit f q z := by
   simp [cycles]
 
-theorem census (p : Params r a q c u) (hf : Acts f r a c u)
+theorem census (s : Section n a q f)
     {b : Nat} (hb : b ≤ a) : (cycles f q b).Nodup ∧ (cycles f q b).length = b*q := by
   induction b with
   | zero => simp [cycles]
@@ -38,18 +43,17 @@ theorem census (p : Params r a q c u) (hf : Acts f r a c u)
     have e : cycles f q (b+1) = cycles f q b ++ orbit f q b := by
       simp [cycles, List.range_succ]
     rw [e, List.length_append, hs, orbit_size, Nat.succ_mul]
-    refine ⟨List.pairwise_append.mpr ⟨hd,orbit_unique (seed_first p hf hb).1
-      (seed_first p hf hb).2,?_⟩,rfl⟩
+    refine ⟨List.pairwise_append.mpr ⟨hd,orbit_unique (s.first hb).1
+      (s.first hb).2,?_⟩,rfl⟩
     intro z hz y hy e
     obtain ⟨x,hx,h⟩ := mem_cycles.mp hz
     subst y
-    exact seed_disjoint p hf (by omega : x < a) hb (by omega) z h hy
+    exact seed_disjoint s (by omega : x < a) hb (by omega) z h hy
 
-theorem count_exact (p : Params r a q c u) (hn : r < n)
-    (hf : Acts f r a c u) (hb : ∀ i, i < n → f i < r) : sig n f q = a*q := by
-  have hq := Nat.zero_lt_of_lt p.short
-  have hc : Closed n f := fun i hi => Nat.lt_trans (hb i hi) hn
-  obtain ⟨hd,hs⟩ := census p hf (Nat.le_refl a)
+theorem section_count (s : Section n a q f) (hc : Closed n f)
+    (enters : ∀ y, y < n → it f q y = y → ∃ j, it f j y < a) : sig n f q = a*q := by
+  have hq := s.pos
+  obtain ⟨hd,hs⟩ := census s (Nat.le_refl a)
   change (fixed n f q).length = _
   rw [← hs]
   apply size_eq (fixed_nodup ..) hd
@@ -57,20 +61,33 @@ theorem count_exact (p : Params r a q c u) (hn : r < n)
   rw [mem_fixed, mem_cycles]
   constructor
   · rintro ⟨hy,ret⟩
-    have lt := hb _ (iter_lt hc hy (q-1))
-    change it f (q-1+1) y < r at lt
-    rw [Nat.sub_add_cancel hq,ret] at lt
-    obtain ⟨j,hj⟩ := reaches_seed p hf lt
+    obtain ⟨j,hj⟩ := enters y hy ret
     rw [iter_mod ret] at hj
     have rem := Nat.mod_lt j hq
     have back : it f (q - j%q) (it f (j%q) y) = y := by
       rw [← it_add, Nat.add_sub_of_le (Nat.le_of_lt rem),ret]
     refine ⟨_,hj,mem_orbit.mpr ⟨(q-j%q)%q,Nat.mod_lt _ hq,?_⟩⟩
-    rw [← iter_mod (seed_first p hf hj).1,back]
+    rw [← iter_mod (s.first hj).1,back]
   · rintro ⟨x,hx,h⟩
     obtain ⟨j,_,rfl⟩ := mem_orbit.mp h
-    have xlt : x < n := by have := p.cap; have := p.bounds.1; omega
-    exact ⟨iter_lt hc xlt _,by rw [it_comm,(seed_first p hf hx).1]⟩
+    have xlt : x < n := Nat.lt_of_lt_of_le hx s.bound
+    exact ⟨iter_lt hc xlt _,by rw [it_comm,(s.first hx).1]⟩
+
+theorem count_exact (p : Params r a q c u) (hn : r < n)
+    (hf : Acts f r a c u) (hb : ∀ i, i < n → f i < r) : sig n f q = a*q := by
+  have hq := Nat.zero_lt_of_lt p.short
+  have hc : Closed n f := fun i hi => Nat.lt_trans (hb i hi) hn
+  have sec : Section n a q f := by
+    have := p.cap
+    refine ⟨hq,by have := p.bounds.1; omega,seed_first p hf,?_⟩
+    intro x j hx hj lt
+    exact Nat.le_trans p.cap (above_seed p hf hx hj lt)
+  apply section_count sec hc
+  intro y hy ret
+  have lt := hb _ (iter_lt hc hy (q-1))
+  change it f (q-1+1) y < r at lt
+  rw [Nat.sub_add_cancel hq,ret] at lt
+  exact reaches_seed p hf lt
 
 /-- An explicit witness, including its length, for each admissible pair. -/
 theorem construction (hn : r < n) (p : Params r a q c u) :

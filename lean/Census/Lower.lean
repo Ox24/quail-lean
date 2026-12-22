@@ -3,11 +3,11 @@ import Census.Basic
 namespace Census
 
 /- Count advances before reduction modulo n, including the wrap from n-1 to 0. -/
-private def moves (n : Nat) : List Nat → Nat → Nat
+def moves (n : Nat) : List Nat → Nat → Nat
   | [], _ => 0
   | i :: w, x => (if x = i then 1 else 0) + moves n w (step n i x)
 
-private theorem run_eq_mod {n x : Nat} (hn : 0 < n) (w : List Nat) (hx : x < n) :
+theorem run_eq_mod {n x : Nat} (hn : 0 < n) (w : List Nat) (hx : x < n) :
     run n w x = (x + moves n w x) % n := by
   induction w generalizing x with
   | nil => exact (Nat.mod_eq_of_lt hx).symm
@@ -19,7 +19,7 @@ private theorem run_eq_mod {n x : Nat} (hn : 0 < n) (w : List Nat) (hx : x < n) 
     · simp only [moves, step, if_neg h, Nat.zero_add]
       exact ih hx
 
-private theorem moves_pos {n x : Nat} {w : List Nat} (h : x ∈ w) :
+theorem moves_pos {n x : Nat} {w : List Nat} (h : x ∈ w) :
     0 < moves n w x := by
   induction w with
   | nil => contradiction
@@ -62,7 +62,7 @@ private theorem total_cons (n i : Nat) (w xs : List Nat) :
 
 /- Distinct endpoints imply distinct positions at each earlier time. Thus each
 letter advances at most one of the trajectories being counted. -/
-private theorem total_le_length (n : Nat) (w xs : List Nat)
+theorem total_le_length (n : Nat) (w xs : List Nat)
     (hd : (xs.map (run n w)).Nodup) :
     (xs.map (moves n w)).sum ≤ w.length := by
   induction w generalizing xs with

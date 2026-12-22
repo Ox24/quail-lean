@@ -1,0 +1,7 @@
+name = "witness-census"
+version = "1.0.0"
+defaultTargets = ["Census"]
+
+[[lean_lib]]
+name = "Census"
+srcDir = "lean"
