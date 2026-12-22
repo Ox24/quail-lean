@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 from .domain import optimum
-from .runtime import ROOT
+from .runtime import ROOT, pack
 
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
 ORDER = ("Basic Orbits Uniform Lower Word Spectrum Cut Realization Questions Guard "
@@ -32,7 +32,7 @@ def parse_audit(source, output):
         found[key] = sorted(used)
     for key in re.findall(r"'([.\w]+)' does not depend on any axioms", output):
         found[key] = []
-    if not expected or set(expected) != found.keys():
+    if not expected or len(expected) != len(set(expected)) or set(expected) != found.keys():
         raise ValueError("Incomplete Lean trust report: " + output[-500:])
     return found
 
@@ -41,7 +41,8 @@ def pilot_sync():
     text = read(ROOT / "lean/Census/Deadline.lean")
     literal = text.split("def proposals", 1)[1].split(":=", 1)[1].split("abbrev Proposal", 1)[0]
     saved = json.loads(read(ROOT / "data/proposals.json"))
-    if json.loads(json.dumps(ast.literal_eval(literal.strip()))) != [saved[k] for k in "ABC"]:
+    expected = dict(zip("ABC", ast.literal_eval(literal.strip()), strict=True))
+    if pack(expected) != pack(saved):
         raise ValueError("Lean and JSON deadline proposals differ")
 
 
@@ -65,7 +66,7 @@ def receipt(rows):
             "\n".join(declaration(t, w, i) for i, (t, w) in enumerate(rows)))
 
 
-def check(executable="lean", extra=None):
+def check(executable="lean", extra=None, *, batches=None):
     """No .olean reuse or network. The compiler and source tree are trusted."""
     pilot_sync()
     path = shutil.which(executable)
@@ -78,7 +79,7 @@ def check(executable="lean", extra=None):
         shutil.copyfile(ROOT / "lean-toolchain", root / "lean-toolchain")
         def lean(*args):
             p = subprocess.run([path, *args], cwd=root, env=env, encoding="utf-8",
-                               capture_output=True, timeout=300)
+                               capture_output=True, timeout=600)
             if p.returncode or "warning:" in p.stdout or "warning:" in p.stderr:
                 raise RuntimeError(f"Lean {args} failed:\n{p.stdout[-2400:]}\n{p.stderr[-500:]}")
             return p.stdout
@@ -99,8 +100,16 @@ def check(executable="lean", extra=None):
                 lean("-o", module + ".olean", file)
         report = {"compiler": version, "sources": hashes, "axioms": parse_audit(
             read(root / "Audit.lean"), lean("Audit.lean"))}
+        def verify(source):
+            (root / "Submitted.lean").write_bytes(source.encode())
+            result = parse_audit(source, lean("-s131072", "-j2", "Submitted.lean"))
+            return {"submissions": result, "submitted_sha256": sha256(source.encode()).hexdigest()}
+
         if extra is not None:
-            (root / "Submitted.lean").write_bytes(extra.encode())
-            report["submissions"] = parse_audit(extra, lean("-s131072", "-j2", "Submitted.lean"))
-            report["submitted_sha256"] = sha256(extra.encode()).hexdigest()
+            report.update(verify(extra))
+        if batches is not None:
+            report["batches"] = {}
+            for name, source in batches.items():
+                print("Checking", name, flush=True)
+                report["batches"][name] = verify(source)
         return report

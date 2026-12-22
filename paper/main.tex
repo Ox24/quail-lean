@@ -1,0 +1,631 @@
+\documentclass[conference,10pt,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,booktabs,array,enumitem}
+\usepackage{float,placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{0pt}
+\usepackage{microtype,url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Certified Solution Counts for Agent Swarms and Sharp Word Lengths on a Directed Cycle},
+ pdfauthor={Timur Tasci},pdfsubject={Exact return profiles, optimal words and verified solution counts},
+ bookmarksnumbered=true}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep,leftmargin=*}
+\interdisplaylinepenalty=2500
+\pagestyle{plain}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\mylength}{L_{n,r}}
+\newcommand{\figfull}[1]{\centering\includegraphics[width=.98\textwidth]{figures/#1.pdf}}
+
+\title{Certified Solution Counts for Agent Swarms\\and Sharp Word Lengths on a Directed Cycle}
+\author{\IEEEauthorblockN{Timur Tasci}
+\IEEEauthorblockA{Independent Researcher\\
+\href{mailto:0x24df@gmail.com}{0x24df@gmail.com}}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A proof checker can accept every submission from a group of agents while leaving two questions unanswered. How many different solutions do the submissions represent, and which solutions are still missing? We study these questions for words of elementary transformations on a directed cycle. Each word must use every letter. We identify words of rank \(r\) when their numbers of fixed points agree at every positive iterate. For \(1\le r<n\), the possible profiles are exactly \(a\) cycles of a common length \(q\), where \(aq\le r\). Writing \(r=qc+e\) with \(0\le e<q\), we prove that the minimum word length for that profile is \(a(n-r)+(q-e)c^2+e(c+1)^2\). This gives a count at each budget and answers W\'ojcik's questions P4 and P5, including the common exact length \(nr\). We also determine the fewest fixed iterate queries that distinguish the affordable profiles for \(r\ge7\), and characterize the joint counts of distinct and shared answers under partial equality evidence. Lean 4 checks the main results. We implement the corresponding proposal and verification procedures in Witness Census. An exhaustive search through seven states exposed the failure of a first construction to minimize length in 31 of 99 cases. The sharp formula accounts for all 99. In a blind trial, three agents submitted 15 valid words but covered only nine of 15 possible profiles. The framework constructed the missing six.
+\end{abstract}
+\begin{IEEEkeywords}formal verification, transformation semigroups, solution counting, multi-agent systems, Lean, periodic points.\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+Start with four states numbered \(0,1,2,3\). A letter \(i\) advances state \(i\) one step clockwise and leaves the other states alone. Read a word from left to right. In one run, a Codex agent proposed \(013023\), while a deterministic constructor proposed \(013203\). Both words induce the map \((0,0,0,1)\), written in order of input. A third proposal, \(0231023\), induces \((0,0,1,1)\). Each map has one fixed point at every positive iterate. The run produced three words, two maps and one answer to the return-count question in Fig.~\ref{fig:quotient}.
+
+\begin{figure*}[t]
+\figfull{quotient}
+\caption{\textbf{Three units of counting.} Each row in (a) is a submitted word and its length. In (b), an arrow from an input to an output gives the action of the entire word. Both maps have rank two. Their common profile in (c) has one fixed point at every positive iterate. The cheapest representatives have length six. A fourth, rejected proposal is discussed in Section~\ref{sec:experiments}.}
+\label{fig:quotient}
+\end{figure*}
+
+The choice of equivalence relation changes what a research agent should do next. If the task is to find distinct maps, the third proposal adds one. If the task is to catalogue return counts, it adds none. Even perfect agreement on the answer does little to explain why five letters cannot suffice, or what other answers become possible at six.
+
+A previous architecture for neural research agents attached explicit quantifiers and dependencies to proof obligations \citep{tasci}. Here the dependency of interest is small enough to analyze completely. A word may depend on the requested return profile, but a common length must work for every profile. The mathematical distinction is between the least cost of a specified answer and the least budget at which all answers can be represented. It suggests an evaluation in which the missing answers have a known denominator.
+
+W\'ojcik \citep{wojcik} asks for the possible fixed-point sequences at a prescribed rank on a directed cycle (P4) and whether a single exact length \(nr\) first suffices for all of them (P5). We obtain both from a finer result, the minimum length of \emph{each} sequence. The proof charges letters to disjoint trajectories and partitions the trajectories into windows bounded by periodic points. Balancing the sizes of these windows gives the lower bound. A routing construction attains it.
+
+The classification yields a second optimization problem. Given an answer known to meet a budget, how many selected iterate counts suffice to identify it? We derive an optimal set of fixed indices. Two adjacent multiples of a short period suffice to rule out every longer period. This observation lets the scheme omit many initial iterates.
+
+The results also provide a test of a more general procedure for evaluating agent output. With an exact classification, a checker can compare a submitted set against all affordable classes. With partial equality information, it can instead report the feasible combinations of distinct answers and answers supported by multiple sources. We derive the latter set explicitly. Even two observation classes can produce a hole in the feasible counts.
+
+The order of discovery matters to the interpretation of the experiments. We first proved P4 and P5 using a simple cut in the cycle. Comparing those words with shortest paths showed where the cut wasted moves. The examples suggested charging all surviving trajectories, which led to the lower bound and the matching construction. We distinguish that sequence of events from a retrospective experiment in which a small rule learner reconstructs the first construction.
+
+\section{What a solution count certifies}\label{sec:contract}
+
+\subsection{Answer classes and attainable costs}
+For a mathematical instance \(I\), let \(W_I\) be a space of witnesses, \(V_I(w)\) a validity predicate, \(C_I(w)\in\N\) a cost, and \(\pi_I\) an observation of valid witnesses. We take \(0\in\N\). Equality of observations defines the answer classes. Observations may themselves be infinite sequences. A different proof of the same witness has no effect on the count unless the task explicitly makes proof structure observable.
+
+Suppress \(I\) and define
+\begin{align}
+ \mathcal S_m&=\{\pi(w):V(w),\ C(w)=m\},\\
+ L(s)&=\min\{C(w):V(w),\ \pi(w)=s\},
+\end{align}
+using \(+\infty\) for the minimum of the empty set. Exact cost and cost at most \(m\) yield the same answer set when every valid witness can be padded by one unit without changing its observation. Otherwise a minimum alone need not describe exact costs. For example, words constrained to even length have empty odd levels.
+
+\begin{proposition}[Coverage certificate]\label{prop:coverage}
+Suppose a code set \(D\) indexes candidate observations \(\rho(d)\) injectively. Every valid witness must have one of these observations. Suppose also that for each \(d\) there is a witness of cost \(\ell(d)\) and observation \(\rho(d)\), and every witness of this observation costs at least \(\ell(d)\). Under unit padding,
+\begin{equation}\label{eq:cover}
+ \mathcal S_m=\{\rho(d):d\in D,\ \ell(d)\le m\}.
+\end{equation}
+For finite nonempty \(D\) the first common exact length is \(\max_{d\in D}\ell(d)\).
+\end{proposition}
+\begin{proof}
+Classification and the lower bound give one inclusion. Constructing the representative and padding it \(m-\ell(d)\) times gives the reverse inclusion. Injectivity permits counting indices directly. The most expensive index forces the stated common length.
+\end{proof}
+
+This elementary proposition separates four responsibilities that have different failure modes. A validator can accept a correct witness even if the classifier omits a class. A classifier can be exhaustive yet repeat a class under two codes. A constructor proves an upper bound. Optimality requires a lower bound quantified over \emph{all} representatives of that class. In Section~\ref{sec:sharp} we discharge these obligations for a family of semigroups with an unbounded word space.
+
+\subsection{Relation to prior work}
+Lean provides a language and kernel for checking elaborated proof terms \citep{lean}. LeanDojo supports programmatic interaction with formal proof environments \citep{leandojo}. Sun et al.\ \citep{sun} study the construction of admissible answer objects alongside proofs. These supply precedents for distinguishing a generated object from the evidence that supports it.
+
+Shypula et al.\ \citep{shypula} study semantic diversity among outputs meeting quality criteria, including comparisons of program behavior on test inputs. ModeBench associates verified outputs with solution modes \citep{mode}. Fichte and Szeider \citep{fichte} turn certificates of exact model counts into Lean theorems. Each line of work makes the object of counting explicit. Our questions concern the minimum cost of a representative of every class and the joint uncertainty in solution counts when class membership is only partially known.
+
+For the mathematical application, transformations associated with arcs have been studied for general digraphs \citep{east}. Catarino and Higgins \citep[Thm.~4.9]{catarino} exclude unequal cycle lengths in an orientation-preserving transformation. The generating-set characterization recalled by Zhao et al.\ \citep[Lem.~2.1]{zhao} includes the increasing cyclic idempotents for \(n\ge3\). Denton \citep[Prop.~6.2]{denton} gives a related generation argument for affine nondecreasing maps with the opposite displacement convention. Cameron et al.\ \citep{cameron} study shortest expressions for specified transformations, including arguments that charge moves to trajectories. An et al.\ \citep{an} count transformations by the fixed points of a single iterate.
+
+Our minimization ranges over all transformations of rank \(r\) with the prescribed sequence of fixed-point counts, subject to use of the full alphabet. The generating set, the common-period restriction and reasoning by trajectories all have precedents. The sharper question is what cost that combination of constraints forces. We found no formula for this minimum in the works above. This comparison is limited to the cited works.
+
+\section{The directed-cycle problem}\label{sec:cycle}
+
+Let \(X_n=\{0,\ldots,n-1\}\), \(n\ge2\), and set
+\begin{equation}
+ f_i(x)=\begin{cases}(x+1)\bmod n&x=i,\\x&x\ne i.\end{cases}
+\end{equation}
+For \(w=i_1\cdots i_m\) write \(f_w=f_{i_m}\circ\cdots\circ f_{i_1}\). The word is \emph{full} if its letters form the set \(X_n\). Its length is \(|w|=m\) and its rank is \(|\im f_w|\). We fix \(1\le r<n\). The observation is
+\begin{equation}
+ F_w(k)=|\{x\in X_n:f_w^k(x)=x\}|,\qquad k\ge1.
+\end{equation}
+The zeroth iterate is excluded. In W\'ojcik's notation \citep{wojcik}, the full words are in \(C_n\) and the set of profiles at rank \(r\) is \(D_n(r)\). Relabeling the states from one-based to zero-based preserves the direction of composition. In the terminology of periodic point counting \citep{dold}, define
+\[
+  \reg_q(k)=q\ind{q\mid k}.
+\]
+An orbit of least period \(q\) contributes \(\reg_q\). The pair \((a,q)\) denotes the sequence \(a\reg_q\).
+
+\begin{theorem}[Sharp realization]\label{thm:main}
+The full rank-\(r\) words have exactly the profiles
+\begin{equation}\label{eq:domain}
+ D_n(r)=\{a\reg_q:a,q\ge1,\ aq\le r\}.
+\end{equation}
+Let \(c=\lfloor r/q\rfloor\) and \(e=r-qc\). For each pair in~\eqref{eq:domain}, a full word of rank \(r\), length \(m\) and profile \(a\reg_q\) exists if and only if
+\begin{align}
+ m&\ge\mylength(a,q)=a(n-r)+S_q(r),\label{eq:sharp}\\
+ S_q(r)&=(q-e)c^2+e(c+1)^2.\label{eq:squares}
+\end{align}
+\end{theorem}
+
+W\'ojcik establishes the common-period constraint in Proposition~16, supplies families including \(aq=r\) in Proposition~30, treats rank two in Corollary~31, and gives \(m(5,4)=20\) in Example~32 \citep{wojcik}. Theorem~\ref{thm:main} deals with every admissible pair at each length. The lower bound below needs only the value of \(F_w(q)\) once \(a\) and \(q\) are specified.
+
+\subsection{Why a single period suffices}
+Lift a letter to the nondecreasing map on \(\Z\) that advances \(x\) by one when \(x\bmod n=i\). The lift \(H\) of a word satisfies \(H(x+n)=H(x)+n\) and projects to \(f_w\). For a full word \(H(x)>x\), since a point must move by the first occurrence of its initial letter.
+
+\begin{lemma}[Common return times]\label{lem:uniform}
+Every positive return time of a periodic point of \(f_w\) is a return time of every other periodic point.
+\end{lemma}
+\begin{proof}
+List the periodic residues in increasing order and extend this list to a sequence \(P_i\) on \(\Z\) with \(P_{i+p}=P_i+n\), where \(p\) is the periodic set size. The map restricts to a permutation of this set. Consequently \(H(P_i)=P_{G(i)}\) with \(G\) strictly increasing and \(G(i+p)=G(i)+p\). The \(p\) positive successive differences sum to \(p\), so every difference equals one. Thus \(G(i)=i+s\) and the return condition is \(p\mid ks\), independent of \(i\).
+\end{proof}
+
+The finite nonempty set \(X_n\) contains a periodic orbit. By Lemma~\ref{lem:uniform}, all such orbits have the same least period \(q\). If there are \(a\) of them then \(p=aq\le r\), because all periodic points are in the image. A code is unique since the first positive \(k\) with \(F_w(k)>0\) is \(q\) and its count is \(aq\). Lean also proves the common-return assertion directly by comparing the displacements of two lifted iterates. This second proof avoids selecting a cyclic origin for the periodic set.
+
+\section{Minimum length at a specified profile}\label{sec:sharp}
+
+Write \(M=n-r\). We first prove the lower bound. The word is arbitrary, so we cannot assume that points are spaced evenly or that a cycle winds around the underlying circle just once.
+
+\subsection{Representatives and periodic windows}
+Take a full word \(w\) with profile \(a\reg_q\). Choose one input for each of the \(r\) distinct outputs. Include all \(p=aq\) periodic points among these inputs, which is possible because their images are distinct. Sort and extend the inputs to a sequence \(X_i\) with \(X_{i+r}=X_i+n\). Put \(Y_i=H(X_i)\) and \(D_i=Y_i-X_i\). Both lists are strictly increasing. For the output list this uses monotonicity and distinct output residues in a period, with \(Y_{i+r}=Y_i+n\) also covering the case \(r=1\).
+
+At each prefix of \(w\) the selected inputs still have distinct residues. A collision would persist to the end of the word. Each letter therefore advances at most one selected trajectory. Since \(D_i\) counts its advances,
+\begin{equation}\label{eq:charge}
+ |w|\ \ge\ \sum_{i=0}^{r-1}D_i .
+\end{equation}
+
+In the notation of Lemma~\ref{lem:uniform}, \(s>0\) by fullness and \(p\mid qs\) by return at time \(q\). Thus \(a\mid s\) and \(s\ge a\). Write \(P_\ell=X_{U(\ell)}\) for the periodic inputs. The index map \(U\) is strictly increasing with \(U(\ell+p)=U(\ell)+r\). The periodic inputs, called anchors below, obey
+\begin{equation}\label{eq:skip}
+ Y_{U(\ell)}=P_{\ell+s}\ge P_{\ell+a}.
+\end{equation}
+
+For \(0\le j<q\), window \(j\) consists of the indices from \(h=U(ja)\) up to but excluding \(k=U((j+1)a)\). It contains \(a\) anchors and \(t_j=k-h\) inputs in total. The windows span \(r\) consecutive indices. For \(h\le i<k\), integrality and~\eqref{eq:skip} give
+\begin{align*}
+ Y_i&\ge Y_h+i-h\ge X_k+i-h,\\
+ X_i&\le X_k-(k-i).
+\end{align*}
+Hence \(D_i\ge t_j\) throughout the window. We can do better in aggregate at the anchors. Their total contribution is at least
+\[
+ \sum_{\ell=0}^{p-1}(P_{\ell+a}-P_\ell)
+ =\sum_{\ell=0}^{a-1}(P_{\ell+p}-P_\ell)=an.
+\]
+Using periodicity of \(D\) to shift the sum in~\eqref{eq:charge} yields
+\begin{align}
+ |w|&\ge an+\sum_{j=0}^{q-1}(t_j-a)t_j \nonumber\\
+    &=aM+\sum_{j=0}^{q-1}t_j^2.\label{eq:lower}
+\end{align}
+For every integer \(t\), \((t-c)(t-c-1)\ge0\). Summing at the \(t_j\) gives \(\sum_j t_j^2\ge(2c+1)r-qc(c+1)=S_q(r)\). Equality requires \(q-e\) windows of size \(c\) and \(e\) of size \(c+1\). This is the source of the square term in~\eqref{eq:sharp}.
+
+The formal lower bound uses a weaker hypothesis than a full profile. It suffices that \(F_w(q)=aq\). The points fixed by \(f_w^q\) form a permuted set on their own, and the argument from~\eqref{eq:skip} uses only the return at time \(q\).
+
+\subsection{Routing an ordered set of inputs}
+We now turn the equality conditions into a word. We must also control all the inputs omitted from the lower-bound sum.
+
+\begin{lemma}[Routing]\label{lem:route}
+Let \(B_i,T_i\) be strictly increasing integer sequences with \(B_0=0\), \(B_{i+r}=B_i+n\), \(T_{i+r}=T_i+n\) and \(B_{i+1}\le T_i\). There is a full rank-\(r\) word of length \(\sum_{i=0}^{r-1}(T_i-B_i)\) sending every \(x\in[B_i,B_{i+1})\) to \(T_i\bmod n\).
+\end{lemma}
+\begin{proof}
+Initialize \(Z_i=B_i\) and preserve \(Z_{i+r}=Z_i+n\). While any representative is unfinished, choose an index \(0\le i<r\) with
+\begin{equation}\label{eq:movable}
+ Z_i<T_i,\qquad Z_i+1<Z_{i+1}.
+\end{equation}
+Emit letter \(Z_i\bmod n\), then increase \(Z_i\) and its translates by one. This preserves strict order. If an unfinished representative is blocked, then \(Z_{i+1}=Z_i+1\le T_i<T_{i+1}\), so the successor is also unfinished. Following successors finds a gap since \(r<n\). The nonnegative potential \(\sum_{i=0}^{r-1}(T_i-Z_i)\) decreases by one per letter. It ends at zero.
+
+At each stage, the current value of an input \(x\in[B_i,B_{i+1})\) lifts to \(\max(x,Z_i)\). Indeed this value lies in \([Z_i,Z_{i+1})\), so no other representative can change it. When representative \(i\) advances, the value advances precisely if it was at \(Z_i\). This proves the invariant by induction, including across the cyclic boundary. At completion \(Z_i=T_i\ge B_{i+1}\), so each interval has one output. The \(r\) outputs are distinct modulo \(n\). Finally each representative emits at least all letters in its initial interval as it moves. Thus the word is full.
+\end{proof}
+
+\begin{figure*}[t]
+\figfull{lifts}
+\caption{\textbf{The lower bound attained.} For \(n=11,r=8,a=2,q=3\), the construction takes \(X_i=B_i\) and \(Y_i=T_i\). Solid arrows start at periodic points. The other two selected trajectories each cost three moves. Inputs 2, 3 and 4 merge into the trajectory from 1. The target 11 represents residue 0. Window sizes \(2,3,3\) give \(2(11-8)+2^2+3^2+3^2=28\) letters.}
+\label{fig:lifts}
+\end{figure*}
+
+\subsection{A construction attaining the bound}
+Let \(b=q-e\). For \(0\le i<r\), set
+\begin{align}
+ B_i&=i+M\ind{i\ge a},\label{eq:starts}\\
+ T_i&=M+i+c+\ind{i\ge bc}.\label{eq:targets}
+\end{align}
+Extend both lists by translation so that \(B_r=n\). We have \(1\le a\le c\), \(b\ge1\) and \(r=bc+e(c+1)\). Both lists increase strictly, including the last step to the next period, since \(M\ge1\). Also \(T_i\ge M+i+1\ge B_{i+1}\). Lemma~\ref{lem:route} supplies a word inducing a map \(f\). Its length is
+\begin{align*}
+ \sum_{i=0}^{r-1}(T_i-B_i)
+ &=aM+bc\cdot c+(r-bc)(c+1)\\
+ &=aM+S_q(r).
+\end{align*}
+
+To determine its cycles, take the section \(0\le x\le c\). The index of the interval containing \(x\) is
+\[
+ t=t(x)=
+ \begin{cases}
+  x&x<a,\\
+  \max(a-1,x-M)&x\ge a .
+ \end{cases}
+\]
+Thus \(t<c\) and \(t<x\) for \(x\ge a\). Put \(A_j=jc+\max(0,j-b)\) for \(0\le j\le q\). The increments are \(c\) for the first \(b\) steps and \(c+1\) thereafter, with \(A_q=r\). We claim
+\begin{equation}\label{eq:tour}
+ f^j(x)=(M+A_j+t)\bmod n,\qquad 1\le j\le q.
+\end{equation}
+The first step follows from \(t<c\le bc\). For \(1\le j<q\), \(a\le A_j+t<r\), so there is no wrap and the current value is \(B_{A_j+t}\). The index \(A_j+t\) reaches the threshold \(bc\) exactly when \(j\ge b\). Its target in~\eqref{eq:targets} therefore gives the next step of~\eqref{eq:tour}.
+
+All intermediate values for \(1\le j<q\) exceed \(c\). At \(j=q\) the value is \(t\). Hence the first \(a\) section points lie on separate cycles of least period \(q\), and every other section point eventually enters one of them. For \(x>c\), the target of its interval is strictly larger than \(x\) and at most \(n+c\). Such a point must eventually wrap into the section. These are all the cycles. Fig.~\ref{fig:lifts} shows a case with both window sizes.
+
+Every letter satisfies \(f_i^2=f_i\). Repeating the first letter of a full word preserves its action and increases length by one. Combining this padding operation with~\eqref{eq:lower} and the construction proves Theorem~\ref{thm:main}. \hfill\(\square\)
+
+\section{Counting answers and measuring omissions}\label{sec:counts}
+
+\subsection{The complete count at a fixed budget}
+Theorem~\ref{thm:main} and Proposition~\ref{prop:coverage} give
+\begin{align}
+ Q_q(m)&=\min\left(\left\lfloor\frac rq\right\rfloor,
+   \left\lfloor\frac{(m-S_q(r))_+}{M}\right\rfloor\right),\label{eq:quota}\\
+ N_{n,r}(m)&=\sum_{q=1}^r Q_q(m),\label{eq:total}
+\end{align}
+where \(v_+=\max(v,0)\). For each \(q\) the admissible multiplicities are the integers from 1 to \(Q_q(m)\). Thus \(r\) elementary quota calculations give the count without enumerating words or transformations.
+
+\begin{corollary}[P4 and P5]\label{cor:common}
+The number of possible profiles at rank \(r\) is \(\sum_{q=1}^r\lfloor r/q\rfloor\), and the least length common to them all is \(nr\).
+\end{corollary}
+\begin{proof}
+Equation~\eqref{eq:domain} and uniqueness of the code give the first assertion. As \(S_q(r)\) is a sum of squares of parts of a partition of \(r\), it is at most \(r^2\). Thus \(\mylength(a,q)\le rM+r^2=nr\), attained at \((r,1)\). Padding proves the assertion at every \(m\ge nr\).
+\end{proof}
+In particular the order of quantifiers is
+\[
+  \min\{m:\ \forall (a,q),\ aq\le r\ \Longrightarrow\
+                  \exists w_{a,q}\text{ of length }m\}
+\]
+with positive parameters and the prescribed rank, alphabet and profile understood. A common length allows a different word for every pair. For \(n=5,r=4\), the minima in order of increasing \(a\) are \(17,18,19,20\) for \(q=1\), \(9,10\) for \(q=2\), \(7\) for \(q=3\) and \(5\) for \(q=4\). The last class to appear gives the value 20 in W\'ojcik's example.
+
+\subsection{The first construction and its exact excess}
+For comparison we give the construction that motivated the search for shorter words. Write
+\[
+ d=\lfloor(r-1)/q\rfloor,\quad u=r-1-qd,\quad h=u(d+1)+a.
+\]
+Let \(B(h)\) denote the letters \(h-1,\ldots,0\) in descending order followed by \(r,\ldots,n-1\) in ascending order. The \emph{cut word} is \(B(h)B(r)^d\), where powers denote concatenation. Here \(a\le d+1\), with equality only if \(u=q-1\). These inequalities give \(1\le h\le r\), and \(d=0\) forces \(h=r\). Hence the word is full.
+
+On the first \(r\) states, \(B(h)\) adds one modulo \(r\) below \(h\) and fixes the other states. All states outside that range are sent to 0. If \(h<r\), the first \(r\) inputs reach \(1,\ldots,r-1\) between them and the outside inputs supply 0. If \(h=r\), the restriction is a rotation. In either case the word has rank \(r\) and its action on the image is
+\begin{equation}\label{eq:cut}
+ i\longmapsto(i+d+\ind{i<h})\bmod r.
+\end{equation}
+
+For \(0\le x\le d\), the lifted positions through step \(q\) are
+\[
+ x+jd+\min(j,u+\ind{x<a}),\qquad 0\le j\le q.
+\]
+Indeed the position is below \(h\) for \(j<u\), at \(j=u\) exactly when \(x<a\), and above or at \(h\) thereafter. For \(j<q\) it stays below \(r\). To see the only borderline case, if \(x=d\) and \(x<a\) then \(u=q-1\), so the last minimum before return is still at most \(u\). At time \(q\) the residue is \(x\) if \(x<a\), and \(x-1\) otherwise. Every intermediate position for \(0<j<q\) exceeds \(d\), and a point above \(d\) advances until wrapping to at most \(d\). This gives \(a\) cycles of period \(q\) by the same section argument as before.
+
+\begin{proposition}[Excess of the cut word]\label{prop:gap}
+With \(v_q=\lceil r/q\rceil=d+1\), the length \(L^{\rm cut}\) satisfies
+\begin{equation}\label{eq:gap}
+ L^{\rm cut}-\mylength(a,q)=(v_q-a)(M-1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The length is \(nd+M+h\). By division with remainder, \(S_q(r)=rd+(u+1)(d+1)\), including the case \(u+1=q\). Substitute \(h\) and subtract~\eqref{eq:sharp}.
+\end{proof}
+
+All tests at \(n=r+1\) give the true optimum for this rule. A strict gap requires both \(n\ge r+2\) and \(a<v_q\). The first example in lexicographic order is precisely the seven-letter proposal for \((4,2,1,1)\) in Fig.~\ref{fig:quotient}.
+
+\begin{figure*}[t]
+\figfull{budget}
+\caption{\textbf{A catalogue at fixed cost.} For \(n=17,r=12\) the admissible pairs number 35. Filled circles show the 15 profiles available at length 60. The cut rule covers 13 of these and first covers all 35 at 204, the same endpoint as the optimum. The area between the step functions counts the missed pairs of a budget and an answer.}
+\label{fig:budget}
+\end{figure*}
+
+\subsection{What an average score can hide}
+Let \(N^{\rm cut}_{n,r}(m)\) count classes for which the designated cut word has length at most \(m\). Since \(L^{\rm cut}=S_q(r)+v_q(M-1)+a\), it too has a simple quota, obtained by clipping \(m-S_q(r)-v_q(M-1)\) to the interval from 0 to \(\lfloor r/q\rfloor\). Also \(L^{\rm cut}\le n(d+1)\le nr\). Fig.~\ref{fig:budget} compares the two catalogues.
+
+\begin{theorem}[Mean omission and worst excess]\label{thm:loss}
+Put \(f_q=\lfloor r/q\rfloor\). The number of missed pairs of a profile and a budget in \(0,\ldots,nr-1\) is
+\begin{align}
+ A&=\sum_{m=0}^{nr-1}\big(N_{n,r}(m)-N^{\rm cut}_{n,r}(m)\big)\nonumber\\
+  &=(M-1)\sum_{q=1}^{r}\left(f_q v_q-\frac{f_q(f_q+1)}2\right).\label{eq:area}
+\end{align}
+As \(r\) grows, uniformly in \(n>r\), the proportion of missed pairs in the full rectangle is
+\begin{equation}\label{eq:asymptotic}
+ \frac{A}{nr\sum_q f_q}=\frac{M-1}{n}
+ \left(\frac{\pi^2}{12\log r}+O((\log r)^{-2})\right).
+\end{equation}
+The maximum excess is \((r-1)(M-1)\). The ratio between cut and minimum lengths can approach \(r\) as \(n\) grows with \(r\) fixed.
+\end{theorem}
+\begin{proof}
+Each profile is missed exactly for the integer budgets in \([\mylength,L^{\rm cut})\). Summing~\eqref{eq:gap} over \(a\) gives~\eqref{eq:area}. Each summand in parentheses is \(r^2/(2q^2)+O(r/q)\), since \(v_q-f_q\in\{0,1\}\). Summing, using \(\sum_{q\ge1}q^{-2}=\pi^2/6\) and bounding the tail by \(1/r\), gives \(\pi^2r^2/12+O(r\log r)\). Similarly \(\sum f_q=r\log r+O(r)\) by harmonic summation. Division proves~\eqref{eq:asymptotic}. The maximum in~\eqref{eq:gap} occurs at \(a=q=1\). There the minimum is \(M+r^2\) and the additional cost is \((r-1)(M-1)\), giving the stated limit.
+\end{proof}
+
+The normalization in~\eqref{eq:asymptotic} samples a uniform budget and a uniform rank-\(r\) profile independently. It includes pairs that are infeasible for both methods. Even conditioning on feasibility gives the same leading term. Indeed \(S_q(r)\le r v_q\), so \(\sum_{q,a}\mylength(a,q)\le n\sum_q f_q v_q=O(nr^2)\). The infeasible fraction is \(O(1/\log r)\). Thus a high mean score can conceal a large excess on a particular answer. The distinction motivates checking individual classes in addition to reporting aggregate coverage.
+
+\section{How many return counts must an agent request?}\label{sec:probes}
+
+The cost of constructing a representative and the cost of telling representatives apart are different questions. Suppose an evaluator can request \(F_w(k)\) at any index \(1\le k\le r\) for a word already known to be full, of rank \(r\) and length \(m\). A probe costs one query, independent of \(k\). The evaluator fixes all indices before seeing any responses. Which smallest set distinguishes the possible profiles?
+
+This is a structured instance of the Distinct Vectors problem \citep{vectors}. Each row is an affordable profile and each column is an iterate. Let \(Q_q=Q_q(m)\) from~\eqref{eq:quota}, and define
+\begin{align*}
+ H &= \{q:r/2<q\le r,\ Q_q\ge1\},\\
+ J &= \{q:r/3<q\le r/2,\ Q_q\ge2\}.
+\end{align*}
+
+\begin{theorem}[Minimum fixed probes]\label{thm:probes}
+For \(7\le r<n\), the minimum number of probes that separates all profiles at exact length \(m\) is
+\begin{equation}\label{eq:probes}
+  (|H|+|J|-1)_+ .
+\end{equation}
+At \(m\ge nr\) this is \(r-\lfloor r/3\rfloor-1\).
+\end{theorem}
+\begin{proof}
+First observe a dichotomy. When \(q\le r/2\), every part in the balanced partition of \(r\) has size at least two, so \(S_q(r)\ge2r\). For \(q>r/2\), \(S_q(r)=3r-2q<2r\). Hence if \(m<M+2r\) every possible period is high, meaning \(q>r/2\). Otherwise every high period occurs.
+
+A profile with a high period has \(a=1\) and its only positive column is \(q\). At most one such column can be omitted. For every \(q\in J\), the two codes \((2,q)\) and \((1,2q)\) occur. They agree everywhere except at column \(q\), since \(3q>r\). Thus every column in \(J\) is necessary. This proves the lower bound. If only high periods occur, testing all but one in \(H\) suffices, with no tests needed for an empty list.
+
+In the remaining case take all of \(H\cup J\) except the largest integer \(h\le r\) coprime to 30. This \(h\) is high. For \(7\le r\le10\) we have \(h=7\), and for \(r\ge11\) the residues \(1,7,11,13,17,19,23,29\) modulo 30 ensure \(h\ge r-5>r/2\).
+
+For every \(q\le r/3\) the retained high indices contain two consecutive multiples of \(q\). When \(\lfloor r/q\rfloor\) equals 3 use \(2q,3q\), for 4 or 5 use \(3q,4q\), and for 6 use \(4q,5q\). Both indices are high and neither is coprime to 30. When \(\lfloor r/q\rfloor\ge7\), the last four multiples of \(q\) lie above \(r/2\). Two disjoint adjacent pairs leave at least one pair untouched by the omission.
+
+Suppose two codes \((a,q),(a',q')\), with \(q\le q'\), give the same responses. If \(q\le r/3\), the two multiples just found must also be multiples of \(q'\). Their difference gives \(q'\mid q\), forcing equality. A positive response now recovers \(a\). If \(r/3<q\le r/2\) and \(q\in J\), the probe at \(q\) itself gives the same conclusion. Otherwise in this middle range \(a=1\), and the even index \(2q\) was retained. Its response is \(q=a'q'\), again forcing equality of the codes. Finally two high periods are distinguished since at most one high column is missing. This proves attainability. With every profile present, \(H\cup J\) consists of all \(q>r/3\) through \(r\).
+\end{proof}
+
+\begin{figure*}[t]
+\figfull{probes}
+\caption{\textbf{Minimum probes on a certified catalogue.} The entries are counts obtained by iterating the 15 recorded maps at \(n=17,r=12,m=60\). Columns \(5,6,7,8,9,10,12\) distinguish all rows. Column 11 can be omitted. In (c) the two pairs forcing columns 5 and 6 agree at the respective doubled indices 10 and 12.}
+\label{fig:probes}
+\end{figure*}
+
+Fig.~\ref{fig:probes} displays an optimal seven-probe plan. At length 21 on the same cycle the possible periods are \(10,11,12\) and only two probes are necessary. At small ranks the cardinality expression need not hold. For \(r=3,m\ge3n\), probing just one column cannot separate all five rows. Column 1 misses both longer periods, and column \(j\in\{2,3\}\) cannot distinguish \((j,1)\) from \((1,j)\). Columns 1 and 2 suffice.
+
+The system enumerates subsets for \(r<7\). At \(r\ge7\) it constructs the proved plan. This cost model counts requests for an individual return count. If all powers are computed successively, an early prefix may be cheaper in actual runtime. Input validity is essential. Distinct responses separate members of the promised class, while an arbitrary invalid submission might mimic a valid one.
+
+\section{When equality remains undecided}\label{sec:joint}
+
+The cycle problem has a complete invariant. In a less developed domain one may have many accepted answers and only partial evidence about equality. We now specify the output in this case. Counts refer to answers observed in the submissions. A claim about \emph{all} possible answers requires a separate classification such as Theorem~\ref{thm:main}.
+
+\subsection{The evidence model}
+Give each accepted row a source label. Let \(E\) identify rows proved equal, \(R\) identify the actual equal answers and \(P\) identify rows that agree on the probes used so far. The probes must be constant on genuine answer classes. Regard these partitions as relations. The evidence contract is
+\begin{equation}\label{eq:sandwich}
+ E\subseteq R\subseteq P .
+\end{equation}
+Equality evidence is closed under equivalence. Distinct \(P\)-cells certify inequality. We admit every equivalence relation between the bounds. Other semantic constraints can narrow the answer further, so the resulting set is exact for this model of evidence.
+
+For each admitted relation let \(d\) count its classes and \(b\) count the classes with at least two source labels. Multiple rows from one source do not suffice. Labels carry no assumption of independence. This question is related to computing aggregates over uncertain record linkages \citep{hua}. Here we ask which pairs are possible, without assigning probabilities to merges.
+
+Inside one \(P\)-cell, collapse each \(E\)-class to a block. Write \(z\) for the number of already mixed blocks and \(s_i\) for the number of pure blocks of label \(i\). Let \(s=\sum_i s_i\) and \(g=|\{i:s_i>0\}|\). All subsequent mergers of a mixed block preserve its mixed status.
+
+\begin{theorem}[Distinct and shared classes]\label{thm:cell}
+A pair \((d,b)\) of nonnegative integers can be obtained within the cell exactly in the following two cases.
+\begin{align}
+ &b=z=0,\qquad g\le d\le s,\label{eq:pure}\\
+ &0<b\le d,\qquad d\le b+s,\qquad d+b\le 2z+s,\nonumber\\
+ &\hspace{35mm} b+s_i\le z+s\quad\text{for all }i.\label{eq:mixed}
+\end{align}
+\end{theorem}
+\begin{proof}
+When \(b=0\) each label needs its own class and equal labels can be grouped arbitrarily. This proves~\eqref{eq:pure}. Suppose \(b>0\). The \(d-b\) pure final classes each require a pure block. At least \(b-z\) mixed classes must be made from pure blocks when \(b>z\). Each such class needs two blocks with different labels, hence at least one with a label other than any specified \(i\). This gives \(s\ge d-b+2(b-z)\) and \(s-s_i\ge b-z\). If \(b\le z\) both inequalities follow from \(d-b\le s\). Necessity follows.
+
+For sufficiency, if \(1\le b\le z\), merge the mixed blocks to leave \(b\) of them. Preserve \(d-b\) pure blocks separately and add any remaining blocks to a mixed class. If \(b>z\), put \(k=b-z\). We need \(k\) disjoint pairs of pure blocks whose labels differ. These form a matching in a complete multipartite graph \citep{sitton}. Here is the short argument. We have \(s\ge2k\) and \(s_i\le s-k\). For \(k>0\) at most two labels attain \(s-k\). Choose two different labels including all such labels, which is possible because no label takes all \(s\) positions. Removing one of each leaves \(s-2\ge2(k-1)\) blocks, with every label count at most \(s-k-1\). Induction gives the remaining pairs.
+
+Merge each pair and keep the original \(z\) mixed blocks. This leaves \(s-2k\ge d-b\) pure blocks. Keep \(d-b\) separately and absorb the rest into any mixed class. Every merger respects~\eqref{eq:sandwich}.
+\end{proof}
+
+\subsection{Combining cells without losing information}
+For cell \(j\) let \(H_j\) be its set of allowed pairs. Independent choices of mergers in distinct cells give the global support
+\begin{equation}\label{eq:sum}
+ H=\{\,\textstyle\sum_j(d_j,b_j):(d_j,b_j)\in H_j\,\}.
+\end{equation}
+Equivalently, take the support of \(\prod_j\sum_{(d,b)\in H_j}x^dy^b\) with Boolean coefficients. For \(K\) initial blocks, a table of \((K+1)^2\) bits suffices for one accumulated support. The implementation uses sets of pairs and iterated addition. It avoids enumeration of all partitions.
+
+The joint set matters even with two sources. One cell contains two pure blocks, \(A\) and \(B\). Another has two mixed blocks, \(AB\) and \(AB\). Their supports are \(\{(2,0),(1,1)\}\) and \(\{(2,2),(1,1)\}\). Conditional on \(d=3\), one or three shared classes are possible, while two are impossible. Storing only endpoints would admit the missing value.
+
+\subsection{Connecting the two counting problems}
+For verified full rank-\(r\) words of length \(m\), take the first \(k\) return counts as probes. A cell containing a nonzero probe has just one possible code, recoverable from the first nonzero value. The all-zero cell has at most
+\[
+  U_k(m)=\sum_{q=k+1}^{r} Q_q(m)
+\]
+distinct answers. We may therefore intersect each local support with \(d\le1\) or \(d\le U_k(m)\), respectively. These intersections are exact if the only retained data are labels, proved mergers, prefix observations and the admissible code list. Indeed any surviving classes can be assigned distinct compatible codes within their cell, and every such code has a witness by Theorem~\ref{thm:main}. This argument allows the unseen witnesses to vary. If their full words have been retained, the true equality relation is already determined by the words.
+
+For example, at \(n=7,r=5,m=15\) the periods are \(2,3,4,5\), all with \(a=1\). After three probes, an all-zero cell with four pure blocks of different labels could represent four answers under~\eqref{eq:sandwich} alone. The code bound leaves just two possible periods. Its support is reduced to \(\{(1,1),(2,1),(2,2)\}\). This is one way a mathematical result about the domain can tighten an evaluation of agent coverage before every equality has been checked.
+
+\section{From theorems to a working architecture}\label{sec:architecture}
+
+\begin{figure*}[t]
+\figfull{architecture}
+\caption{\textbf{Witness Census.} The left column fixes what must be shown. The middle column lists proposal mechanisms used by different commands. Each returns data. The right column checks submissions and counts their answer classes. The optional CLI path permits one diagnostic retry. The catalogue command separately assigns uncovered classes to the routing procedure.}
+\label{fig:architecture}
+\end{figure*}
+
+Witness Census implements two interfaces. For completely classified problems, a proposal names a code and gives a witness. For partially classified problems, a row supplies a source label, a key for proved equality and a probe result. Fig.~\ref{fig:architecture} shows the first interface for words. We describe how the mathematical obligations determine the behavior of the system.
+
+\subsection{Proposal and criticism}
+A coordinator sends JSON requests to local Python processes. Each request specifies a role and its data. A bounded worker pool permits concurrent execution. The coordinator combines replies in dispatch order and logs hashes of the requests and replies. The processes run trusted software. Two processes can use the same procedure or model and make the same mistakes.
+
+In discovery mode one process emits cut words. Another conducts breadth-first search in a graph with initial vertex \((\mathrm{id},\varnothing)\) and edges
+\[
+  (g,A)\xrightarrow{i}(f_i\circ g,A\cup\{i\}).
+\]
+The alphabet component is needed since two prefixes with the same map need not have used the same letters. The graph has at most \(n^n2^n\) vertices. The search exhausts reachable vertices, expanding letters in ascending order, and records the first full word for each observed rank and cycle profile. Unit edge lengths give the shortest paths in this graph. The search uses no predicted number of classes as a stopping rule. It reads cycles by walking the functional graph and flags unequal periods. A separate critic recomputes each map and counts returns at \(k=1,\ldots,n\) by direct iteration. It compares the sets of codes and reports the lexicographically first strict improvement.
+
+In single-target mode the proposals use a rotation, an induced cut rule, balanced routing and, optionally, a Codex CLI call. The latter receives the integer task, action convention and requested minimum length. It returns an integer array under a JSON schema. The coordinator permits one further attempt with a diagnostic when the first is invalid or too long. The interactive checker rejects malformed submissions and words longer than \(2nr\). The theorem itself imposes no such limit.
+
+\subsection{Why finite checks certify an infinite profile}
+For a full word of rank \(r\), Lean's receipt test verifies
+\begin{equation}\label{eq:first}
+ F_w(q)=aq,\qquad F_w(k)=0\quad(1\le k<q),
+\end{equation}
+as well as the alphabet, rank and parameter constraints. By Lemma~\ref{lem:uniform} a first return at \(q\) fixes all subsequent return counts. More explicitly, any true period \(q'\) divides \(q\) by the positive count at \(q\), and \(q'<q\) contradicts an earlier zero. The number of cycles then follows by division by \(q\). Thus a finite Boolean decision proves a statement with a universal quantifier over positive integers. If \(|w|=\mylength(a,q)\), the checker specializes the lower bound to every other valid representative, yielding a second universal statement.
+
+\subsection{Checking completeness of a batch}
+Let \(K_m\) be the list of all \((a,q)\) in increasing order of \(q\), then \(a\), with \(1\le a\le Q_q(m)\). In catalogue mode the initial policies propose words for those codes. Every candidate must pass the replay check and fit the budget. The coordinator selects by length, lexicographic word and policy name, and dispatches the remaining codes to the routing procedure. It pads the selected words to \(m\).
+
+\begin{proposition}[Batch certificate]\label{prop:batch}
+Assume the ordered list of batch codes is \(K_m\), and every row passes~\eqref{eq:first} and the feasibility checks at length \(m\). The rows represent \(N_{n,r}(m)\) pairwise distinct answers, and every full word of rank \(r\) and length \(m\) has the profile of exactly one row.
+\end{proposition}
+\begin{proof}
+The quota characterization gives every attainable code. The list has no duplicate since each column contains a strictly increasing range and different columns have different periods. Its length is the sum of column sizes. Each verified row has its indicated profile, and equality of profiles implies equality of codes. This proves both exhaustiveness and uniqueness.
+\end{proof}
+
+A matching cardinality on its own would allow an omission offset by a duplicate. Lean's \texttt{Catalogue.certify} checks the code list and the literal words together. For \(n=4,r=2,m=6\) the formal negative controls include two different words with the same profile and a copy with a changed label. Both batches have the expected size and both fail the test.
+
+\subsection{Trust boundary}
+Only bounded lists of natural numbers enter the generated proof templates. A proposer cannot insert a tactic or an axiom through this interface. The standard library development uses Lean 4.19.0. The audit rebuilds the project sources in a fresh directory, records their digests, and checks the reported transitive axiom dependencies of the selected declarations and generated theorems. It permits \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} \citep{leantrust}. The audit rejects warnings and unknown dependencies.
+
+The trust assumptions include the Lean installation, the formal definitions and their correspondence to the intended problem. The Python coordinator, the graphics, the search chronology and the performance tables are outside the kernel. A supplied equality key in a new domain also needs its own justification. A successful Python replay is labeled separately from a Lean check.
+
+\section{Experiments}\label{sec:experiments}
+
+We ask four questions. Does search find a concrete failure of the initial construction? Can a small fitting procedure recover that construction? Can a batch close a measured coverage deficit? What remains identifiable from incomplete equality evidence on actual agent submissions?
+
+\subsection{Counterexample search}
+The repository records the search question and grid in an internal commit before the comparison. The protocol is a local design record. The first construction was already available. Table~\ref{tab:explore} reports all results for the specified grid. Each case is a tuple \((n,r,a,q)\). At fixed \(n\), the rank ranges from 1 to \(n-1\).
+
+\begin{table}[t]
+\caption{Exhaustion of the graph of maps and used letters. The final row below the total was added after the initial search.}
+\label{tab:explore}
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+States \(n\) & Vertices reached & Cases & Shorter than cut\\
+\midrule
+2 & 5 & 1 & 0\\
+3 & 31 & 4 & 0\\
+4 & 159 & 9 & 1\\
+5 & 731 & 17 & 4\\
+6 & 3,198 & 27 & 9\\
+7 & 13,679 & 41 & 17\\
+\midrule
+\(2\)--\(7\) & 17,803 & 99 & 31\\
+\midrule
+8 & 57,851 & 57 & 27\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two processes agreed on all 99 codes. Their lengths differed in 31 cases, by up to six letters. At the first disagreement, the search returned \(013023\) against \(0231023\). The later theorem explains all these differences by~\eqref{eq:gap}. The search and the balanced construction attain the same length for every case. The additional 57 cases at \(n=8\) also agree, with maximum cut excess nine. The general result rests on the proof in Section~\ref{sec:sharp}.
+
+\subsection{A small rule learner}
+The learner receives a table obtained by enumerating the cut family at \(n=r+1\), \(1\le r\le6\), with \(0\le d'<r\), \(1\le h'\le r\), and \(h'=r\) when \(d'=0\). It evaluates these 76 words and stores the feasible parameter pairs for each of the 41 resulting tasks. The hypothesis family is
+\begin{align*}
+ d'&=\lfloor(r+\beta)/q\rfloor,\\
+ h'&=(r-qd'+\sigma)(d'+\kappa)+\omega a+\delta,
+\end{align*}
+where \(\beta\in\{-1,0\}\), \(\sigma\in\{-2,-1,0,1\}\), \(\kappa,\omega\in\{0,1,2\}\) and \(-2\le\delta\le2\) is integral. Processing tasks in lexicographic \((r,a,q)\) order leaves 30, 9, 3 and 1 of the 360 rules after the first four tasks. The surviving tuple \((-1,-1,1,1,0)\) recovers the cut rule. This is a retrospective reconstruction. The grammar incorporates knowledge of the proof and illustrates how little data may be needed once the appropriate representation is supplied.
+
+\begin{table}[t]
+\caption{Replay on 3,366 tasks per procedure. Excess is measured on valid outputs in letters beyond the minimum.}
+\label{tab:policies}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Procedure & Valid & Optimal & Max.\ excess\\
+\midrule
+Rotation & 210 & 210 & 0\\
+Fitted cut & 3,366 & 1,788 & 62\\
+Balanced routing & 3,366 & 3,366 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each \(7\le r\le32\) we tested all admissible pairs at \(n=r+1,r+3\). The rotation baseline sets \(h'=r\), \(d'=\lfloor(r-1)/q\rfloor\). It permutes all \(r\) image states and succeeds exactly at \(aq=r\). The fitted rule succeeds everywhere but is optimal in only 105 of the 1,683 cases at \(n=r+3\). Its other 1,683 optimal results come from \(n=r+1\), where~\eqref{eq:gap} vanishes identically. Table~\ref{tab:policies} is an executable comparison against the proved optimum. It does not involve new model calls or an independent Lean reduction of all 10,098 rows.
+
+\subsection{Live submission and complete catalogues}
+For the run in Fig.~\ref{fig:quotient} the optional Codex process was told to aim for six letters. Its first array passed the checker. The rotation returned a map with two fixed points at time one, in conflict with the requested one. The run demonstrates passage of a model-produced word through a formal checker. It provides no estimate of success probability.
+
+An audit of the search and single-target runs includes 99 search words, 99 balanced words, 99 cut words and the five distinct valid words within two example runs, counting repeats across groups. Lean checked 302 submissions and proved optimality for 269 of them. After deduplication there are 229 distinct words, of which 198 are optimal, and 199 distinct maps across 99 tasks. Here equality of words or maps respects \(n\), and a profile is counted within its \((n,r)\) instance.
+
+For \(n=7,r=5,m=15\), first-round proposals cover \((1,3),(1,4),(1,5)\). The cut word for \((1,2)\) has length 17. Routing supplies a 15-letter word for this missing class. At \(n=17,r=12,m=60\), the two missing codes are \((1,3),(2,3)\), with minima 53 and 58. Their cut lengths are 65 and 66. Routing these two requests completes the 15-row list. Both full lists pass Proposition~\ref{prop:batch} in Lean. In the latter instance the area in~\eqref{eq:area} is 396. Direct routing for every code is already available here. The two rounds test the ability to identify and repair omissions, with no speed advantage claimed.
+
+\subsection{Checking the probe bound}
+For \(1\le r\le12\), \(n=r+1,r+3\), we retained budget zero and every distinct length of a shortest representative. These 406 panels include every change in the affordable set for those parameters. We measured the return counts by iterating the constructed maps and decoded every row from its selected columns. For a plan with \(j>0\) columns we tested all subsets of size \(j-1\). None of the 95,198 alternatives across panels separated the rows. Any smaller separating set could be enlarged to size \(j-1\), so this checks minimality independently of the formula. We also decoded all 15 literal words of Fig.~\ref{fig:probes} with the seven selected indices. Lean proves both separation and the lower bound for this specific plan.
+
+\subsection{Parallel proposals without target profiles}
+We next tested the entire catalogue procedure on model output. In each of two trials, the framework started three fresh Codex CLI processes in separate working directories with a read-only sandbox. Each received the same task within that trial and a request to use no tools. The prompt supplied \(n,r,m\), the action convention and the definition of a profile. It asked for five words covering as many profiles as possible. It supplied no expected count, codes, examples or construction. All first responses were retained. Each agent had one response.
+
+\begin{figure*}[t]
+\figfull{swarm}
+\caption{\textbf{What the agents supplied.} Each column is a possible profile. Rows A, B and C count words from the three concurrent calls in that trial. At \(n=7,r=5,m=15\) two agents individually cover the entire catalogue. At \(n=17,r=12,m=60\) every agent returns five distinct profiles, yet six of the 15 columns remain uncovered. The last row shows which columns were filled by balanced routing.}
+\label{fig:swarm}
+\end{figure*}
+
+For \(n=7,r=5,m=15\), all 15 submissions were valid. They gave 15 distinct words, 14 maps and four profiles. All four were shared by at least two agents. Two agents each covered the full set and the third supplied three profiles. Three words attained the minimum for their own class. This run required no repair.
+
+We chose a larger trial after observing that result and recorded its design before issuing the new prompts. At \(n=17,r=12,m=60\), again all 15 submissions were valid and all words distinct. This time they described 11 maps and nine profiles, five of them shared. The coordinator decoded the seven probes of Fig.~\ref{fig:probes} and cross-checked the results by cycle decomposition and direct iteration. Fig.~\ref{fig:swarm} shows the six gaps. In particular every agent missed both period-three classes. Routing and padding supplied the six missing representatives.
+
+Lean checked all 30 agent submissions across these two trials and both complete catalogues. These checks are additional to the 302 submissions audited above. The grouping by source and the counts of repeated maps are computed in Python. All six CLI calls reported the same model identifier, recorded in the release. Each agent had five slots and their union had fifteen, so this is not an equal-budget comparison. The examples distinguish proposal validity from coverage. With a validity rate of one in both trials, model-only coverage was \(4/4\) and \(9/15\), respectively. The second trial demonstrates a useful role for the theorem even when no individual proposal fails verification.
+
+\subsection{Three proposers and partial equality}
+The second domain concerns periodic deadline functions on \(\N\). Three separate Codex proposer tasks received the same prompt, no parent conversation and a request to use no tools. Each returned eight encodings. An encoding gives a starting residue modulo 12 and a cyclic list of three to six gaps from 1 to 4 with sum 12. The starting residue and successive partial sums give the due residues. A function \(f\) maps \(t\) to the next due time at or after \(t\). We retained all first responses.
+
+All 24 rows met the syntactic and arithmetic constraints. Lean verified for every encoded function and every \(t\in\N\) that
+\[
+ t\le f(t)\le t+3,\quad f(f(t))=f(t),\quad f(t+12)=f(t)+12,
+\]
+as well as monotonicity. Thus \((f(t)-t)_{t=0}^{11}\) is a complete equality key. Each source supplied eight different functions. Across sources there were 20 functions, with three shared. One was submitted by all three agents and two by two agents each.
+
+\begin{figure*}[t]
+\figfull{evidence}
+\caption{\textbf{What can be inferred from partial observations?} Each point in (a) is a feasible pair after observing eight waits. Filled squares also use equality of identical encodings. Panel (b) counts the feasible pairs as further waits are revealed. The circles deliberately withhold equality information even for equal probe vectors.}
+\label{fig:evidence}
+\end{figure*}
+
+We revealed the first \(k\) waits, \(0\le k\le12\), and varied which mergers were supplied to the evaluator. With no proved merges there were 166 pairs at \(k=0\) and 12 at \(k=8\). Merging identical encodings gave 126 at zero, \(\{(19,3),(20,3)\}\) at eight and only \((20,3)\) at ten. On these rows, merging equal functions within each source gives the same curve as no merges, and merging all proved equal functions gives the same curve as merging identical encodings. Fig.~\ref{fig:evidence} therefore shows two curves.
+
+At \(k=12\) the probes suffice to prove equality. The seven pairs left in the no-merge curve reflect the deliberate use of probes solely to refute equality under~\eqref{eq:sandwich}. Giving the checker the converse implication leaves exactly one pair. This is a controlled removal of information from a known census. As a separate implementation check, enumeration of all partitions agreed with Theorem~\ref{thm:cell} on 330 multisets of up to seven blocks with three possible pure labels and a mixed type.
+
+\section{Scope, limitations and reproducibility}\label{sec:scope}
+
+\begin{table}[t]
+\caption{Selected formal results. Names are relative to the \texttt{Census} namespace.}
+\label{tab:formal}
+\centering\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean declaration\\
+\midrule
+Common return times & \texttt{uniform}\\
+Classification and length & \texttt{p4}, \texttt{p5}\\
+Trajectory bounds & \texttt{tracks}, \texttt{anchors}, \texttt{window\_bound}\\
+Ordered routing & \texttt{route}\\
+Individual minimum & \texttt{individual\_lower}, \texttt{sharp}\\
+Cut excess & \texttt{cut\_gap}\\
+Budget and unique codes & \texttt{spectrum\_at}, \texttt{returns\_injective}\\
+Minimum probes & \texttt{Probe.minimum\_test}\\
+Joint support and gap & \texttt{real\_iff}, \texttt{joint\_iff}, \texttt{hole}\\
+Submitted words & \texttt{verify\_word}, \texttt{verify\_optimal}\\
+Complete catalogue & \texttt{Catalogue.certify}\\
+Deadline census & \texttt{Deadline.census\_counts}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The development formalizes the two mathematical questions as statements about positive iterates. P4 asks for ranks \(2,\ldots,n-1\). The rank-one case follows from the same argument. Allowing non-full words as sources of target profiles in P5 does not enlarge the target set, since Lemma~\ref{lem:uniform} gives necessity without fullness and our witnesses are full. Table~\ref{tab:formal} locates the core proofs. The asymptotic evaluation in Theorem~\ref{thm:loss}, the capacity refinement for partial probes and the general discussion of answer classes are mathematical arguments in the paper. They are outside the formal development.
+
+This is an AI-assisted preprint. Codex agents contributed to the mathematical development, Lean proofs, implementation, experiments and writing. The initial proof work preceded the executable search. The sharp bound was developed after the comparison and the fitting study was designed with a known construction. The framework implements the verifiable steps of this work. It does not automate the invention of a useful invariant or a new lower-bound proof. The pilots used related proposers and a small set of tasks. Neither source agreement nor the results on these tasks justify a claim about independent discovery or model quality in other domains.
+
+The release at \url{https://github.com/Ox24/witness-census} includes source, figures, prompts for the proposal tasks, recorded replies, search outputs, theorem statements and checking instructions. The deterministic procedures require Python and the formal checks require the pinned Lean toolchain. Replaying a recorded array requires no access to the model that generated it. A fresh hosted call can return a different array. Literal reduction in Lean also has practical resource limits even when the abstract theorem applies to arbitrarily large parameters.
+
+\section{Conclusion}
+The minimum length of a directed-cycle word with prescribed return counts separates into a cost \(a(n-r)\) and a sum of squares forced by ordered trajectories. This identifies every attainable profile at each length and gives a checkable stopping condition for a collection of agents. The first construction reached the correct common length while missing cheaper representatives. The gap between these two claims was the most useful signal from the search.
+
+The probe theorem gives an exact price for identifying a single promised profile with fixed queries. The joint support theorem describes what remains possible when the evidence is incomplete. An open direction within this framework is to choose probes adaptively when the evaluator only needs the two totals. Identifying every row may then be more work than those totals require.
+
+\appendices
+\section{A submitted word and its certificate}\label{app:trace}
+
+Consider the first proposal of process B in the seven-state trial. Its letters are
+\[
+  w=0\,3\,2\,6\,5\,4\,3\,1\,0\,6\,5\,2\,1\,0\,6.
+\]
+To replay it on paper, begin with \((0,1,\ldots,6)\) and, for each letter \(i\), add one to all entries congruent to \(i\) modulo 7. Keeping the unreduced entries until the end gives
+\[
+ \begin{array}{c|rrrrrrr}
+ x      &0&1&2&3&4&5&6\\ \hline
+ H(x)   &3&3&4&7&7&8&9\\
+ f_w(x) &3&3&4&0&0&1&2
+ \end{array}
+\]
+The word uses all seven letters and the image is \(\{0,1,2,3,4\}\). The only cycle is \(0\mapsto3\mapsto0\). The first two return counts, 0 and 2, suffice to identify \((a,q)=(1,2)\).
+
+Take representatives \(0,2,3,5,6\) in that order. Their displacements are \(3,2,4,3,3\), accounting for all 15 letters. Anchors 0 and 3 contribute seven moves. The two windows contain two and three representatives. Their non-anchor contributions attain \(1\cdot2+2\cdot3=8\). The universal bound gives
+\[
+ L_{7,5}(1,2)=1\cdot(7-5)+2^2+3^2=15.
+\]
+In particular a 14-letter word of the same rank and profile cannot pass the full-alphabet requirement. The initial cut word costs two more letters by~\eqref{eq:gap}.
+
+The following complete Lean example uses the released library. The first decision checks the finite test, including the rank and the first return. The second decision checks that the length equals the bound.
+\begin{quote}\footnotesize
+\begin{verbatim}
+import Census.Receipt
+open Census
+
+example : Optimal 7 5 1 2
+    [0,3,2,6,5,4,3,1,0,6,5,2,1,0,6] :=
+  verify_optimal (by decide) (by decide)
+\end{verbatim}
+\end{quote}
+
+The conclusion quantifies over all words satisfying the same specification. Only its instantiation uses this particular array. The submitted version is \texttt{submission5} in \texttt{data/swarm.lean}, with zero-based numbering. In the same file the theorem \texttt{catalogue} checks this word and three others against the ordered code list. The four witnesses can thus be checked without trusting a model to know how many answers exist.
+
+\FloatBarrier
+% Balance the final pair of columns in the release build.
+\enlargethispage{-265pt}
+\bibliographystyle{IEEEtranN}
+\bibliography{references}
+\end{document}

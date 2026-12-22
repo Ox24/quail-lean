@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "For the mathematical results, please cite the preprint. For the experiments, also identify the version of Witness Census."
+title: "Witness Census"
+type: software
+authors:
+  - family-names: Tasci
+    given-names: Timur
+    email: 0x24df@gmail.com
+    affiliation: Independent Researcher
+version: 1.0.0
+date-released: "2026-12-22"
+repository-code: "https://github.com/Ox24/witness-census"
+url: "https://github.com/Ox24/witness-census/releases/tag/v1.0.0"
+keywords:
+  - Lean 4
+  - multi-agent systems
+  - formal verification
+  - transformation semigroups
+  - solution counting
+preferred-citation:
+  type: unpublished
+  title: "Certified Solution Counts for Agent Swarms and Sharp Word Lengths on a Directed Cycle"
+  authors:
+    - family-names: Tasci
+      given-names: Timur
+      affiliation: Independent Researcher
+  year: 2026
+  month: 12
+  version: 1.0.0
+  notes: "Research preprint. Accompanied by the Witness Census source, proofs and data."
+  url: "https://github.com/Ox24/witness-census/blob/v1.0.0/paper/main.pdf"

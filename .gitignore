@@ -16,3 +16,4 @@ scratch/
 dist/
 runs/
 .DS_Store
+*.bbl

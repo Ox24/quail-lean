@@ -138,7 +138,11 @@ def main():
         replies = collect(prompt, args.codex_agents)
         write(args.out.with_suffix(".replies.json"), replies)
     else:
-        replies = json.loads(read(args.replay or ROOT / "data/swarm.replies.json"))
+        defaults = {(7,5,15): "swarm", (17,12,60): "stress"}
+        if args.replay is None and tuple(args.task) not in defaults:
+            parser.error("Choose --replay or --codex-agents for a new task.")
+        replies = json.loads(read(args.replay or ROOT / "data" /
+                                  (defaults[tuple(args.task)]+".replies.json")))
     result, statement = analyze(*args.task, replies)
     result["prompt_sha256"] = digest(prompt)
     result["assurance"] = "Python replay"

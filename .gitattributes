@@ -2,3 +2,7 @@
 *.pdf binary
 *.png binary
 *.zip binary
+/data/*.json linguist-generated=true
+/data/*.lean linguist-generated=true
+/explorer.html linguist-generated=true
+/paper/figures/*.svg linguist-generated=true

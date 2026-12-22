@@ -1,0 +1,1994 @@
+{
+  "axioms": {
+    "Census.Catalogue.certify": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Catalogue.codes_length": [
+      "propext"
+    ],
+    "Census.Catalogue.codes_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Catalogue.controls": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Catalogue.mem_codes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Deadline.all_rounders": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Deadline.census_counts": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Deadline.shared_details": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Deadline.shared_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Deadline.signature_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Deadline.source_checks": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Probe.determines_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Probe.example_plan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Probe.minimum_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Probe.optimal_probes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Probe.pair_probes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Probe.plan_separates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Probe.probe_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Probe.quota_shape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Probe.skipIndex_safe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Ticket.batch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.Ticket.sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.anchors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.construction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.cut_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.first_improvement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.hole": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.individual_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.individual_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.joint_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.p4": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.p5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.quota_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.real_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.returns_injective": [
+      "propext"
+    ],
+    "Census.route": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.spectrum_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.tracks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.verify_optimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.verify_word": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Census.window_bound": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "batches": {
+    "cover": {
+      "submissions": {
+        "catalogue": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "submitted_sha256": "8678f0590659fda3ce3ee1b1488c1c249fea2ec740eacf3a0fbf561c6043fe7c"
+    },
+    "large": {
+      "submissions": {
+        "catalogue": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "submitted_sha256": "3ef3817b5888408361fdbd53a372fb4724e411df5663bd0c584d128b57a9d9d1"
+    },
+    "live": {
+      "submissions": {
+        "submission0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "submitted_sha256": "47873221876277a958a7d464b5d912cebada920af52312b8db9a726b7477b99d"
+    },
+    "stress": {
+      "submissions": {
+        "catalogue": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission10": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission11": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission12": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission13": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission14": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission5": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission7": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission8": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission9": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "submitted_sha256": "1cd302d585e0a4a08680043862e24dae2555a26fd0492f173a851bd6c11052cd"
+    },
+    "swarm": {
+      "submissions": {
+        "catalogue": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission10": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission11": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission12": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission13": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission14": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission5": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission7": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission8": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission9": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "submitted_sha256": "2f1479da55272a0d2a60a4f810cbe5e097c39d0c7032023ff716ada68aa4d8fa"
+    },
+    "word-audit": {
+      "submissions": {
+        "submission0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission10": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission100": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission101": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission102": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission103": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission104": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission105": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission106": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission107": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission108": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission109": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission11": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission110": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission111": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission112": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission113": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission114": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission115": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission116": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission117": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission118": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission119": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission12": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission120": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission121": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission122": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission123": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission124": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission125": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission126": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission127": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission128": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission129": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission13": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission130": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission131": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission132": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission133": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission134": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission135": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission136": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission137": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission138": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission139": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission14": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission140": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission141": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission142": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission143": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission144": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission145": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission146": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission147": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission148": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission149": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission15": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission150": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission151": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission152": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission153": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission154": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission155": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission156": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission157": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission158": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission159": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission16": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission160": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission161": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission162": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission163": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission164": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission165": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission166": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission17": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission176": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission18": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission187": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission188": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission19": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission190": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission191": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission192": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission193": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission194": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission195": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission196": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission197": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission198": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission199": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission20": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission200": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission201": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission202": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission203": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission204": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission205": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission206": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission207": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission208": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission209": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission21": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission210": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission211": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission212": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission213": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission214": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission215": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission216": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission217": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission218": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission219": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission22": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission220": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission221": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission222": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission223": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission224": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission225": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission226": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission227": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission228": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission229": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission23": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission230": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission231": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission232": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission233": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission234": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission235": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission236": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission237": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission238": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission239": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission24": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission240": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission241": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission242": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission243": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission244": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission245": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission246": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission247": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission248": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission249": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission25": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission250": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission251": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission252": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission253": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission254": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission255": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission256": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission257": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission258": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission259": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission26": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission260": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission261": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission262": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission263": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission264": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission265": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission266": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission267": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission268": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission269": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission27": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission270": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission271": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission272": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission273": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission274": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission275": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission276": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission277": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission278": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission279": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission28": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission280": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission281": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission282": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission283": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission284": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission285": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission286": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission287": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission288": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission289": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission29": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission290": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission291": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission292": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission293": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission294": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission295": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission296": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission297": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission298": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission299": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission30": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission300": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission301": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission31": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission32": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission33": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission34": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission35": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission36": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission37": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission38": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission39": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission40": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission41": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission42": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission43": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission44": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission45": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission46": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission47": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission48": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission49": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission5": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission50": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission51": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission52": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission53": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission54": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission55": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission56": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission57": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission58": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission59": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission60": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission61": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission62": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission63": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission64": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission65": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission66": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission67": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission68": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission69": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission7": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission70": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission71": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission72": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission73": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission74": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission75": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission76": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission77": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission78": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission79": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission8": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission80": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission81": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission82": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission83": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission84": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission85": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission86": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission87": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission88": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission89": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission9": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission90": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission91": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission92": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission93": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission94": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission95": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission96": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission97": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission98": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission99": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "submitted_sha256": "cf3b93d8385c70b34e714c6cb8dccfa1a20b10587feb2e3d3852f36192d98044"
+    },
+    "worked": {
+      "submissions": {
+        "submission0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "submission1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "submitted_sha256": "482f7f553537a60ca027b15f75bb4e3beca6a1c66f38f0353a657d310218c84d"
+    }
+  },
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "sources": {
+    "Audit.lean": "434c420ecd923956bde4a2af084a9671ac8168d2d6e53c494a0a0a530cd47de9",
+    "Census.lean": "9e69a1c2d90fe17887d6c389442deb7f094832a0cc75f7fe2e846b91b5aa7456",
+    "Census/Anchors.lean": "8b2fcd761a218ab0177030ca1ee3d5a63e549fdd41d598849ab2d64368a76abf",
+    "Census/Balanced.lean": "0f62c16342b39cccb7c33a9b5b6bb39b7c7d3c4b64796f846c77e55f673074d0",
+    "Census/Basic.lean": "af5cad15a8f2a52ebcf8a0c143b3289aba6b1e3aac91ab216c07eaa9c19e3b47",
+    "Census/Catalogue.lean": "aeedd4fc4b17d4f436aa6711263026f131423bf6b8e86a01ebf34f3b95e091ee",
+    "Census/Cell.lean": "00330dd073c701c3564c3b1d53970396702afd7372c2b3cb5d918b47cb096add",
+    "Census/Cut.lean": "09ab64d0ece41b757fa9aea904723ba916c7d9a2f1f6098fc71573a6a5a149ce",
+    "Census/Deadline.lean": "e2bfdf3c0472a6d08bc2b8d39b4e768da870816220b8fc42415b5deeed7f7432",
+    "Census/Gap.lean": "230810d29f10abc8f38e8b8766a31debcf14b85d9137c0fb92304802bbe64d2f",
+    "Census/Guard.lean": "3a5ae94bb3b1f2420ebdb21dc6266fb277673c1e17f72fe4cc2a96d951657743",
+    "Census/Joint.lean": "7e941812de66fefecb771d5fa5e8dc238b22589694325e56161ae42796ec35c3",
+    "Census/Lower.lean": "04b4ee16c41ed83982ab988afad2eae9b873b2af4d4ce85998e0fb259873adc1",
+    "Census/Orbits.lean": "e125dfb4c0ed39add276b94a70a88f273aa70223c7d72929573b848b5d431d1d",
+    "Census/ProbeChoice.lean": "f546ffe8aa2ef4baec3fd6f34d9e230edde000d8713c6e7b5bd19da10807e40d",
+    "Census/ProbeLower.lean": "e8de44dc54142f29eee40b073263da723832e194791afc6d532aa948e2b41204",
+    "Census/ProbePairs.lean": "9c52778c03f3e176bd63e071f3c163420a058268d7fd6a5e25860f30e3b4b27d",
+    "Census/ProbePlan.lean": "33f71f2cac90d6e6e65b2165f914e5088d9c4cf95cfe7bf54024359e234a27a2",
+    "Census/ProbeQuota.lean": "3089c05a784210097002936145889f9210e8f3c48a61427698f86860c7bf591f",
+    "Census/ProbeWords.lean": "68fedf280b234ec2754ba65e6c8690ebe2725f49a2bc8e274405ceb91619f63b",
+    "Census/Probes.lean": "bff2ee3e8ec09260364cb95a324596e1ddbd97e5490417760be60eeff11aec5d",
+    "Census/Questions.lean": "1f53552cec180bb3208db7554232e6a0c077a0b12eff6556d87421f098d752e6",
+    "Census/Quota.lean": "470b8b1e97d48937e657ebd2f926a8c037aef11aed02f7fc2c6dd158a3f9204e",
+    "Census/Realization.lean": "36f1f2ec12ee2b8e9788cf184f91e25d83e5ebf03baf20492ce7ec9f1f22a0c3",
+    "Census/Receipt.lean": "c8b3bacdc8fceb3599d7fb198627eb41eb9aa10987d368577e54644ccc8508c5",
+    "Census/Representatives.lean": "ed76ac1204ce9ddb8a30740edbf9f95ae787f64e0b5ef89676531b360d9a098a",
+    "Census/Route.lean": "4347c835c2ecf3552383650e9cbfc384523709ae742ba22367ee9ae450dce470",
+    "Census/Sharp.lean": "47ee85598262208920de135e348893eb9988e4612ec0ee92ada520638aa3c921",
+    "Census/Spectrum.lean": "5f16eb4692a85dee837f72f65191c45af35d91d5af0edddeb6a4be2079569e85",
+    "Census/Uniform.lean": "8156ce5e7079529453419409316447371112c5d14035d1e0c85398c8641066de",
+    "Census/Windows.lean": "a7a227f9296368f78beb9a427af5132141e9d401939a85aa7626bd2a93fbffdf",
+    "Census/Word.lean": "529f2af477403b9a76decd047a4545b98d5a04374c9c725058d17e38ad5cad12"
+  }
+}

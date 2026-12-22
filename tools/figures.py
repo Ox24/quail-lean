@@ -54,7 +54,11 @@ def save(fig,key):
     fig.canvas.draw()
     for fmt in ("pdf","svg","png"):
         meta={"CreationDate":None,"ModDate":None} if fmt=="pdf" else ({"Date":None} if fmt=="svg" else {})
-        fig.savefig(OUT/(key+"."+fmt),dpi=300,metadata=meta)
+        file = OUT/(key+"."+fmt)
+        fig.savefig(file,dpi=300,metadata=meta)
+        if fmt == "svg":
+            lines = file.read_text(encoding="utf-8").splitlines()
+            file.write_text("".join(line.rstrip()+"\n" for line in lines),encoding="utf-8",newline="\n")
     plt.close(fig)
 
 def quotient():
@@ -272,6 +276,48 @@ def probes():
     lab(ax,278,203,"shaded column. Seven probes suffice.",8)
     save(fig,"probes")
 
+def swarm():
+    """Column counts are derived from complete first-response logs."""
+    from collections import Counter
+    fig,ax=page(174)
+    for start,step,key,title in [(40,23,"swarm","(a)   Seven states"),(178,20.3,"stress","(b)   Seventeen states")]:
+        d=data(key)
+        rows=[r for r in d["assessments"] if "code" in r]
+        counts=Counter((r["source"],*r["code"]) for r in rows)
+        accepted=d["model_counts"]["profiles"]
+        target=d["target"]["count"]
+        end=start+target*step
+        lab(ax,start,10,title,9,True)
+        line(ax,start,20,end,20,I,.85)
+        for i,(a,q,_) in enumerate(d["catalogue"]):
+            x=start+(i+.5)*step
+            if i and d["catalogue"][i-1][1]!=q:
+                line(ax,x-.5*step,24,x-.5*step,142,"#d1d1d1",.45)
+            lab(ax,x,31,a,7.8,False,"center",G)
+            lab(ax,x,44,q,8.2,True,"center")
+            for j,src in enumerate("ABC"):
+                y=64+19*j
+                v=counts[src,a,q]
+                if v:
+                    box(ax,x-7.6,y-7.6,15.2,15.2,I,I)
+                    lab(ax,x,y,v,8.5,True,"center","white")
+                else:
+                    ax.add_patch(Circle((x,y),.8,facecolor=L,edgecolor="none",zorder=4))
+            if [a,q] in d["missing_before_repair"]:
+                box(ax,x-7.6,121,15.2,15.2,"white",I)
+                lab(ax,x,128.6,1,8.5,True,"center")
+            else:
+                ax.add_patch(Circle((x,128.6),.8,facecolor=L,edgecolor="none",zorder=4))
+        line(ax,start,115,end,115,G,.6)
+        line(ax,start,144,end,144,I,.85)
+        lab(ax,start,155,f"{accepted} of {target} from agents",8.0,True)
+        lab(ax,start,167,f"{target-accepted} from repair",7.9,False,"left",G)
+    for y,key in [(31,"a"),(44,"q"),(64,"A"),(83,"B"),(102,"C"),(128.6,"Repair")]:
+        lab(ax,32,y,key,7.9,True,"right")
+    lab(ax,317,155,"Filled cells count valid model submissions.",7.7,False,"left",G)
+    lab(ax,317,167,"An outline marks a constructed answer.",7.7,False,"left",G)
+    save(fig,"swarm")
+
 def chronology():
     fig,ax=page(142)
     lab(ax,3,9,"(a)   The first strict improvement",9,True)
@@ -307,3 +353,4 @@ if __name__=="__main__":
     evidence()
     chronology()
     probes()
+    swarm()

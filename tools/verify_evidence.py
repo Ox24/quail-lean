@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from census.domain import Task, balanced, verify, optimum
 from census.lean import check, receipt, read
-from census.runtime import write
+from census.runtime import write, pack
 from census.solve import assess
 
 
@@ -27,14 +27,15 @@ def archived():
     for key in ("worked", "live"):
         run = json.loads(read(data / (key + ".json")))
         t = Task(*run["task"])
-        ids = {}
-        for role, row in run["proposals"].items():
-            candidate = row["word"]
-            if assess(t, candidate) != {k: v for k, v in row.items() if k != "submission"}:
+        checked = {role: assess(t, row.get("word")) for role, row in run["proposals"].items()}
+        words = sorted({tuple(row["word"]) for row in checked.values() if "error" not in row},
+                       key=lambda word: (len(word), word))
+        for role, row in checked.items():
+            if "error" not in row:
+                row["submission"] = words.index(tuple(row["word"]))
+            if pack(row) != pack(run["proposals"][role]):
                 raise ValueError(f"{key} / {role} differs from its stored assessment")
-            if "submission" in row:
-                ids[row["submission"]] = candidate
-        group = [(t, ids[i]) for i in range(len(ids))]
+        group = [(t, list(w)) for w in words]
         if receipt(group) != read(data / (key + ".lean")):
             raise ValueError(f"{key} does not match the stored Lean source")
         examples.extend(group)

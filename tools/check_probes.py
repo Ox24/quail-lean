@@ -7,7 +7,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from census.domain import Task, balanced, evaluate, spectrum
+from census.cover import certificate
+from census.domain import Task, balanced, evaluate, spectrum, verify
+from census.lean import read
 from census.probes import codes, decode, plan
 from census.runtime import write
 
@@ -31,6 +33,18 @@ def separates(rows, ks):
             return False
         seen.add(obs)
     return True
+
+
+def check_catalogue(archive, schedule):
+    rows = archive["rows"]
+    if [(a, q) for a, q, _ in rows] != codes(schedule["target"]["quotas_by_period_from_1"]):
+        raise ValueError("Incomplete or duplicate profile list")
+    for a, q, word in rows:
+        if len(word) != 60:
+            raise ValueError("Wrong length for the recorded catalogue")
+        verify(Task(17, 12, a, q), word)
+    if certificate(17, 12, 60, rows) != read(ROOT / "data/large.lean"):
+        raise ValueError("The catalogue is different from the checked literal words")
 
 
 def study():
@@ -63,6 +77,7 @@ def study():
                 checked.append([n, r, length, len(visible), len(probes), trials])
     archive = json.loads((ROOT / "data/large.json").read_text(encoding="utf-8"))
     schedule = plan(17, 12, 60)
+    check_catalogue(archive, schedule)
     observed = []
     for a, q, word in archive["rows"]:
         row = measure(17, word, 12)

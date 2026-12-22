@@ -1,0 +1,1 @@
+Construct one word w over 0..3. Use every letter. Start with the identity on 4 states. Read left to right. Letter i replaces current value i by (i+1) mod 4 and leaves all others unchanged. The resulting map must have exactly 2 distinct images and exactly 1 cycles, all of length 1. Aim for length 6. Return JSON with one key word, an array of integers. Use no tools or files.
