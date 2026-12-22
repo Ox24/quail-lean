@@ -10,8 +10,25 @@ from .cover import certificate
 from .domain import Task, balanced, evaluate, signature, spectrum, verify
 from .evidence import support
 from .lean import check, declaration, read
-from .probes import codes
+from .probes import codes, decode, plan
 from .runtime import ROOT, digest, pack, write
+
+
+def make_prompt(n, r, length):
+    if any(type(x) is not int for x in (n, r, length)) or not (1 <= r < n <= 64
+            and n <= length <= 512):
+        raise ValueError("Choose 1 <= r < n <= 64 and n <= length <= 512")
+    if (n, r, length) == (7, 5, 15):
+        return read(ROOT / "data/swarm-prompt.txt").strip()
+    return (f"Find five words of length exactly {length} on the alphabet 0 through {n-1}. "
+            f"Each word must use every letter at least once. Start each of the {n} states "
+            f"0 through {n-1} at itself. Read a word from left to right. Letter i changes "
+            f"current value i to (i+1) mod {n} and leaves all other values unchanged. The "
+            f"resulting transformation must have exactly {r} distinct outputs. Seek as many "
+            "different profiles as possible among your five valid words. A profile counts how "
+            "many states return to themselves after k applications of the whole transformation "
+            "for each positive k. Two profiles differ if any of these counts differ. Return JSON "
+            "with one key words containing five arrays of integers. Use no tools or files.")
 
 
 def collect(prompt, count):
@@ -39,6 +56,7 @@ def analyze(n, r, length, replies):
         raise ValueError("Repeated source identifier")
     target = spectrum(n, r, length)
     keys = codes(target["quotas_by_period_from_1"])
+    schedule = plan(n, r, length)
     rows, by_code, accepted, images, evidence = [], {}, [], set(), []
     for reply in replies:
         src = reply["source"]
@@ -51,7 +69,19 @@ def analyze(n, r, length, replies):
                 image = evaluate(n, word)
                 if len(set(image)) != r:
                     raise ValueError("Wrong rank")
-                _, a, q = signature(image)
+                if r >= 7:
+                    answers = []
+                    current = list(range(n))
+                    for k in range(1, r+1):
+                        current = [image[x] for x in current]
+                        if k in schedule["probes"]:
+                            answers.append(sum(j == y for j, y in enumerate(current)))
+                    row["observations"] = answers
+                    a, q = decode(schedule, answers)
+                    if signature(image) != (r, a, q):
+                        raise RuntimeError("Probe decoding differs from the cycle decomposition")
+                else:
+                    _, a, q = signature(image)
                 t = Task(n, r, a, q)
                 verify(t, word)
             except ValueError as exc:
@@ -99,16 +129,17 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--codex-agents", type=int, help="Opt in to this many hosted CLI calls")
     mode.add_argument("--replay", type=Path, help="Path to previously collected replies")
+    parser.add_argument("--task", nargs=3, type=int, default=(7,5,15), metavar=("N","R","LENGTH"))
     parser.add_argument("--out", type=Path, default=Path("runs/swarm.json"))
     parser.add_argument("--lean", help="Lean 4.19.0 executable")
     args = parser.parse_args()
-    prompt = read(ROOT / "data/swarm-prompt.txt").strip()
+    prompt = make_prompt(*args.task)
     if args.codex_agents is not None:
         replies = collect(prompt, args.codex_agents)
         write(args.out.with_suffix(".replies.json"), replies)
     else:
         replies = json.loads(read(args.replay or ROOT / "data/swarm.replies.json"))
-    result, statement = analyze(7, 5, 15, replies)
+    result, statement = analyze(*args.task, replies)
     result["prompt_sha256"] = digest(prompt)
     result["assurance"] = "Python replay"
     write(args.out, result)
