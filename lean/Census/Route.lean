@@ -1,4 +1,4 @@
-import Census.Basic
+import Census.Lower
 
 /-! Routing ordered representatives around a cycle with at least one free site.
 The positions and targets are increasing lifts. Letters act on their residues. -/
@@ -132,19 +132,20 @@ While waiting, it lies strictly between neighboring representatives. -/
 private theorem move_fiber {n r i k x : Nat} {Z : Nat → Nat}
     (zs : ∀ i, Z i < Z (i+1)) (zp : ∀ i, Z (i+r) = Z i+n)
     (hi : i < r) (hk : k < r) (hx : x < Z (i+1)) :
-    step n (Z k % n) (max x (Z i) % n) = max x (advance r k Z i) % n := by
+    max x (Z i) + (if max x (Z i) % n = Z k % n then 1 else 0) =
+      max x (advance r k Z i) := by
   have hl : Z i ≤ advance r k Z i := by
     unfold advance
     split <;> omega
   by_cases h : x ≤ Z i
   · rw [Nat.max_eq_right h, Nat.max_eq_right (Nat.le_trans h hl)]
-    unfold step advance
+    unfold advance
     rw [Nat.mod_eq_of_lt hi]
     by_cases he : i = k
     · subst k
-      simp only [if_true, Nat.mod_add_mod]
+      simp
     · have hne : Z i % n ≠ Z k % n := fun eq => he (inject zs zp hi hk eq)
-      simp only [if_neg hne, if_neg he]
+      simp only [if_neg hne, if_neg he, Nat.add_zero]
   · have hu : advance r k Z i ≤ x := by
       unfold advance
       split <;> omega
@@ -162,7 +163,14 @@ private theorem move_fiber {n r i k x : Nat} {Z : Nat → Nat}
         omega
       · have := mono zs (show i + 1 ≤ k by omega)
         omega
-    exact if_neg hne
+    rw [if_neg hne, Nat.add_zero]
+
+private theorem step_lift (n i x : Nat) :
+    step n i (x % n) = (x + (if x % n = i then 1 else 0)) % n := by
+  unfold step
+  split
+  · exact Nat.mod_add_mod _ _ _
+  · rfl
 
 private theorem sum_one {f g : Nat → Nat} {k : Nat} (xs : List Nat)
     (hd : xs.Nodup) (hk : k ∈ xs) (h1 : f k = g k + 1)
@@ -211,54 +219,50 @@ private theorem cost_move {r k : Nat} {Z T : Nat → Nat}
   · intro j hj hne
     simp only [advance, Nat.mod_eq_of_lt (List.mem_range.mp hj), if_neg hne]
 
-/- The suffix has one letter per remaining step. Recording the traversed
-intervals also proves full support when a trajectory makes a whole turn. -/
+/- The suffix has one letter per remaining representative step. Tracking
+the lift for every input also records full turns and stationary endpoints. -/
 private theorem finish {n r : Nat} {B T : Nat → Nat} (hr : 0 < r) (hn : r < n)
     (ts : ∀ i, T i < T (i+1)) (tp : ∀ i, T (i+r) = T i+n)
-    (dom : ∀ i, B (i+1) ≤ T i) (m : Nat) (Z : Nat → Nat)
+    (dom : ∀ i, B (i+1) ≤ T i + 1) (m : Nat) (Z : Nat → Nat)
     (zs : ∀ i, Z i < Z (i+1)) (zp : ∀ i, Z (i+r) = Z i+n)
     (bz : ∀ i, B i ≤ Z i) (zt : ∀ i, Z i ≤ T i) (hc : cost r Z T = m) :
     ∃ w : List Nat, w.length = m ∧ (∀ a ∈ w, a < n) ∧
-      (∀ i, i < r → ∀ x, Z i ≤ x → x < T i → x % n ∈ w) ∧
       (∀ i, i < r → ∀ x, B i ≤ x → x < B (i+1) →
-        run n w (max x (Z i) % n) = T i % n) := by
+        max x (Z i) + moves n w (max x (Z i) % n) = T i) := by
   induction m using Nat.strongRecOn generalizing Z with
   | ind m ih =>
     by_cases h : ∀ i, i < r → Z i = T i
-    · refine ⟨[], (cost_done h).symm.trans hc, ?_, ?_, ?_⟩
+    · refine ⟨[], (cost_done h).symm.trans hc, ?_, ?_⟩
       · simp
-      · intro i hi x hlo hhi
-        rw [h i hi] at hlo
-        omega
       · intro i hi x _ hx
-        rw [h i hi, Nat.max_eq_right (Nat.le_trans (Nat.le_of_lt hx) (dom i))]
+        have hxt : x ≤ T i := Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hx (dom i))
+        rw [h i hi, Nat.max_eq_right hxt]
         rfl
     · obtain ⟨k, hk, hmove⟩ := choose hr hn zs ts zp tp zt h
       obtain ⟨us, up, zu, ut⟩ := advance_ok zs zp tp zt hmove
       have bu (i : Nat) : B i ≤ advance r k Z i := Nat.le_trans (bz i) (zu i)
       have hcost := cost_move hk hmove
-      obtain ⟨w, hw, hvalid, hcover, hrun⟩ :=
+      obtain ⟨w, hw, hvalid, hreach⟩ :=
         ih (cost r (advance r k Z) T) (by omega) (advance r k Z) us up bu ut rfl
-      refine ⟨(Z k % n) :: w, ?_, ?_, ?_, ?_⟩
+      refine ⟨(Z k % n) :: w, ?_, ?_, ?_⟩
       · rw [List.length_cons, hw, ← hcost, hc]
       · intro a ha
         rcases List.mem_cons.mp ha with he | hm
         · exact he.symm ▸ Nat.mod_lt _ (Nat.lt_trans hr hn)
         · exact hvalid a hm
       · intro i hi x hlo hhi
-        by_cases hx : advance r k Z i ≤ x
-        · exact List.mem_cons_of_mem _ (hcover i hi x hx hhi)
-        · simp only [advance, Nat.mod_eq_of_lt hi] at hx
-          split at hx
-          next he =>
-            have ex : x = Z i := by omega
-            rw [ex, he]
-            exact List.mem_cons_self ..
-          next => omega
-      · intro i hi x hlo hhi
-        change run n w (step n (Z k % n) (max x (Z i) % n)) = _
-        rw [move_fiber zs zp hi hk (Nat.lt_of_lt_of_le hhi (bz (i+1)))]
-        exact hrun i hi x hlo hhi
+        rw [moves, ← Nat.add_assoc, step_lift,
+          move_fiber zs zp hi hk (Nat.lt_of_lt_of_le hhi (bz (i+1)))]
+        exact hreach i hi x hlo hhi
+
+private theorem used {n x : Nat} {w : List Nat} (h : 0 < moves n w x) : x ∈ w := by
+  induction w with
+  | nil => exact False.elim (Nat.lt_irrefl _ h)
+  | cons a w ih =>
+    by_cases he : x = a
+    · exact List.mem_cons.mpr (Or.inl he)
+    · simp only [moves, step, if_neg he, Nat.zero_add] at h
+      exact List.mem_cons_of_mem _ (ih h)
 
 private theorem block {B : Nat → Nat} (zero : B 0 = 0)
     {x r : Nat} (hx : x < B r) : ∃ i, i < r ∧ B i ≤ x ∧ x < B (i+1) := by
@@ -272,6 +276,38 @@ private theorem block {B : Nat → Nat} (zero : B 0 = 0)
 
 end Routing
 
+/-- Targets within one period have distinct residues. -/
+theorem route_injective {n r : Nat} {T : Nat → Nat}
+    (ts : ∀ i, T i < T (i+1)) (tp : ∀ i, T (i+r) = T i+n)
+    {i j : Nat} (hi : i < r) (hj : j < r) (eq : T i % n = T j % n) : i = j :=
+  Routing.inject ts tp hi hj eq
+
+open Routing in
+/-- Route blocks from any origin. A target may equal the last site of its block,
+in which case that site is stationary. Every input has its exact lifted cost. -/
+theorem route_blocks {n r : Nat} (B T : Nat → Nat) (hr : 0 < r) (hn : r < n)
+    (bs : ∀ i, B i < B (i+1)) (ts : ∀ i, T i < T (i+1))
+    (bp : ∀ i, B (i+r) = B i+n) (tp : ∀ i, T (i+r) = T i+n)
+    (dom : ∀ i, B (i+1) ≤ T i + 1) :
+    ∃ w : List Nat, (∀ a ∈ w, a < n) ∧
+      w.length = ((List.range r).map (fun i => T i - B i)).sum ∧
+      (∀ i, i < r → ∀ x, B i ≤ x → x < B (i+1) → run n w (x%n) = T i % n) ∧
+      (∀ i, i < r → ∀ x, B i ≤ x → x < B (i+1) → moves n w (x%n) = T i - x) := by
+  have bt (i : Nat) : B i ≤ T i := Nat.le_of_lt_succ (Nat.lt_of_lt_of_le (bs i) (dom i))
+  obtain ⟨w, hw, hvalid, hlift⟩ :=
+    finish hr hn ts tp dom (cost r B T) B bs bp (fun _ => Nat.le_refl _) bt rfl
+  have reach (i : Nat) (hi : i < r) (x : Nat) (hlo : B i ≤ x) (hhi : x < B (i+1)) :
+      x + moves n w (x % n) = T i := by
+    have he := hlift i hi x hlo hhi
+    rwa [Nat.max_eq_left hlo] at he
+  refine ⟨w, hvalid, hw, ?_, ?_⟩
+  · intro i hi x hlo hhi
+    have pos := Nat.lt_trans hr hn
+    rw [run_eq_mod pos w (Nat.mod_lt x pos), Nat.mod_add_mod, reach i hi x hlo hhi]
+  · intro i hi x hlo hhi
+    have := reach i hi x hlo hhi
+    omega
+
 open Routing in
 /-- Realize a periodic family of ordered fibers and targets. Each representative
 moves forward exactly its lifted displacement, paying one letter per step. -/
@@ -283,28 +319,28 @@ theorem route {n r : Nat} (B T : Nat → Nat) (hr : 0 < r) (hn : r < n)
       Rank n (run n w) r ∧
       ∀ i, i < r → ∀ x, B i ≤ x → x < B (i+1) → run n w x = T i % n := by
   have br : B r = n := by simpa [zero] using bp 0
-  have bt (i : Nat) : B i ≤ T i := Nat.le_trans (Nat.le_of_lt (bs i)) (dom i)
-  obtain ⟨w, hw, hvalid, hcover, hrun⟩ :=
-    finish hr hn ts tp dom (cost r B T) B bs bp (fun _ => Nat.le_refl _) bt rfl
+  obtain ⟨w, hvalid, hw, hrun, hmoves⟩ :=
+    route_blocks B T hr hn bs ts bp tp (fun i => Nat.le_succ_of_le (dom i))
   have fiber (i : Nat) (hi : i < r) (x : Nat) (hlo : B i ≤ x) (hhi : x < B (i+1)) :
       run n w x = T i % n := by
     have hx : x < n := by
       rw [← br]
       exact Nat.lt_of_lt_of_le hhi (mono bs hi)
     have he := hrun i hi x hlo hhi
-    rwa [Nat.max_eq_left hlo, Nat.mod_eq_of_lt hx] at he
+    rwa [Nat.mod_eq_of_lt hx] at he
   refine ⟨w, ?_, hw, ?_, fiber⟩
   · intro x
     refine ⟨hvalid x, ?_⟩
     intro hx
     obtain ⟨i, hi, hlo, hhi⟩ := block zero (show x < B r by rwa [br])
-    have hm := hcover i hi x hlo (Nat.lt_of_lt_of_le hhi (dom i))
-    rwa [Nat.mod_eq_of_lt hx] at hm
+    have hm := hmoves i hi x hlo hhi
+    rw [Nat.mod_eq_of_lt hx] at hm
+    exact used (n := n) (hm.symm ▸ Nat.sub_pos_of_lt (Nat.lt_of_lt_of_le hhi (dom i)))
   · refine ⟨(List.range r).map (fun i => T i % n), ?_, by simp, ?_⟩
     · apply List.pairwise_map.mpr
       apply List.Pairwise.imp_of_mem _ List.nodup_range
       intro i j hi hj hne he
-      exact hne (inject ts tp (List.mem_range.mp hi) (List.mem_range.mp hj) he)
+      exact hne (route_injective ts tp (List.mem_range.mp hi) (List.mem_range.mp hj) he)
     · intro y
       rw [List.mem_map]
       constructor
