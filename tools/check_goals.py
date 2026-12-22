@@ -14,7 +14,8 @@ def tasks():
     archive = json.loads((ROOT / "data/routing.replies.json").read_text(encoding="utf-8"))
     order = ("RankTwo", "RankTwoReplay", "FixedMap", "Triangle", "TwoDrops", "CircleFive",
              "Threshold", "Profile", "Residues", "Power", "Witness", "Counterexample",
-             "Impossible", "Dependent", "BeyondBound", "Recovered", "CountRoutes")
+             "Impossible", "Dependent", "BeyondBound", "Recovered", "Horizon",
+             "Shortest", "Diamond", "NoPath", "CountRoutes")
     for name in order:
         replay = archive if name == "RankTwoReplay" else None
         file = {"RankTwoReplay": "RankTwo", "Recovered": "BeyondBound"}.get(name, name)

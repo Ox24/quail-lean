@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from . import arith, codex, maps, routing
+from . import arith, codex, directed, maps, routing
 from .count_routes import counted
 from .domain import Task
 from .kernel import Kernel
@@ -128,13 +128,30 @@ def propose(goal, *, jobs=3, bound=32, budget=50000, ask=False, replay=None):
     text = canonical(goal)
     if ask and replay is not None:
         raise ValueError("Use one proposal source")
-    if text in ("Tournament.RankTwoMinimum", RANK_STATEMENT):
+    if text in ("Tournament.RankTwoMinimum", RANK_STATEMENT, "Tournament.Continuation.SharpHorizon"):
         replies = routing.proposals(jobs) if ask else replay
         rows = routing.trial(replies, jobs)
+        if text.endswith("SharpHorizon"):
+            term = "Tournament.Continuation.sharp (" + routing.certificate(rows) + ")"
+            return Search(text, "horizon", ("Census.Continuation",),
+                          [Candidate("separate", "proved", term)], rows)
         proposals = [Candidate("routes", "proved", routing.certificate(rows))]
         return Search(text, "rank-two", ("Census.TourCases",), proposals, rows)
     if replay is not None:
         raise ValueError("Routing replies are only defined for the rank-two theorem")
+    match = re.fullmatch(r"∃\s*w\s+k\s*,\s*Directed\.Optimum\s+(\[[^]]*\])\s+"
+                         r"(\[[^]]+\])\s+w\s+k", text)
+    if match:
+        if ask:
+            raise ValueError("This solver uses a deterministic graph search. Omit --codex.")
+        edge = r"\(\s*([0-9]{1,2})\s*,\s*([0-9]{1,2})\s*\)"
+        if not re.fullmatch(r"\[\s*(?:" + edge + r"(?:\s*,\s*" + edge + r")*)?\s*\]", match[1]):
+            raise ValueError("List arcs as [(0,1),(1,2)]")
+        arcs = [(int(i), int(j)) for i, j in re.findall(edge, match[1])]
+        table = numbers(match[2]) if not re.fullmatch(r"\[\s*0\s*\]", match[2]) else [0]
+        row, proof = directed.certificate(arcs, table, limit=budget)
+        plans = [Candidate("backwards", *proof)] if proof else []
+        return Search(text, "digraph", ("Census.Directed",), plans, row)
     if text in ("Tournament.Count.RouteTotals", "Tournament.Count.RouteCensus"):
         if ask:
             raise ValueError("Counting is deterministic. Omit --codex.")
@@ -189,7 +206,7 @@ def compile_candidate(search, plan):
     imports = "\n".join("import " + name for name in search.modules)
     opened = "" if search.modules == ("Std",) else "open Census\n"
     statement = search.goal if plan.status == "proved" else f"¬ ({search.goal})"
-    special = search.kind == "count-routes"
+    special = search.kind in ("count-routes", "digraph")
     heartbeats = 8000000 if search.kind != "arithmetic" else 600000
     header = (imports + "\n" + opened + f"set_option maxHeartbeats {heartbeats}\n"
               "set_option maxRecDepth 8192\n\n")

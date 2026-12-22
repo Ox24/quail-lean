@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 
+from . import directed
 from .goals import prove, read_goal
 from .maps import prescribe, solve_map
 from .runtime import ROOT, write
@@ -22,8 +23,18 @@ def commands(sub):
     p.add_argument("--attempts", type=int, default=12, help="Maximum distinct candidate proofs, 1..32")
     p.add_argument("--timeout", type=int, default=120, help="Seconds per Lean process, 1..600")
     p.add_argument("--bound", type=int, default=32, help="Largest integer tried in bounded enumeration")
-    p.add_argument("--budget", type=int, default=50000, help="Limit on enumerated tuples")
+    p.add_argument("--budget", type=int, default=50000, help="Limit on enumerated tuples or projected graph states")
     p.add_argument("--out", type=Path, default=Path("runs/goal.json"), help="JSON trace path")
+    p = sub.add_parser("graph", help="Find and count shortest words for a finite directed graph")
+    p.add_argument("table", nargs="+", type=int, help="Output for each input, starting at zero")
+    graph = p.add_mutually_exclusive_group(required=True)
+    graph.add_argument("--arcs", nargs="*", help="Allowed moves as source:target pairs")
+    graph.add_argument("--cycle", action="store_true", help="Use the directed cycle")
+    graph.add_argument("--circle", action="store_true", help="Use the odd circulant tournament")
+    p.add_argument("--budget", type=int, default=50000, help="Projected state limit")
+    p.add_argument("--lean", help="Optionally certify the optimum and count with Lean 4.19.0")
+    p.add_argument("--timeout", type=int, default=120, help="Seconds per Lean process, 1..600")
+    p.add_argument("--out", type=Path, default=Path("runs/graph.json"))
     p = sub.add_parser("map", help="Minimize every letter count for a fixed cycle map")
     p.add_argument("table", nargs="+", type=int, help="Output for each input, starting at zero")
     mode = p.add_mutually_exclusive_group()
@@ -35,6 +46,44 @@ def commands(sub):
 def execute(args):
     if args.out.suffix != ".json":
         raise ValueError("Choose a .json output path")
+    if args.action == "graph":
+        n = len(args.table)
+        if not 1 <= n <= 63:
+            raise ValueError("Use one to 63 sites")
+        if args.arcs is not None:
+            arcs = [tuple(int(i) for i in e.split(":")) for e in args.arcs]
+        elif args.circle:
+            if n < 3 or n % 2 == 0:
+                raise ValueError("The circulant tournament has odd order from three")
+            arcs = [(i, (i + d) % n) for i in range(n) for d in range(1, n // 2 + 1)]
+        else:
+            arcs = [(i, (i + 1) % n) for i in range(n)]
+        arcs, _, _ = directed.task(arcs, args.table)
+        goal = f"∃ w k, Directed.Optimum {arcs} {args.table} w k"
+        if args.lean:
+            report, source = prove(goal, lean=args.lean, timeout=args.timeout, budget=args.budget)
+            print("Lean status", report["status"])
+            if source:
+                proof_file = args.out.with_suffix(".lean")
+                proof_file.parent.mkdir(parents=True, exist_ok=True)
+                proof_file.write_text(source, encoding="utf-8", newline="\n")
+                report["proof_file"] = proof_file.name
+                print("Verified", proof_file)
+            row = report["evidence"]
+        else:
+            row = directed.search(arcs, args.table, limit=args.budget)
+            report = {"goal": goal, "assurance": "Python replay", "evidence": row}
+        write(args.out, report)
+        print("Search", row["status"], "|", row["states"], "states")
+        if row["status"] == "found":
+            print("Length", row["length"], "| shortest words", row["count"])
+            if row["length"] <= 120:
+                print("Word", row["word"])
+        print("Report", args.out)
+        if row["status"] == "unknown" or (args.lean and source is None):
+            print(row.get("reason", row.get("proof_limit", "No checked proof for this run.")))
+            raise SystemExit(3)
+        return
     if args.action == "map":
         row = (prescribe(args.table, args.counts) if args.counts is not None
                else solve_map(args.table, args.full))

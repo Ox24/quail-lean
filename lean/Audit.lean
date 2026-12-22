@@ -84,3 +84,15 @@ import Census
 #print axioms Census.Tournament.local_minimum
 #print axioms Census.power_mod
 #print axioms Census.Tournament.verify_route
+#print axioms Census.Tournament.Continuation.merge
+#print axioms Census.Tournament.Continuation.coarsest
+#print axioms Census.Tournament.Continuation.complete
+#print axioms Census.Tournament.Continuation.necessary
+#print axioms Census.Tournament.Continuation.sharp
+#print axioms Census.Directed.finish
+#print axioms Census.Directed.mismatch
+#print axioms Census.Directed.branch
+#print axioms Census.Directed.receipt
+#print axioms Census.Directed.exclude
+#print axioms Census.MapCost.spread
+#print axioms Census.MapCost.maximum

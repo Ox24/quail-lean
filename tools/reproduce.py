@@ -17,6 +17,7 @@ from census.solve import solve
 from census.swarm import analyze, make_prompt
 from tools.check_probes import study as probe_study
 from tools.check_maps import study as map_study
+from tools.check_continuations import study as continuation_study
 from tools.check_tournaments import study as tour_study
 from tools.check_goals import tasks as goal_tasks
 from census.goals import compile_candidate
@@ -80,6 +81,7 @@ def reconstruct(jobs=3):
               len({(t, verify(t,w)) for t,w in rows}), len({t for t,w in rows})]
     equal("word totals", totals, [302,269,229,198,199,99])
     equal("fixed-map sweep", map_study(), saved("maps"))
+    equal("continuation sweep", continuation_study(), saved("continuations"))
     equal("route proposals", route_trial(saved("routing.replies")), saved("routing"))
     equal("tournament sweep", tour_study(), saved("tournaments"))
     for name, search in goal_tasks():

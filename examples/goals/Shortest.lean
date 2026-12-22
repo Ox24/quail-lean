@@ -1,0 +1,5 @@
+import Census
+open Census
+
+def Target : Prop :=
+  ∃ w k, Directed.Optimum [(0,1),(0,2),(1,2),(1,3),(2,3),(2,4),(3,4),(3,0),(4,0),(4,1)] [4,1,1,4,4] w k

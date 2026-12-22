@@ -16,8 +16,8 @@ ALLOW = {"propext", "Classical.choice", "Quot.sound"}
 ORDER = ("Basic Orbits Uniform Lower Word Spectrum Cut Realization Questions Guard "
          "Cell Joint Deadline Representatives Balanced Windows Anchors Route Sharp Gap Receipt Quota Catalogue "
          "Probes ProbeQuota ProbeChoice ProbePairs ProbeLower ProbePlan ProbeWords "
-         "Lift Charge Inflate MapCost MapBlocks MapRoute MapSpectrum MapConstant MapReject "
-         "TourCore TourLower TourCircle TourEasy TourTransfer TourCases RankTwo TourCount Residues TourReceipt").split()
+         "Lift Charge Inflate MapCost MapBlocks MapRoute MapSpectrum MapMaximum MapConstant MapReject "
+         "TourCore TourLower TourCircle TourEasy TourTransfer TourCases RankTwo TourCount Residues TourReceipt Continuation Directed").split()
 
 
 def read(path):

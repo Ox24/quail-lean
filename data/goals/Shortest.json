@@ -1,0 +1,125 @@
+{
+  "attempts": [
+    {
+      "agent": "backwards",
+      "result": "proved"
+    }
+  ],
+  "audit": {
+    "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+    "submissions": {
+      "censusProof": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "submitted_sha256": "b7d4ee4a34e6e267e163811aa6246526f19db2bc43afdbd20adfbf4484abd188"
+  },
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "evidence": {
+    "arcs": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "count": 23,
+    "length": 6,
+    "limit": 50000,
+    "proof_nodes": 285,
+    "states": 172,
+    "status": "found",
+    "table": [
+      4,
+      1,
+      1,
+      4,
+      4
+    ],
+    "transitions": 1410,
+    "widths": [
+      1,
+      3,
+      10,
+      25,
+      46,
+      56,
+      31
+    ],
+    "word": [
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "goal": "\u2203 w k, Directed.Optimum [(0,1),(0,2),(1,2),(1,3),(2,3),(2,4),(3,4),(3,0),(4,0),(4,1)] [4,1,1,4,4] w k",
+  "kind": "digraph",
+  "selected": "backwards",
+  "sources": {
+    "Census.Basic": "af5cad15a8f2a52ebcf8a0c143b3289aba6b1e3aac91ab216c07eaa9c19e3b47",
+    "Census.Charge": "eb5964eb151fb2d3c6b8aebe8d598e62de551bd57e06de70e9582cfe8eeeff85",
+    "Census.Directed": "2f84d94404113e29912d3d80ef6a3f9d717c0490ba94f0de3c27e4cc69c78cd6",
+    "Census.Inflate": "aa0b8cf8f046dfd63f63dc5daa8951e78d808f07ff226dfbc27d99f839d95130",
+    "Census.Lower": "04b4ee16c41ed83982ab988afad2eae9b873b2af4d4ce85998e0fb259873adc1",
+    "Census.TourCore": "f70dd8f54cf46e0567b4cb2cf26da1e2b811b44d419c2393cecb43c35b961405"
+  },
+  "status": "proved"
+}

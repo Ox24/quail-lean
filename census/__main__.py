@@ -44,7 +44,7 @@ def main():
             p.add_argument("--out", type=Path, default=Path("runs") / (action + ".json"))
     args = parser.parse_args()
     action = args.action
-    if action in ("prove", "map"):
+    if action in ("prove", "map", "graph"):
         return goal_cli.execute(args)
     if action == "solve":
         t = Task(args.n, args.r, args.a, args.q)
