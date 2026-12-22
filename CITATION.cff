@@ -1,16 +1,16 @@
 cff-version: 1.2.0
-message: "For the mathematical results, please cite the preprint. For the experiments, also identify the version of Witness Census."
-title: "Witness Census"
+message: "For the mathematical results, please cite the preprint. For the experiments, also identify the version of QUAIL."
+title: "QUAIL — Quantifying Unique Answers in Lean"
 type: software
 authors:
   - family-names: Tasci
     given-names: Timur
     email: 0x24df@gmail.com
     affiliation: Independent Researcher
-version: 1.1.0
+version: 1.2.0
 date-released: "2026-12-22"
-repository-code: "https://github.com/Ox24/witness-census"
-url: "https://github.com/Ox24/witness-census/releases/tag/v1.1.0"
+repository-code: "https://github.com/Ox24/quail-lean"
+url: "https://github.com/Ox24/quail-lean/releases/tag/v1.2.0"
 keywords:
   - Lean 4
   - multi-agent systems
@@ -26,6 +26,6 @@ preferred-citation:
       affiliation: Independent Researcher
   year: 2026
   month: 12
-  version: 1.1.0
-  notes: "Research preprint. Accompanied by the Witness Census source, proofs and data."
-  url: "https://github.com/Ox24/witness-census/blob/v1.1.0/paper/main.pdf"
+  version: 1.2.0
+  notes: "Research preprint. Accompanied by the QUAIL source, proofs and data."
+  url: "https://github.com/Ox24/quail-lean/blob/v1.2.0/paper/main.pdf"

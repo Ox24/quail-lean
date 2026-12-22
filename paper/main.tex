@@ -11,7 +11,8 @@
 \usepackage{microtype,url}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Sharp Word Lengths on Cycles and Tournaments with Certified Solution Counts for Agent Swarms},
- pdfauthor={Timur Tasci},pdfsubject={Rank-two tournament minimum, prescribed transformations and verified solution counts},
+ pdfauthor={Timur Tasci},pdfsubject={QUAIL 1.2.0. Rank-two tournament minimum, prescribed transformations and verified solution counts},
+ pdfkeywords={QUAIL, transformation semigroups, solution counting, Lean 4, proof search},
  bookmarksnumbered=true}
 \urlstyle{same}
 \setlength{\emergencystretch}{1.5em}
@@ -43,7 +44,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A search for proofs can return many different words that act identically. We ask how many answers exist, how much each costs and when two partial answers admit exactly the same completions. Our main result proves the rank-two clause of Conjecture~4.2 of Cameron, Castillo-Ramirez, Gadouleau and Mitchell for every odd \(n\ge5\). Among strong tournaments on \(n\) sites, the circulant minimizes the worst shortest word length at rank two, with value \(n+1\). The proof reduces all exceptional cases to three finite routing tasks. Three agents supplied valid suffixes, and a separate search found a second proof. The tasks have 2,208 combinations of acceptable words and eight combinations of induced maps. On the directed cycle we characterize all letter-count vectors for a prescribed transformation and obtain the sharp rank-\(r\) diameter \(r(2n-r-1)\) for \(2\le r<n\). On both families this diameter at a given rank equals the longest prefix needed to distinguish inequivalent suffixes. We also determine the minimum full-word length for each sequence of fixed-point counts, answering W\'ojcik's profile questions. Witness Census implements the resulting constructions, searches and Lean checks. For a five-site target the framework certifies exactly 23 shortest words of length six.
+A search for proofs can return many different words that act identically. We ask how many answers exist, how much each costs and when two partial answers admit exactly the same completions. Our main result proves the rank-two clause of Conjecture~4.2 of Cameron, Castillo-Ramirez, Gadouleau and Mitchell for every odd \(n\ge5\). Among strong tournaments on \(n\) sites, the circulant minimizes the worst shortest word length at rank two, with value \(n+1\). The proof reduces all exceptional cases to three finite routing tasks. Three agents supplied valid suffixes, and a separate search found a second proof. The tasks have 2,208 combinations of acceptable words and eight combinations of induced maps. On the directed cycle we characterize all letter-count vectors for a prescribed transformation and obtain the sharp rank-\(r\) diameter \(r(2n-r-1)\) for \(2\le r<n\). On both families this diameter at a given rank equals the longest prefix needed to distinguish inequivalent suffixes. We also determine the minimum full-word length for each sequence of fixed-point counts, answering W\'ojcik's profile questions. QUAIL (Quantifying Unique Answers in Lean) implements the constructions, searches and checks. For a five-site target the framework certifies exactly 23 shortest words of length six.
 \end{abstract}
 \begin{IEEEkeywords}transformation semigroups, tournaments, solution counting, multi-agent systems, formal verification, Lean.\end{IEEEkeywords}
 
@@ -415,11 +416,11 @@ For example, at \(n=7,r=5,m=15\) the periods are \(2,3,4,5\), all with \(a=1\). 
 
 \begin{figure*}[t]
 \figfull{architecture}
-\caption{\textbf{Witness Census.} The left column fixes what must be shown. The middle column lists proposal mechanisms used by different commands. Each returns data. The right column checks submissions and counts their answer classes. The optional CLI path permits one diagnostic retry. The catalogue command separately assigns uncovered classes to the routing procedure.}
+\caption{\protect\raisebox{-0.3ex}{\protect\includegraphics[height=1.35em]{figures/quail.pdf}}\,\textbf{QUAIL.} The left column fixes what must be shown. The middle column lists proposal mechanisms used by different commands. Each returns data. The right column checks submissions and counts their answer classes. The optional CLI path permits one diagnostic retry. The catalogue command separately assigns uncovered classes to the routing procedure.}
 \label{fig:architecture}
 \end{figure*}
 
-The implementation follows three kinds of proof obligations. A user can submit a target proposition, demand a catalogue of answer classes or supply rows with partial equality evidence. Figure~\ref{fig:architecture} shows the profile workflow. The same separation between a proposed object and its justification also applies to an entire theorem.
+QUAIL handles three kinds of proof obligations. A user can submit a target proposition, demand a catalogue of answer classes or supply rows with partial equality evidence. Figure~\ref{fig:architecture} shows the profile workflow. The same separation between a proposed object and its justification also applies to an entire theorem.
 
 \subsection{One goal as input}
 The command \texttt{prove} accepts a supported Lean proposition or a file declaring \texttt{def Target : Prop :=} followed by that proposition. The front end parses a restricted language into data. It never executes a submitted file. For example, the following goal requests both a witness \(w\) and a count \(k\) for the diamond graph with paths \(0\to1\to2\) and \(0\to3\to2\).
@@ -655,7 +656,7 @@ The development formalizes P4 and P5 as statements about positive iterates. P4 a
 
 The first construction preceded the executable search. Comparing its lengths with the shortest paths exposed a gap on four states and motivated the sharp bound. The fitting study used a hypothesis class designed with that construction in hand. Its 3,366 test cases measure how often the fitted rule produces a valid word and how often that word has minimum length. The framework can check proposed words and complete a catalogue once the relevant invariant and length bound are known. Finding and proving those bounds remains a separate mathematical task. The pilots used related proposers on too few tasks to estimate performance in other domains.
 
-Release 1.1.0 at \url{https://github.com/Ox24/witness-census} includes source, figures, prompts for the proposal tasks, recorded replies, search outputs, theorem statements and checking instructions. The deterministic procedures require Python and the formal checks require the pinned Lean toolchain. Replaying a recorded array requires no access to the model that generated it. A fresh hosted call can return a different array. Literal reduction in Lean also has practical resource limits even when the abstract theorem applies to arbitrarily large parameters.
+QUAIL~1.2.0 at \url{https://github.com/Ox24/quail-lean} includes the code, figures, prompts, replies, search outputs, theorems and checking instructions. It preserves the \texttt{Census} namespace of Witness Census. Python~3.12 and Lean~4.19.0 suffice to replay the recorded trials offline. Fresh proposals can differ. The time and memory needed for literal reduction in Lean limit the size of instances one can check directly.
 
 \section{Conclusion}
 A proof obligation can be small even when its quantifiers range over arbitrarily large graphs. In the tournament proof the essential quantity is \(|v|-|S|\). The extra move in one worker reply costs nothing after gathering, and the same three checked replies suffice at every odd order from five. The exact count of legal alternatives gives a separate way to assess how selective the task is.

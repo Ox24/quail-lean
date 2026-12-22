@@ -1,4 +1,4 @@
-"""Run via python -m census from the repository root."""
+"""QUAIL entry point, also available via python -m census."""
 import argparse
 import json
 from pathlib import Path
@@ -15,13 +15,31 @@ from .runtime import ROOT, compare, discover, pack, study, write
 from .solve import solve
 
 
-def main():
-    parser = argparse.ArgumentParser(prog="census", description="Search for and verify finite witnesses and Lean proofs.")
+def main(prog="python -m census"):
+    parser = argparse.ArgumentParser(
+        prog=prog,
+        description=f"QUAIL {__version__}  |  Quantifying Unique Answers in Lean",
+        epilog=(f"Try  {prog} graph 4 1 1 4 4 --circle\n"
+                f"Run  {prog} prove --example RankTwo  with Lean 4.19.0."),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="action", required=True)
     goal_cli.commands(sub)
-    for action in ("cover", "solve", "probes", "count", "spectrum", "discover", "study", "pilot", "audit", "replay"):
-        p = sub.add_parser(action)
+    commands = {
+        "cover": "Construct a complete catalogue at a given length",
+        "solve": "Find a shortest full word with a given profile",
+        "probes": "Choose fixed-point queries or decode their values",
+        "count": "Count distinct and shared answers from partial evidence",
+        "spectrum": "List the profiles attainable at a given length",
+        "discover": "Search small cycles for counterexamples to a cut rule",
+        "study": "Compare the search and construction strategies",
+        "pilot": "Replay the periodic deadline example",
+        "audit": "Rebuild and check the Lean library and its dependencies",
+        "replay": "Compare the three Python studies with the saved data",
+    }
+    for action, summary in commands.items():
+        p = sub.add_parser(action, help=summary, description=summary)
         if action == "count":
             p.add_argument("records", type=Path, help="JSON triples [source, equality key, observation]")
         if action in ("cover", "probes", "spectrum"):
@@ -101,9 +119,13 @@ def main():
     write(args.out, result)
 
 
-if __name__ == "__main__":
+def cli(prog):
     try:
-        main()
+        main(prog)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print(error, file=sys.stderr)
         sys.exit(1)
+
+
+if __name__ == "__main__":
+    cli("python -m census")

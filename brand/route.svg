@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="458" viewBox="0 0 1240 458" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Six moves for the target 4, 1, 1, 4, 4</title>
+<desc>Read left to right. Green tokens 1 and 2 finish at site 1. Orange tokens 0, 3 and 4 finish at site 4. Each move sends all tokens at the given source along one clockwise arc.</desc>
+<rect width="1240" height="458" fill="#fbf8ef"/><path d="M398 38V420M800 38V420" stroke="#c5d3c9" stroke-width="1.5"/>
+<g data-frame="01234">
+<text x="202" y="48" font-size="29" fill="#102f35" font-weight="600" text-anchor="middle">Start</text>
+<path d="M229.5 146L270.1 175.5" fill="none" stroke="#65847e" stroke-width="2"/><path d="M270.1 175.5L264.1 164.9L258.2 173Z" fill="#65847e"/>
+<path d="M212.5 158.3L251.1 277.1" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M251.1 277.1L252.4 265.1L242.9 268.2Z" fill="#b0c1ba"/>
+<path d="M289.5 229.5L274 277.1" fill="none" stroke="#65847e" stroke-width="2"/><path d="M274 277.1L282.1 268.2L272.6 265.1Z" fill="#65847e"/>
+<path d="M272.5 217.2L171.4 290.6" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M171.4 290.6L183.3 288.1L177.4 280Z" fill="#b0c1ba"/>
+<path d="M228.5 312.3L178.5 312.3" fill="none" stroke="#65847e" stroke-width="2"/><path d="M178.5 312.3L189.5 317.3L189.5 307.3Z" fill="#65847e"/>
+<path d="M235 292.3L133.9 218.9" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M133.9 218.9L139.9 229.5L145.8 221.4Z" fill="#b0c1ba"/>
+<path d="M131 280L115.5 232.4" fill="none" stroke="#65847e" stroke-width="2"/><path d="M115.5 232.4L114.1 244.4L123.6 241.3Z" fill="#65847e"/>
+<path d="M152 280L190.6 161.2" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M190.6 161.2L182.4 170.1L191.9 173.2Z" fill="#b0c1ba"/>
+<path d="M131.5 177.2L172.1 147.7" fill="none" stroke="#65847e" stroke-width="2"/><path d="M172.1 147.7L160.2 150.2L166.1 158.3Z" fill="#65847e"/>
+<path d="M138 197.2L263 197.2" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M263 197.2L252 192.2L252 202.2Z" fill="#b0c1ba"/>
+<circle cx="202" cy="126" r="33" fill="#fbf8ef" stroke="#98aea8" stroke-width="2"/>
+<text x="202" y="83" font-size="24" fill="#102f35" font-weight="700" text-anchor="middle">0</text>
+<circle cx="202" cy="126" r="19" fill="#af431d" />
+<text x="202" y="133" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">0</text>
+<circle cx="300" cy="197.2" r="33" fill="#fbf8ef" stroke="#00665c" stroke-width="3"/>
+<text x="348.5" y="189.4" font-size="24" fill="#00665c" font-weight="700" text-anchor="middle">1</text>
+<circle cx="300" cy="197.2" r="19" fill="#00665c" />
+<text x="300" y="204.2" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="262.5" cy="312.3" r="33" fill="#fbf8ef" stroke="#98aea8" stroke-width="2"/>
+<text x="292.5" y="361.6" font-size="24" fill="#102f35" font-weight="700" text-anchor="middle">2</text>
+<circle cx="262.5" cy="312.3" r="19" fill="#00665c" />
+<text x="262.5" y="319.3" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<circle cx="141.5" cy="312.3" r="33" fill="#fbf8ef" stroke="#98aea8" stroke-width="2"/>
+<text x="111.5" y="361.6" font-size="24" fill="#102f35" font-weight="700" text-anchor="middle">3</text>
+<circle cx="141.5" cy="312.3" r="19" fill="#af431d" />
+<text x="141.5" y="319.3" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<circle cx="104" cy="197.2" r="33" fill="#fbf8ef" stroke="#af431d" stroke-width="3"/>
+<text x="55.5" y="189.4" font-size="24" fill="#af431d" font-weight="700" text-anchor="middle">4</text>
+<circle cx="104" cy="197.2" r="19" fill="#af431d" />
+<text x="104" y="204.2" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="202" y="418" font-size="24" fill="#44635f" font-weight="500" text-anchor="middle">One token per site</text>
+</g>
+<g data-frame="01200">
+<text x="598" y="48" font-size="29" fill="#102f35" font-weight="600" text-anchor="middle">After two moves</text>
+<path d="M625.5 146L666.1 175.5" fill="none" stroke="#65847e" stroke-width="2"/><path d="M666.1 175.5L660.1 164.9L654.2 173Z" fill="#65847e"/>
+<path d="M608.5 158.3L647.1 277.1" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M647.1 277.1L648.4 265.1L638.9 268.2Z" fill="#b0c1ba"/>
+<path d="M685.5 229.5L670 277.1" fill="none" stroke="#65847e" stroke-width="2"/><path d="M670 277.1L678.1 268.2L668.6 265.1Z" fill="#65847e"/>
+<path d="M668.5 217.2L567.4 290.6" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M567.4 290.6L579.3 288.1L573.4 280Z" fill="#b0c1ba"/>
+<path d="M624.5 312.3L574.5 312.3" fill="none" stroke="#65847e" stroke-width="2"/><path d="M574.5 312.3L585.5 317.3L585.5 307.3Z" fill="#65847e"/>
+<path d="M631 292.3L529.9 218.9" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M529.9 218.9L535.9 229.5L541.8 221.4Z" fill="#b0c1ba"/>
+<path d="M527 280L511.5 232.4" fill="none" stroke="#65847e" stroke-width="2"/><path d="M511.5 232.4L510.1 244.4L519.6 241.3Z" fill="#65847e"/>
+<path d="M548 280L586.6 161.2" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M586.6 161.2L578.4 170.1L587.9 173.2Z" fill="#b0c1ba"/>
+<path d="M527.5 177.2L568.1 147.7" fill="none" stroke="#65847e" stroke-width="2"/><path d="M568.1 147.7L556.2 150.2L562.1 158.3Z" fill="#65847e"/>
+<path d="M534 197.2L659 197.2" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M659 197.2L648 192.2L648 202.2Z" fill="#b0c1ba"/>
+<circle cx="598" cy="126" r="33" fill="#fbf8ef" stroke="#98aea8" stroke-width="2"/>
+<text x="598" y="83" font-size="24" fill="#102f35" font-weight="700" text-anchor="middle">0</text>
+<circle cx="598" cy="109.7" r="13.6" fill="#af431d" />
+<text x="598" y="116.1" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">0</text>
+<circle cx="612.1" cy="134.2" r="13.6" fill="#af431d" />
+<text x="612.1" y="140.6" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<circle cx="583.9" cy="134.2" r="13.6" fill="#af431d" />
+<text x="583.9" y="140.6" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<circle cx="696" cy="197.2" r="33" fill="#fbf8ef" stroke="#00665c" stroke-width="3"/>
+<text x="744.5" y="189.4" font-size="24" fill="#00665c" font-weight="700" text-anchor="middle">1</text>
+<circle cx="696" cy="197.2" r="19" fill="#00665c" />
+<text x="696" y="204.2" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="658.5" cy="312.3" r="33" fill="#fbf8ef" stroke="#98aea8" stroke-width="2"/>
+<text x="688.5" y="361.6" font-size="24" fill="#102f35" font-weight="700" text-anchor="middle">2</text>
+<circle cx="658.5" cy="312.3" r="19" fill="#00665c" />
+<text x="658.5" y="319.3" font-size="21" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<circle cx="537.5" cy="312.3" r="33" fill="#fbf8ef" stroke="#98aea8" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="507.5" y="361.6" font-size="24" fill="#102f35" font-weight="700" text-anchor="middle">3</text>
+<circle cx="500" cy="197.2" r="33" fill="#fbf8ef" stroke="#af431d" stroke-width="3" stroke-dasharray="4 4"/>
+<text x="451.5" y="189.4" font-size="24" fill="#af431d" font-weight="700" text-anchor="middle">4</text>
+<text x="545.5" y="418" font-size="24" fill="#102f35" font-weight="600" text-anchor="middle">4 → 0</text>
+<text x="650.5" y="418" font-size="24" fill="#102f35" font-weight="600" text-anchor="middle">3 → 0</text>
+</g>
+<g data-frame="41144">
+<text x="1016" y="48" font-size="29" fill="#102f35" font-weight="600" text-anchor="middle">After six moves</text>
+<path d="M1043.5 146L1084.1 175.5" fill="none" stroke="#65847e" stroke-width="2"/><path d="M1084.1 175.5L1078.1 164.9L1072.2 173Z" fill="#65847e"/>
+<path d="M1026.5 158.3L1065.1 277.1" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M1065.1 277.1L1066.4 265.1L1056.9 268.2Z" fill="#b0c1ba"/>
+<path d="M1103.5 229.5L1088 277.1" fill="none" stroke="#65847e" stroke-width="2"/><path d="M1088 277.1L1096.1 268.2L1086.6 265.1Z" fill="#65847e"/>
+<path d="M1086.5 217.2L985.4 290.6" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M985.4 290.6L997.3 288.1L991.4 280Z" fill="#b0c1ba"/>
+<path d="M1042.5 312.3L992.5 312.3" fill="none" stroke="#65847e" stroke-width="2"/><path d="M992.5 312.3L1003.5 317.3L1003.5 307.3Z" fill="#65847e"/>
+<path d="M1049 292.3L947.9 218.9" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M947.9 218.9L953.9 229.5L959.8 221.4Z" fill="#b0c1ba"/>
+<path d="M945 280L929.5 232.4" fill="none" stroke="#65847e" stroke-width="2"/><path d="M929.5 232.4L928.1 244.4L937.6 241.3Z" fill="#65847e"/>
+<path d="M966 280L1004.6 161.2" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M1004.6 161.2L996.4 170.1L1005.9 173.2Z" fill="#b0c1ba"/>
+<path d="M945.5 177.2L986.1 147.7" fill="none" stroke="#65847e" stroke-width="2"/><path d="M986.1 147.7L974.2 150.2L980.1 158.3Z" fill="#65847e"/>
+<path d="M952 197.2L1077 197.2" fill="none" stroke="#b0c1ba" stroke-width="2"/><path d="M1077 197.2L1066 192.2L1066 202.2Z" fill="#b0c1ba"/>
+<circle cx="1016" cy="126" r="33" fill="#fbf8ef" stroke="#98aea8" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="1016" y="83" font-size="24" fill="#102f35" font-weight="700" text-anchor="middle">0</text>
+<circle cx="1114" cy="197.2" r="33" fill="#fbf8ef" stroke="#00665c" stroke-width="3"/>
+<text x="1162.5" y="189.4" font-size="24" fill="#00665c" font-weight="700" text-anchor="middle">1</text>
+<circle cx="1129" cy="197.2" r="13.6" fill="#00665c" />
+<text x="1129" y="203.6" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="1099" cy="197.2" r="13.6" fill="#00665c" />
+<text x="1099" y="203.6" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<circle cx="1076.5" cy="312.3" r="33" fill="#fbf8ef" stroke="#98aea8" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="1106.5" y="361.6" font-size="24" fill="#102f35" font-weight="700" text-anchor="middle">2</text>
+<circle cx="955.5" cy="312.3" r="33" fill="#fbf8ef" stroke="#98aea8" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="925.5" y="361.6" font-size="24" fill="#102f35" font-weight="700" text-anchor="middle">3</text>
+<circle cx="918" cy="197.2" r="33" fill="#fbf8ef" stroke="#af431d" stroke-width="3"/>
+<text x="869.5" y="189.4" font-size="24" fill="#af431d" font-weight="700" text-anchor="middle">4</text>
+<circle cx="918" cy="180.9" r="13.6" fill="#af431d" />
+<text x="918" y="187.3" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">0</text>
+<circle cx="932.1" cy="205.4" r="13.6" fill="#af431d" />
+<text x="932.1" y="211.8" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<circle cx="903.9" cy="205.4" r="13.6" fill="#af431d" />
+<text x="903.9" y="211.8" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="858.5" y="418" font-size="24" fill="#00665c" font-weight="600" text-anchor="middle">2 → 4</text>
+<text x="963.5" y="418" font-size="24" fill="#00665c" font-weight="600" text-anchor="middle">4 → 1</text>
+<text x="1068.5" y="418" font-size="24" fill="#00665c" font-weight="600" text-anchor="middle">0 → 2</text>
+<text x="1173.5" y="418" font-size="24" fill="#00665c" font-weight="600" text-anchor="middle">2 → 4</text>
+</g>
+</svg>

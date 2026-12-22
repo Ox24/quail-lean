@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" width="1280" height="640" viewBox="0 0 1280 640">
+<title>QUAIL · Quantifying Unique Answers in Lean</title>
+<rect width="1280" height="640" fill="#fbf8ef"/>
+<g transform="translate(1035 323) scale(1.035)">
+<defs><path id="petal" d="M0 -216 L205.43 -66.749 L126.962 174.748 L-126.962 174.748 L-205.43 -66.749 Z" fill="none" stroke="#006f66" stroke-width="1.45"/></defs>
+<g stroke="#006f66" stroke-width="1" opacity=".22" fill="none"><circle r="257"/><circle r="244" stroke-dasharray="2 7"/><path d="M-257 0H257 M0 -257V257"/></g>
+<use xlink:href="#petal" transform="rotate(0.0) scale(1.0000)"/>
+<use xlink:href="#petal" transform="rotate(4.4) scale(0.9480)"/>
+<use xlink:href="#petal" transform="rotate(8.8) scale(0.8987)"/>
+<use xlink:href="#petal" transform="rotate(13.2) scale(0.8520)"/>
+<use xlink:href="#petal" transform="rotate(17.6) scale(0.8077)"/>
+<use xlink:href="#petal" transform="rotate(22.0) scale(0.7657)"/>
+<use xlink:href="#petal" transform="rotate(26.4) scale(0.7259)"/>
+<use xlink:href="#petal" transform="rotate(30.8) scale(0.6881)"/>
+<use xlink:href="#petal" transform="rotate(35.2) scale(0.6523)"/>
+<use xlink:href="#petal" transform="rotate(39.6) scale(0.6184)"/>
+<use xlink:href="#petal" transform="rotate(44.0) scale(0.5863)"/>
+<use xlink:href="#petal" transform="rotate(48.4) scale(0.5558)"/>
+<use xlink:href="#petal" transform="rotate(52.8) scale(0.5269)"/>
+<use xlink:href="#petal" transform="rotate(57.2) scale(0.4995)"/>
+<use xlink:href="#petal" transform="rotate(61.6) scale(0.4735)"/>
+<use xlink:href="#petal" transform="rotate(66.0) scale(0.4489)"/>
+<use xlink:href="#petal" transform="rotate(70.4) scale(0.4255)"/>
+<use xlink:href="#petal" transform="rotate(74.8) scale(0.4034)"/>
+<use xlink:href="#petal" transform="rotate(79.2) scale(0.3824)"/>
+<use xlink:href="#petal" transform="rotate(83.6) scale(0.3625)"/>
+<use xlink:href="#petal" transform="rotate(88.0) scale(0.3437)"/>
+<use xlink:href="#petal" transform="rotate(92.4) scale(0.3258)"/>
+<use xlink:href="#petal" transform="rotate(96.8) scale(0.3089)"/>
+<use xlink:href="#petal" transform="rotate(101.2) scale(0.2928)"/>
+<use xlink:href="#petal" transform="rotate(105.6) scale(0.2776)"/>
+<use xlink:href="#petal" transform="rotate(110.0) scale(0.2632)"/>
+<use xlink:href="#petal" transform="rotate(114.4) scale(0.2495)"/>
+<use xlink:href="#petal" transform="rotate(118.8) scale(0.2365)"/>
+<use xlink:href="#petal" transform="rotate(123.2) scale(0.2242)"/>
+<use xlink:href="#petal" transform="rotate(127.6) scale(0.2125)"/>
+<use xlink:href="#petal" transform="rotate(132.0) scale(0.2015)"/>
+<use xlink:href="#petal" transform="rotate(136.4) scale(0.1910)"/>
+<use xlink:href="#petal" transform="rotate(140.8) scale(0.1811)"/>
+<circle cx="0" cy="-216" r="7" transform="rotate(0)" fill="#fbf8ef" stroke="#006f66" stroke-width="3.3"/>
+<circle cx="0" cy="-216" r="10" transform="rotate(72)" fill="#ef6134" stroke="#ef6134" stroke-width="3.3"/>
+<circle cx="0" cy="-216" r="7" transform="rotate(144)" fill="#fbf8ef" stroke="#006f66" stroke-width="3.3"/>
+<circle cx="0" cy="-216" r="7" transform="rotate(216)" fill="#fbf8ef" stroke="#006f66" stroke-width="3.3"/>
+<circle cx="0" cy="-216" r="7" transform="rotate(288)" fill="#fbf8ef" stroke="#006f66" stroke-width="3.3"/>
+<circle r="6.5" fill="#ef6134"/>
+</g>
+<g transform="translate(66 156) scale(1.14)">
+<g transform="translate(0 -2) scale(0.615)">
+<path fill="#102f35" fill-rule="evenodd" d="M 10 198 L 46 171 C 51 130 85 96 130 93 C 135 70 150 55 173 53 C 178 31 200 11 219 17 C 224 18 227 19 231 22 C 236 28 231 33 225 38 C 224 20 192 28 186 56 C 195 60 201 67 205 77 L 222 85 C 199 91 190 101 198 118 C 206 134 210 145 209 160 C 207 204 168 239 122 239 C 95 239 69 225 54 202 L 11 201 Q 6 201 10 198 Z M 191 79 A 7 7 0 1 1 177 79 A 7 7 0 1 1 191 79 Z M 61 155 C 78 145 91 158 105 173 C 138 139 165 114 191 120 C 155 145 138 168 108 197 Q 105 200 101 197 Z"/>
+<path fill="#ef6134" d="M 226 19 C 237 27 221 36 221 46 A 12 12 0 0 0 245 46 C 245 35 237 24 226 19 Z"/>
+</g>
+<g transform="translate(175 29) scale(1)">
+<path fill="#102f35" fill-rule="evenodd" d="M47 0 A47 47 0 1 0 47 94 C56 94 64 92 71 88 L83 100 H109 L86 76 C91 68 94 58 94 47 A47 47 0 0 0 47 0 Z M47 19 C62 19 73 31 73 47 Q73 55 70 61 L62 52 H37 L57 73 Q53 75 47 75 C32 75 21 63 21 47 C21 31 32 19 47 19 Z M110 2 H131 V55 C131 68 138 75 150 75 C162 75 169 68 169 55 V2 H190 V55 C190 80 174 94 150 94 C126 94 110 80 110 55 Z M198 92 L235 2 H258 L295 92 H272 L265 74 H228 L221 92 Z M235 56 H258 L246.5 26 Z M308 2 H329 V92 H308 Z M350 2 H371 V73 H415 V92 H350 Z"/>
+</g>
+</g>
+<text x="76" y="408" font-size="40" fill="#102f35" font-family="Arial, Helvetica, sans-serif" letter-spacing="-.6">Quantifying Unique Answers in Lean</text>
+<path stroke="#33595a" stroke-width="1.5" d="M78 478H690" opacity=".45"/><text x="76" y="541" font-size="29" fill="#33595a" font-family="Arial, Helvetica, sans-serif">Timur Tasci  ·  github.com/Ox24/quail-lean</text>
+</svg>

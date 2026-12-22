@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="456" viewBox="0 0 1220 456" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>How three agents covered nine of fifteen profiles</title>
+<desc>Group fifteen words by their eleven induced maps and then by their nine fixed-point profiles. A, B and C name the workers. Each pair shows the number of cycles times their common length. The bottom row lists the six missing pairs.</desc>
+<rect width="1220" height="456" fill="#f3f7f3"/>
+<path d="M0 353H1220V456H0Z" fill="#fff1e6"/>
+<text x="74" y="90" font-size="38" fill="#102f35" font-weight="700" text-anchor="end">15</text>
+<text x="89" y="88" font-size="28" fill="#102f35" font-weight="500" text-anchor="start">words</text>
+<text x="74" y="197" font-size="38" fill="#102f35" font-weight="700" text-anchor="end">11</text>
+<text x="89" y="195" font-size="28" fill="#102f35" font-weight="500" text-anchor="start">maps</text>
+<text x="74" y="304" font-size="38" fill="#102f35" font-weight="700" text-anchor="end">9</text>
+<text x="89" y="302" font-size="28" fill="#102f35" font-weight="500" text-anchor="start">profiles</text>
+<text x="74" y="417" font-size="38" fill="#a43e18" font-weight="700" text-anchor="end">6</text>
+<text x="89" y="415" font-size="28" fill="#a43e18" font-weight="500" text-anchor="start">missing</text>
+<path d="M265 78 C265 131.5 265 131.5 265 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="C5" data-map="10"/>
+<path d="M328 78 C328 131.5 354 131.5 354 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="B3" data-map="6"/>
+<path d="M392 78 C392 131.5 354 131.5 354 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="C3" data-map="6"/>
+<path d="M455 78 C455 131.5 442 131.5 442 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="B5" data-map="8"/>
+<path d="M518 78 C518 131.5 531 131.5 531 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="C4" data-map="9"/>
+<path d="M581 78 C581 131.5 619 131.5 619 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="B2" data-map="5"/>
+<path d="M645 78 C645 131.5 619 131.5 619 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="C2" data-map="5"/>
+<path d="M708 78 C708 131.5 708 131.5 708 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="A5" data-map="4"/>
+<path d="M771 78 C771 131.5 797 131.5 797 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="A4" data-map="3"/>
+<path d="M835 78 C835 131.5 885 131.5 885 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="A3" data-map="2"/>
+<path d="M898 78 C898 131.5 974 131.5 974 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="A2" data-map="1"/>
+<path d="M961 78 C961 131.5 1062 131.5 1062 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="B4" data-map="7"/>
+<path d="M1024 78 C1024 131.5 1151 131.5 1151 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="A1" data-map="0"/>
+<path d="M1088 78 C1088 131.5 1151 131.5 1151 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="B1" data-map="0"/>
+<path d="M1151 78 C1151 131.5 1151 131.5 1151 185" fill="none" stroke="#719d97" stroke-width="2.8" data-word="C1" data-map="0"/>
+<path d="M265 185 C265 238.5 265 238.5 265 292" fill="none" stroke="#719d97" stroke-width="2.8" data-image="10" data-profile="1 × 4"/>
+<path d="M354 185 C354 238.5 376 238.5 376 292" fill="none" stroke="#719d97" stroke-width="2.8" data-image="6" data-profile="3 × 4"/>
+<path d="M442 185 C442 238.5 487 238.5 487 292" fill="none" stroke="#719d97" stroke-width="2.8" data-image="8" data-profile="1 × 6"/>
+<path d="M531 185 C531 238.5 487 238.5 487 292" fill="none" stroke="#719d97" stroke-width="2.8" data-image="9" data-profile="1 × 6"/>
+<path d="M619 185 C619 238.5 597 238.5 597 292" fill="none" stroke="#719d97" stroke-width="2.8" data-image="5" data-profile="2 × 6"/>
+<path d="M708 185 C708 238.5 708 238.5 708 292" fill="none" stroke="#719d97" stroke-width="2.8" data-image="4" data-profile="1 × 8"/>
+<path d="M797 185 C797 238.5 819 238.5 819 292" fill="none" stroke="#719d97" stroke-width="2.8" data-image="3" data-profile="1 × 9"/>
+<path d="M885 185 C885 238.5 930 238.5 930 292" fill="none" stroke="#719d97" stroke-width="2.8" data-image="2" data-profile="1 × 10"/>
+<path d="M974 185 C974 238.5 1040 238.5 1040 292" fill="none" stroke="#719d97" stroke-width="2.8" data-image="1" data-profile="1 × 11"/>
+<path d="M1062 185 C1062 238.5 1040 238.5 1040 292" fill="none" stroke="#719d97" stroke-width="2.8" data-image="7" data-profile="1 × 11"/>
+<path d="M1151 185 C1151 238.5 1151 238.5 1151 292" fill="none" stroke="#719d97" stroke-width="2.8" data-image="0" data-profile="1 × 12"/>
+<circle cx="265" cy="78" r="10" fill="#102f35" />
+<text x="265" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">C5</text>
+<circle cx="328" cy="78" r="10" fill="#102f35" />
+<text x="328" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">B3</text>
+<circle cx="392" cy="78" r="10" fill="#102f35" />
+<text x="392" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">C3</text>
+<circle cx="455" cy="78" r="10" fill="#102f35" />
+<text x="455" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">B5</text>
+<circle cx="518" cy="78" r="10" fill="#102f35" />
+<text x="518" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">C4</text>
+<circle cx="581" cy="78" r="10" fill="#102f35" />
+<text x="581" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">B2</text>
+<circle cx="645" cy="78" r="10" fill="#102f35" />
+<text x="645" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">C2</text>
+<circle cx="708" cy="78" r="10" fill="#102f35" />
+<text x="708" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">A5</text>
+<circle cx="771" cy="78" r="10" fill="#102f35" />
+<text x="771" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">A4</text>
+<circle cx="835" cy="78" r="10" fill="#102f35" />
+<text x="835" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">A3</text>
+<circle cx="898" cy="78" r="10" fill="#102f35" />
+<text x="898" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">A2</text>
+<circle cx="961" cy="78" r="10" fill="#102f35" />
+<text x="961" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">B4</text>
+<circle cx="1024" cy="78" r="10" fill="#102f35" />
+<text x="1024" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">A1</text>
+<circle cx="1088" cy="78" r="10" fill="#102f35" />
+<text x="1088" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">B1</text>
+<circle cx="1151" cy="78" r="10" fill="#102f35" />
+<text x="1151" y="48" font-size="24" fill="#102f35" font-weight="500" text-anchor="middle">C1</text>
+<circle cx="265" cy="185" r="12" fill="#f3f7f3" stroke="#00695e" stroke-width="4"/>
+<circle cx="354" cy="185" r="12" fill="#f3f7f3" stroke="#00695e" stroke-width="4"/>
+<circle cx="442" cy="185" r="12" fill="#f3f7f3" stroke="#00695e" stroke-width="4"/>
+<circle cx="531" cy="185" r="12" fill="#f3f7f3" stroke="#00695e" stroke-width="4"/>
+<circle cx="619" cy="185" r="12" fill="#f3f7f3" stroke="#00695e" stroke-width="4"/>
+<circle cx="708" cy="185" r="12" fill="#f3f7f3" stroke="#00695e" stroke-width="4"/>
+<circle cx="797" cy="185" r="12" fill="#f3f7f3" stroke="#00695e" stroke-width="4"/>
+<circle cx="885" cy="185" r="12" fill="#f3f7f3" stroke="#00695e" stroke-width="4"/>
+<circle cx="974" cy="185" r="12" fill="#f3f7f3" stroke="#00695e" stroke-width="4"/>
+<circle cx="1062" cy="185" r="12" fill="#f3f7f3" stroke="#00695e" stroke-width="4"/>
+<circle cx="1151" cy="185" r="12" fill="#f3f7f3" stroke="#00695e" stroke-width="4"/>
+<circle cx="265" cy="292" r="13" fill="#00695e" />
+<text x="265" y="333" font-size="25" fill="#102f35" font-weight="500" text-anchor="middle">1 × 4</text>
+<circle cx="376" cy="292" r="13" fill="#00695e" />
+<text x="376" y="333" font-size="25" fill="#102f35" font-weight="500" text-anchor="middle">3 × 4</text>
+<circle cx="487" cy="292" r="13" fill="#00695e" />
+<text x="487" y="333" font-size="25" fill="#102f35" font-weight="500" text-anchor="middle">1 × 6</text>
+<circle cx="597" cy="292" r="13" fill="#00695e" />
+<text x="597" y="333" font-size="25" fill="#102f35" font-weight="500" text-anchor="middle">2 × 6</text>
+<circle cx="708" cy="292" r="13" fill="#00695e" />
+<text x="708" y="333" font-size="25" fill="#102f35" font-weight="500" text-anchor="middle">1 × 8</text>
+<circle cx="819" cy="292" r="13" fill="#00695e" />
+<text x="819" y="333" font-size="25" fill="#102f35" font-weight="500" text-anchor="middle">1 × 9</text>
+<circle cx="930" cy="292" r="13" fill="#00695e" />
+<text x="930" y="333" font-size="25" fill="#102f35" font-weight="500" text-anchor="middle">1 × 10</text>
+<circle cx="1040" cy="292" r="13" fill="#00695e" />
+<text x="1040" y="333" font-size="25" fill="#102f35" font-weight="500" text-anchor="middle">1 × 11</text>
+<circle cx="1151" cy="292" r="13" fill="#00695e" />
+<text x="1151" y="333" font-size="25" fill="#102f35" font-weight="500" text-anchor="middle">1 × 12</text>
+<path d="M257 405l-10 10 -10 -10 10 -10Z" fill="#e36330" data-missing="1 × 3"/>
+<text x="302" y="414" font-size="25" fill="#a43e18" font-weight="600" text-anchor="middle">1 × 3</text>
+<path d="M421 405l-10 10 -10 -10 10 -10Z" fill="#e36330" data-missing="2 × 3"/>
+<text x="466" y="414" font-size="25" fill="#a43e18" font-weight="600" text-anchor="middle">2 × 3</text>
+<path d="M585 405l-10 10 -10 -10 10 -10Z" fill="#e36330" data-missing="2 × 4"/>
+<text x="630" y="414" font-size="25" fill="#a43e18" font-weight="600" text-anchor="middle">2 × 4</text>
+<path d="M749 405l-10 10 -10 -10 10 -10Z" fill="#e36330" data-missing="1 × 5"/>
+<text x="794" y="414" font-size="25" fill="#a43e18" font-weight="600" text-anchor="middle">1 × 5</text>
+<path d="M913 405l-10 10 -10 -10 10 -10Z" fill="#e36330" data-missing="2 × 5"/>
+<text x="958" y="414" font-size="25" fill="#a43e18" font-weight="600" text-anchor="middle">2 × 5</text>
+<path d="M1077 405l-10 10 -10 -10 10 -10Z" fill="#e36330" data-missing="1 × 7"/>
+<text x="1122" y="414" font-size="25" fill="#a43e18" font-weight="600" text-anchor="middle">1 × 7</text>
+</svg>

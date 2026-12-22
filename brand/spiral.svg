@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" width="590" height="590" viewBox="0 0 590 590">
+<title>Five vertices with nested pentagons</title>
+<g transform="translate(295 295) scale(1)">
+<defs><path id="petal" d="M0 -216 L205.43 -66.749 L126.962 174.748 L-126.962 174.748 L-205.43 -66.749 Z" fill="none" stroke="#006f66" stroke-width="1.45"/></defs>
+<g stroke="#006f66" stroke-width="1" opacity=".22" fill="none"><circle r="257"/><circle r="244" stroke-dasharray="2 7"/><path d="M-257 0H257 M0 -257V257"/></g>
+<use xlink:href="#petal" transform="rotate(0.0) scale(1.0000)"/>
+<use xlink:href="#petal" transform="rotate(4.4) scale(0.9480)"/>
+<use xlink:href="#petal" transform="rotate(8.8) scale(0.8987)"/>
+<use xlink:href="#petal" transform="rotate(13.2) scale(0.8520)"/>
+<use xlink:href="#petal" transform="rotate(17.6) scale(0.8077)"/>
+<use xlink:href="#petal" transform="rotate(22.0) scale(0.7657)"/>
+<use xlink:href="#petal" transform="rotate(26.4) scale(0.7259)"/>
+<use xlink:href="#petal" transform="rotate(30.8) scale(0.6881)"/>
+<use xlink:href="#petal" transform="rotate(35.2) scale(0.6523)"/>
+<use xlink:href="#petal" transform="rotate(39.6) scale(0.6184)"/>
+<use xlink:href="#petal" transform="rotate(44.0) scale(0.5863)"/>
+<use xlink:href="#petal" transform="rotate(48.4) scale(0.5558)"/>
+<use xlink:href="#petal" transform="rotate(52.8) scale(0.5269)"/>
+<use xlink:href="#petal" transform="rotate(57.2) scale(0.4995)"/>
+<use xlink:href="#petal" transform="rotate(61.6) scale(0.4735)"/>
+<use xlink:href="#petal" transform="rotate(66.0) scale(0.4489)"/>
+<use xlink:href="#petal" transform="rotate(70.4) scale(0.4255)"/>
+<use xlink:href="#petal" transform="rotate(74.8) scale(0.4034)"/>
+<use xlink:href="#petal" transform="rotate(79.2) scale(0.3824)"/>
+<use xlink:href="#petal" transform="rotate(83.6) scale(0.3625)"/>
+<use xlink:href="#petal" transform="rotate(88.0) scale(0.3437)"/>
+<use xlink:href="#petal" transform="rotate(92.4) scale(0.3258)"/>
+<use xlink:href="#petal" transform="rotate(96.8) scale(0.3089)"/>
+<use xlink:href="#petal" transform="rotate(101.2) scale(0.2928)"/>
+<use xlink:href="#petal" transform="rotate(105.6) scale(0.2776)"/>
+<use xlink:href="#petal" transform="rotate(110.0) scale(0.2632)"/>
+<use xlink:href="#petal" transform="rotate(114.4) scale(0.2495)"/>
+<use xlink:href="#petal" transform="rotate(118.8) scale(0.2365)"/>
+<use xlink:href="#petal" transform="rotate(123.2) scale(0.2242)"/>
+<use xlink:href="#petal" transform="rotate(127.6) scale(0.2125)"/>
+<use xlink:href="#petal" transform="rotate(132.0) scale(0.2015)"/>
+<use xlink:href="#petal" transform="rotate(136.4) scale(0.1910)"/>
+<use xlink:href="#petal" transform="rotate(140.8) scale(0.1811)"/>
+<circle cx="0" cy="-216" r="7" transform="rotate(0)" fill="#fbf8ef" stroke="#006f66" stroke-width="3.3"/>
+<circle cx="0" cy="-216" r="10" transform="rotate(72)" fill="#ef6134" stroke="#ef6134" stroke-width="3.3"/>
+<circle cx="0" cy="-216" r="7" transform="rotate(144)" fill="#fbf8ef" stroke="#006f66" stroke-width="3.3"/>
+<circle cx="0" cy="-216" r="7" transform="rotate(216)" fill="#fbf8ef" stroke="#006f66" stroke-width="3.3"/>
+<circle cx="0" cy="-216" r="7" transform="rotate(288)" fill="#fbf8ef" stroke="#006f66" stroke-width="3.3"/>
+<circle r="6.5" fill="#ef6134"/>
+</g>
+</svg>

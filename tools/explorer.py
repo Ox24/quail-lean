@@ -1,4 +1,5 @@
 """Generate the three self-contained interactive examples."""
+from base64 import b64encode
 from itertools import product
 from pathlib import Path
 import json
@@ -6,6 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from census import __version__
 from census.domain import Task, balanced, canonical, expand, optimum, spectrum, tasks, verify
 from census.probes import decode, plan
 from census.runtime import pack
@@ -96,6 +98,11 @@ def page():
     for suffix in ("html", "css", "js"):
         content = (ROOT / f"tools/demo.{suffix}").read_text(encoding="utf-8")
         template = template.replace(f"__DEMO_{suffix.upper()}__", content)
+    for key, name in (("ICON", "icon"), ("LOCKUP", "quail"), ("SPIRAL", "spiral")):
+        svg = (ROOT / f"brand/{name}.svg").read_bytes().replace(b"\r\n", b"\n")
+        uri = "data:image/svg+xml;base64," + b64encode(svg).decode("ascii")
+        template = template.replace(f"__{key}__", uri)
+    template = template.replace("__VERSION__", __version__)
     return template.replace("__DATA__", pack({**model(), **interactive()}).replace("<", "\\u003c"))
 
 

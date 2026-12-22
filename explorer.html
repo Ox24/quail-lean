@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Three proof experiments · Witness Census</title>
+<title>QUAIL · Three proof experiments</title>
+<meta name="description" content="Play a five-site tournament, change a cycle map and count distinct agent answers. QUAIL runs all three experiments in your browser.">
+<meta name="theme-color" content="#fcfbf7">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiByb2xlPSJpbWciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+Cjx0aXRsZT5RVUFJTDwvdGl0bGU+CjxyZWN0IHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiByeD0iNTYiIGZpbGw9IiMxMDJmMzUiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMgMTApIHNjYWxlKDAuODgpIj4KPHBhdGggZmlsbD0iI2Y3ZmFmMSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNIDEwIDE5OCBMIDQ2IDE3MSBDIDUxIDEzMCA4NSA5NiAxMzAgOTMgQyAxMzUgNzAgMTUwIDU1IDE3MyA1MyBDIDE3OCAzMSAyMDAgMTEgMjE5IDE3IEMgMjI0IDE4IDIyNyAxOSAyMzEgMjIgQyAyMzYgMjggMjMxIDMzIDIyNSAzOCBDIDIyNCAyMCAxOTIgMjggMTg2IDU2IEMgMTk1IDYwIDIwMSA2NyAyMDUgNzcgTCAyMjIgODUgQyAxOTkgOTEgMTkwIDEwMSAxOTggMTE4IEMgMjA2IDEzNCAyMTAgMTQ1IDIwOSAxNjAgQyAyMDcgMjA0IDE2OCAyMzkgMTIyIDIzOSBDIDk1IDIzOSA2OSAyMjUgNTQgMjAyIEwgMTEgMjAxIFEgNiAyMDEgMTAgMTk4IFogTSAxOTEgNzkgQSA3IDcgMCAxIDEgMTc3IDc5IEEgNyA3IDAgMSAxIDE5MSA3OSBaIE0gNjEgMTU1IEMgNzggMTQ1IDkxIDE1OCAxMDUgMTczIEMgMTM4IDEzOSAxNjUgMTE0IDE5MSAxMjAgQyAxNTUgMTQ1IDEzOCAxNjggMTA4IDE5NyBRIDEwNSAyMDAgMTAxIDE5NyBaIi8+CjxwYXRoIGZpbGw9IiNmZjdiNDkiIGQ9Ik0gMjI2IDE5IEMgMjM3IDI3IDIyMSAzNiAyMjEgNDYgQSAxMiAxMiAwIDAgMCAyNDUgNDYgQyAyNDUgMzUgMjM3IDI0IDIyNiAxOSBaIi8+CjwvZz4KPC9zdmc+Cg==">
 <style>
 :root{--ink:#172e35;--soft:#516465;--rule:#c9d3cd;--bg:#fcfbf7;--green:#00675e;--accent:#b7461b;--side:#f0f3ed}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
 main{width:min(1110px,93%);margin:0 auto 55px}
 header,footer,.row,.scale,.metric,.gridlegend{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{padding:21px 0 15px;border-bottom:2px solid var(--ink)}
-.overline,header,strong.label{font-size:11px;font-weight:700;letter-spacing:1.55px;text-transform:uppercase}
+.overline,strong.label{font-size:11px;font-weight:700;letter-spacing:1.55px;text-transform:uppercase}
 h1,h2,.big{font:normal clamp(31px,4.2vw,56px)/1.08 Georgia,serif;letter-spacing:-.03em}
 h1{margin:25px 0 8px}h2{font-size:29px;margin:6px 0 10px}
 p{margin:7px 0 15px}.muted,footer{color:var(--soft)}.intro{max-width:820px;font-size:16px}
@@ -136,15 +138,87 @@ select:focus-visible,a:focus-visible{outline:3px solid #cb681b;outline-offset:3p
 #viewWord{font-size:14px;color:var(--green)}
 .continuation button{font-size:12px;padding:7px;margin:3px 0}
 
+/* The mark, type and nested pentagons are embedded in the offline edition. */
+header{padding:19px 0 17px;border-bottom:1px solid var(--ink)}
+#labHome,.toplinks,#linkGoal{display:flex;align-items:center}
+#labHome{gap:20px;letter-spacing:normal;color:var(--ink);font-weight:500;line-height:1.28;font-size:13px}
+#labHome img{display:block;width:151px;height:auto}
+#labHome span{border-left:1px solid #aebcb6;padding-left:19px;max-width:170px}
+.toplinks{gap:24px;font-size:14px;font-weight:600}
+.toplinks a{padding:10px 0;letter-spacing:0}
+header a:hover{text-decoration:underline;text-underline-offset:4px}
+#linkGoal{margin-left:auto;justify-content:center;gap:7px;letter-spacing:0;background:transparent;color:var(--green);border:0;padding:9px 0 9px 6px}
+#linkGoal svg{height:16px;width:16px}
+#linkGoal:hover{text-decoration:underline;text-underline-offset:4px}
+#shareBox{margin:12px 0 0;color:var(--green);font-size:14px}
+#shareText{padding:9px 12px;color:var(--ink);border:1px solid #94aba2;border-radius:4px;cursor:text}
+#experiments a[aria-current] span{font-weight:bold;color:var(--accent)}
+.demo{position:relative;display:flow-root;scroll-margin-top:155px}
+h1{font-size:clamp(34px,4.2vw,52px);margin-top:24px}
+.demo .intro{max-width:min(86%,890px)}
+.lab{background:var(--side);padding:21px 24px;margin-top:24px;border:0;border-left:3px solid var(--green)}
+.labrow code{background:var(--bg);border:1px solid #ced8d1;border-radius:4px}
+.labrow button{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.labrow button:hover{background:var(--green);border-color:var(--green)}
+.lab p:last-child{margin-bottom:3px}
+footer{padding-top:27px}
+@media(min-width:1000px){
+  .demo:before{content:"";position:absolute;right:4px;top:10px;width:136px;height:136px;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiByb2xlPSJpbWciIHdpZHRoPSI1OTAiIGhlaWdodD0iNTkwIiB2aWV3Qm94PSIwIDAgNTkwIDU5MCI+Cjx0aXRsZT5GaXZlIHZlcnRpY2VzIHdpdGggbmVzdGVkIHBlbnRhZ29uczwvdGl0bGU+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI5NSAyOTUpIHNjYWxlKDEpIj4KPGRlZnM+PHBhdGggaWQ9InBldGFsIiBkPSJNMCAtMjE2IEwyMDUuNDMgLTY2Ljc0OSBMMTI2Ljk2MiAxNzQuNzQ4IEwtMTI2Ljk2MiAxNzQuNzQ4IEwtMjA1LjQzIC02Ni43NDkgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA2ZjY2IiBzdHJva2Utd2lkdGg9IjEuNDUiLz48L2RlZnM+CjxnIHN0cm9rZT0iIzAwNmY2NiIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIuMjIiIGZpbGw9Im5vbmUiPjxjaXJjbGUgcj0iMjU3Ii8+PGNpcmNsZSByPSIyNDQiIHN0cm9rZS1kYXNoYXJyYXk9IjIgNyIvPjxwYXRoIGQ9Ik0tMjU3IDBIMjU3IE0wIC0yNTdWMjU3Ii8+PC9nPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMC4wKSBzY2FsZSgxLjAwMDApIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3BldGFsIiB0cmFuc2Zvcm09InJvdGF0ZSg0LjQpIHNjYWxlKDAuOTQ4MCkiLz4KPHVzZSB4bGluazpocmVmPSIjcGV0YWwiIHRyYW5zZm9ybT0icm90YXRlKDguOCkgc2NhbGUoMC44OTg3KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMTMuMikgc2NhbGUoMC44NTIwKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMTcuNikgc2NhbGUoMC44MDc3KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMjIuMCkgc2NhbGUoMC43NjU3KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMjYuNCkgc2NhbGUoMC43MjU5KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMzAuOCkgc2NhbGUoMC42ODgxKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMzUuMikgc2NhbGUoMC42NTIzKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMzkuNikgc2NhbGUoMC42MTg0KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoNDQuMCkgc2NhbGUoMC41ODYzKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoNDguNCkgc2NhbGUoMC41NTU4KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoNTIuOCkgc2NhbGUoMC41MjY5KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoNTcuMikgc2NhbGUoMC40OTk1KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoNjEuNikgc2NhbGUoMC40NzM1KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoNjYuMCkgc2NhbGUoMC40NDg5KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoNzAuNCkgc2NhbGUoMC40MjU1KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoNzQuOCkgc2NhbGUoMC40MDM0KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoNzkuMikgc2NhbGUoMC4zODI0KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoODMuNikgc2NhbGUoMC4zNjI1KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoODguMCkgc2NhbGUoMC4zNDM3KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoOTIuNCkgc2NhbGUoMC4zMjU4KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoOTYuOCkgc2NhbGUoMC4zMDg5KSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMTAxLjIpIHNjYWxlKDAuMjkyOCkiLz4KPHVzZSB4bGluazpocmVmPSIjcGV0YWwiIHRyYW5zZm9ybT0icm90YXRlKDEwNS42KSBzY2FsZSgwLjI3NzYpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3BldGFsIiB0cmFuc2Zvcm09InJvdGF0ZSgxMTAuMCkgc2NhbGUoMC4yNjMyKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMTE0LjQpIHNjYWxlKDAuMjQ5NSkiLz4KPHVzZSB4bGluazpocmVmPSIjcGV0YWwiIHRyYW5zZm9ybT0icm90YXRlKDExOC44KSBzY2FsZSgwLjIzNjUpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3BldGFsIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjMuMikgc2NhbGUoMC4yMjQyKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMTI3LjYpIHNjYWxlKDAuMjEyNSkiLz4KPHVzZSB4bGluazpocmVmPSIjcGV0YWwiIHRyYW5zZm9ybT0icm90YXRlKDEzMi4wKSBzY2FsZSgwLjIwMTUpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3BldGFsIiB0cmFuc2Zvcm09InJvdGF0ZSgxMzYuNCkgc2NhbGUoMC4xOTEwKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMTQwLjgpIHNjYWxlKDAuMTgxMSkiLz4KPGNpcmNsZSBjeD0iMCIgY3k9Ii0yMTYiIHI9IjciIHRyYW5zZm9ybT0icm90YXRlKDApIiBmaWxsPSIjZmJmOGVmIiBzdHJva2U9IiMwMDZmNjYiIHN0cm9rZS13aWR0aD0iMy4zIi8+CjxjaXJjbGUgY3g9IjAiIGN5PSItMjE2IiByPSIxMCIgdHJhbnNmb3JtPSJyb3RhdGUoNzIpIiBmaWxsPSIjZWY2MTM0IiBzdHJva2U9IiNlZjYxMzQiIHN0cm9rZS13aWR0aD0iMy4zIi8+CjxjaXJjbGUgY3g9IjAiIGN5PSItMjE2IiByPSI3IiB0cmFuc2Zvcm09InJvdGF0ZSgxNDQpIiBmaWxsPSIjZmJmOGVmIiBzdHJva2U9IiMwMDZmNjYiIHN0cm9rZS13aWR0aD0iMy4zIi8+CjxjaXJjbGUgY3g9IjAiIGN5PSItMjE2IiByPSI3IiB0cmFuc2Zvcm09InJvdGF0ZSgyMTYpIiBmaWxsPSIjZmJmOGVmIiBzdHJva2U9IiMwMDZmNjYiIHN0cm9rZS13aWR0aD0iMy4zIi8+CjxjaXJjbGUgY3g9IjAiIGN5PSItMjE2IiByPSI3IiB0cmFuc2Zvcm09InJvdGF0ZSgyODgpIiBmaWxsPSIjZmJmOGVmIiBzdHJva2U9IiMwMDZmNjYiIHN0cm9rZS13aWR0aD0iMy4zIi8+CjxjaXJjbGUgcj0iNi41IiBmaWxsPSIjZWY2MTM0Ii8+CjwvZz4KPC9zdmc+Cg==") center/contain no-repeat;pointer-events:none}
+  .demo .intro{max-width:min(calc(100% - 168px),880px)}
+}
+@media(max-width:740px){
+  header{padding:13px 0}
+  .toplinks{font-size:13px;gap:18px}
+  #labHome span{display:none}
+  #labHome img{width:125px}
+  #experiments{gap:18px}
+  #linkGoal{font-size:13px}
+  .lab{padding:18px}
+  .demo .intro{max-width:none}
+  .demo h1{margin-top:20px}
+}
+@media(max-width:465px){
+  .toplinks{gap:13px;font-size:12px}
+  #experiments{gap:0;justify-content:space-between}
+  #labHome img{width:108px}
+  #linkGoal{font-size:12px;margin:0;padding-left:0;gap:5px}
+  #linkGoal svg{height:13px;width:13px}
+  #experiments a{font-size:12px}
+  h1{font-size:clamp(30px,8.7vw,37px)}
+  .scenario{margin-top:18px}
+}
+@media(max-width:350px){#linkGoal svg{display:none}#labHome img{width:97px}.toplinks{gap:10px}}
+
+h1,h2{text-wrap:balance}
+@media(max-width:465px){
+  #routeCases,#mapCases{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .scenario .choices button{min-height:38px}
+  #routes .scenario .match,#fullCases{width:100%;justify-content:space-between}
+  #routes .scenario #chooseRoute{min-height:36px}
+  #fullCases button{flex:1}
+}
+
 </style>
 </head>
 <body><main>
-<header><span>Witness Census</span><a href="https://ox24.github.io/witness-census/">Read the paper ↗</a></header>
+<header>
+  <a id="labHome" href="https://ox24.github.io/quail/" aria-label="QUAIL research page"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiByb2xlPSJpbWciIHdpZHRoPSI1OTgiIGhlaWdodD0iMTU2IiB2aWV3Qm94PSIwIDAgNTk4IDE1NiI+Cjx0aXRsZT5RVUFJTCDCtyBRdWFudGlmeWluZyBVbmlxdWUgQW5zd2VycyBpbiBMZWFuPC90aXRsZT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAtMikgc2NhbGUoMC42MTUpIj4KPHBhdGggZmlsbD0iIzEwMmYzNSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNIDEwIDE5OCBMIDQ2IDE3MSBDIDUxIDEzMCA4NSA5NiAxMzAgOTMgQyAxMzUgNzAgMTUwIDU1IDE3MyA1MyBDIDE3OCAzMSAyMDAgMTEgMjE5IDE3IEMgMjI0IDE4IDIyNyAxOSAyMzEgMjIgQyAyMzYgMjggMjMxIDMzIDIyNSAzOCBDIDIyNCAyMCAxOTIgMjggMTg2IDU2IEMgMTk1IDYwIDIwMSA2NyAyMDUgNzcgTCAyMjIgODUgQyAxOTkgOTEgMTkwIDEwMSAxOTggMTE4IEMgMjA2IDEzNCAyMTAgMTQ1IDIwOSAxNjAgQyAyMDcgMjA0IDE2OCAyMzkgMTIyIDIzOSBDIDk1IDIzOSA2OSAyMjUgNTQgMjAyIEwgMTEgMjAxIFEgNiAyMDEgMTAgMTk4IFogTSAxOTEgNzkgQSA3IDcgMCAxIDEgMTc3IDc5IEEgNyA3IDAgMSAxIDE5MSA3OSBaIE0gNjEgMTU1IEMgNzggMTQ1IDkxIDE1OCAxMDUgMTczIEMgMTM4IDEzOSAxNjUgMTE0IDE5MSAxMjAgQyAxNTUgMTQ1IDEzOCAxNjggMTA4IDE5NyBRIDEwNSAyMDAgMTAxIDE5NyBaIi8+CjxwYXRoIGZpbGw9IiNlZjYxMzQiIGQ9Ik0gMjI2IDE5IEMgMjM3IDI3IDIyMSAzNiAyMjEgNDYgQSAxMiAxMiAwIDAgMCAyNDUgNDYgQyAyNDUgMzUgMjM3IDI0IDIyNiAxOSBaIi8+CjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc1IDI5KSBzY2FsZSgxKSI+CjxwYXRoIGZpbGw9IiMxMDJmMzUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTQ3IDAgQTQ3IDQ3IDAgMSAwIDQ3IDk0IEM1NiA5NCA2NCA5MiA3MSA4OCBMODMgMTAwIEgxMDkgTDg2IDc2IEM5MSA2OCA5NCA1OCA5NCA0NyBBNDcgNDcgMCAwIDAgNDcgMCBaIE00NyAxOSBDNjIgMTkgNzMgMzEgNzMgNDcgUTczIDU1IDcwIDYxIEw2MiA1MiBIMzcgTDU3IDczIFE1MyA3NSA0NyA3NSBDMzIgNzUgMjEgNjMgMjEgNDcgQzIxIDMxIDMyIDE5IDQ3IDE5IFogTTExMCAyIEgxMzEgVjU1IEMxMzEgNjggMTM4IDc1IDE1MCA3NSBDMTYyIDc1IDE2OSA2OCAxNjkgNTUgVjIgSDE5MCBWNTUgQzE5MCA4MCAxNzQgOTQgMTUwIDk0IEMxMjYgOTQgMTEwIDgwIDExMCA1NSBaIE0xOTggOTIgTDIzNSAyIEgyNTggTDI5NSA5MiBIMjcyIEwyNjUgNzQgSDIyOCBMMjIxIDkyIFogTTIzNSA1NiBIMjU4IEwyNDYuNSAyNiBaIE0zMDggMiBIMzI5IFY5MiBIMzA4IFogTTM1MCAyIEgzNzEgVjczIEg0MTUgVjkyIEgzNTAgWiIvPgo8L2c+Cjwvc3ZnPgo=" width="598" height="156" alt="QUAIL"><span>Quantifying Unique Answers in Lean</span></a>
+  <div class="toplinks"><a href="https://github.com/Ox24/quail-lean" aria-label="QUAIL on GitHub">GitHub ↗</a><a href="https://ox24.github.io/quail/paper.pdf">Paper PDF ↗</a></div>
+</header>
+<noscript>These experiments need JavaScript. The paper and the source code above contain the examples and their proofs.</noscript>
 <nav id="experiments" aria-label="Interactive examples">
   <a href="#routes" data-panel="routes"><span>01</span> Tournament</a>
   <a href="#maps" data-panel="maps"><span>02</span> Fixed map</a>
   <a href="#profiles" data-panel="profiles"><span>03</span> Profiles</a>
+  <button type="button" id="linkGoal" title="Copy a link to the current target or profile, starting at the first move">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2.5 2.5M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2.5-2.5"/></svg>
+    <span aria-live="polite">Copy link</span>
+  </button>
 </nav>
+<div id="shareBox" hidden>
+  <label for="shareText">Copy this link to reopen the selected example</label>
+  <input id="shareText" type="text" readonly>
+</div>
 <section id="routes" class="demo">
   <h1>Can five sites force six moves?</h1>
   <p class="intro">Start with one numbered token at each site. A move sends <strong>all</strong> tokens at one site along a single arrow. Tokens that meet travel together from then on. Can you send each token to its target using five moves?</p>
@@ -291,7 +365,7 @@ select:focus-visible,a:focus-visible{outline:3px solid #cb681b;outline-offset:3p
 </details>
 <div class="controls">
 <label for="length"><strong class="label">Word length</strong><output id="budget" for="length">60</output></label>
-<div><input id="length" type="range" min="0" max="204" value="60" step="1"><div class="scale"><span>0</span><span>102</span><span>204</span></div></div>
+<div><input id="length" aria-label="Word length budget" type="range" min="0" max="204" value="60" step="1"><div class="scale"><span>0</span><span>102</span><span>204</span></div></div>
 <div id="presets"><button data-value="21">Early · 21</button><button data-value="60">Agent trial · 60</button><button data-value="204">All · 204</button></div>
 </div>
 <div class="work">
@@ -331,8 +405,8 @@ select:focus-visible,a:focus-visible{outline:3px solid #cb681b;outline-offset:3p
 <p id="response"></p></section>
 <div class="lab" data-lab="profile"></div>
 </section>
-<footer><span>Timur Tasci · Witness Census 1.1.0 · Computations run offline in this page.</span>
-<a href="https://github.com/Ox24/witness-census/tree/v1.1.0">Paper, data and Lean proofs</a></footer>
+<footer><span>QUAIL 1.2.0 · Timur Tasci · All calculations run in this browser.</span>
+<a href="https://github.com/Ox24/quail-lean/tree/v1.2.0">Paper, data and Lean proofs</a></footer>
 </main>
 <script>
 "use strict";
@@ -391,7 +465,7 @@ $("go").addEventListener("click",()=>setLength(selected.minimum));
 document.querySelectorAll("[data-value]").forEach(b=>b.addEventListener("click",()=>setLength(b.dataset.value)));
 render();
 // Each frame is recomputed by applying the prefix to the identity.
-const repo="https://github.com/Ox24/witness-census";
+const repo="https://github.com/Ox24/quail-lean";
 const colors=["#00675e","#ac431c","#405c96","#745170"];
 const current=(b,on)=>on?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current");
 const numbers=s=>s.split("").map(Number);
@@ -452,16 +526,16 @@ function lab(key,title,description){
   const panel=document.querySelector('[data-lab="'+key+'"]');
   panel.innerHTML=`<h2>${title}</h2><p>${description}</p>
   <div class="labrow"><code></code><button>Copy command</button></div>
-  <p>Download <a href="${repo}/releases/download/v1.1.0/witness-census.pyz">the portable CLI</a> and use Python 3.12 with Lean 4.19.0. The browser replays the mathematics. Run the command locally to generate and check the Lean proof.</p>`;
+  <p>Download <a href="${repo}/releases/download/v1.2.0/quail.pyz">the portable CLI</a> and use Python 3.12 with Lean 4.19.0. The browser replays the mathematics. Run the command locally to generate and check the Lean proof.</p>`;
   const code=panel.querySelector(".labrow code"), button=panel.querySelector("button");
   button.onclick=async()=>{
     try{await navigator.clipboard.writeText(code.textContent);button.textContent="Copied"}
     catch{const selection=getSelection();selection.removeAllRanges();selection.selectAllChildren(code);button.textContent="Text selected"}
     setTimeout(()=>button.textContent="Copy command",2400)
   };
-  return next=>{code.textContent="python witness-census.pyz prove '"+next+"'"}
+  return next=>{code.textContent="python quail.pyz prove '"+next+"'"}
 }
-const setRouteGoal=lab("route","Count shortest words in Lean","The command asks for a shortest word <code>w</code> and the exact number <code>k</code> of shortest words. Lean checks both. The ending comparison uses <code>--example Horizon</code>. For the infinite theorem, run <code>python witness-census.pyz prove --example RankTwo</code>. Add <code>--codex</code> to request three fresh proposals. <a href='"+repo+"/blob/v1.1.0/data/goals/RankTwoReplay.lean'>Read the checked worker proof</a>.");
+const setRouteGoal=lab("route","Count shortest words in Lean","The command asks for a shortest word <code>w</code> and the exact number <code>k</code> of shortest words. Lean checks both. The ending comparison uses <code>--example Horizon</code>. For the infinite theorem, run <code>python quail.pyz prove --example RankTwo</code>. The optional <code>--codex</code> flag requests three fresh proposals from a signed-in Codex CLI and can consume account usage. <a href='"+repo+"/blob/v1.2.0/data/goals/RankTwoReplay.lean'>Read the checked worker proof</a>.");
 const setMapGoal=lab("cycle","Ask for this exact map","The flag <code>true</code> requires all letters. A proof compares the word with every legal competitor, including much longer words. For an impossible target the tool can prove the negation.");
 const setProfileGoal=lab("profile","Prove the minimum for this profile","The goal requests a shortest full word with the selected number of cycles and period. The budget slider is a comparison, so it does not change this minimum.");
 function updateProfileGoal(){setProfileGoal("∃ w, Optimal 17 12 "+selected.a+" "+selected.q+" w")}
@@ -717,14 +791,75 @@ $("cycleSize").onchange=e=>{cycle=e.target.value==="4"?"1123":"001";mapShow()};
 document.querySelectorAll("[data-map]").forEach(b=>b.onclick=()=>{cycle=b.dataset.map;mapShow()});
 document.querySelectorAll("[data-full]").forEach(b=>b.onclick=()=>{full=b.dataset.full==="1";mapShow(false)});
 mapShow();
+
+// Share an input, never a local file path or a record of manual moves.
+function activePanel(){
+  const key=location.hash.slice(1);
+  return ["profiles","routes","maps"].includes(key)?key:"routes"
+}
+function goalLink(){
+  const url=new URL("https://ox24.github.io/quail/explorer.html");
+  const key=activePanel();
+  const params=key==="routes"?{target:routeKey,source:dataset.routes[routeKey].worker?sourceKind:"local"}:
+    key==="maps"?{map:cycle,full:full?"1":"0"}:
+    {length:$("length").value,a:selected.a,q:selected.q};
+  url.search=new URLSearchParams(params);
+  url.hash=key;
+  return url.href
+}
+function restoreInput(){
+  const p=new URLSearchParams(location.search);
+  const own=(data,key)=>Object.prototype.hasOwnProperty.call(data,key);
+  const key=activePanel();
+  if(key==="routes"&&own(dataset.routes,p.get("target"))){
+    routeKey=p.get("target");
+    sourceKind=p.get("source")==="local"?"local":"worker";
+    routeShow()
+  }else if(key==="maps"&&own(dataset.maps,p.get("map"))){
+    cycle=p.get("map");
+    full=p.get("full")!=="0";
+    mapShow()
+  }else if(key==="profiles"){
+    const option=dataset.profiles.find(r=>String(r.a)===p.get("a")&&String(r.q)===p.get("q"));
+    if(option)selected=option;
+    const value=p.get("length");
+    if(/^\d{1,3}$/.test(value)&&Number(value)<=204)setLength(Number(value));
+    else render();
+    updateProfileGoal()
+  }
+}
+let shareTimer;
+function resetLink(){
+  clearTimeout(shareTimer);
+  $("shareBox").hidden=true;
+  $("linkGoal").querySelector("span").textContent="Copy link"
+}
+$("linkGoal").onclick=async()=>{
+  resetLink();
+  const url=goalLink();
+  try{
+    await navigator.clipboard.writeText(url);
+    $("linkGoal").querySelector("span").textContent="Copied";
+    shareTimer=setTimeout(resetLink,2200)
+  }catch{
+    $("shareBox").hidden=false;
+    $("shareText").value=url;
+    $("shareText").focus();
+    $("shareText").select()
+  }
+};
+document.addEventListener("input",resetLink);
+document.querySelectorAll(".demo").forEach(panel=>panel.addEventListener("click",resetLink));
 function tabs(){
-  const key=["profiles","routes","maps"].includes(location.hash.slice(1))?location.hash.slice(1):"routes";
+  const key=activePanel();
+  resetLink();
   routePlayer.pause();mapPlayer.pause();
   document.querySelectorAll("[data-panel]").forEach(a=>{
     const yes=a.dataset.panel===key;
     current(a,yes);$(a.dataset.panel).hidden=!yes
   })
 }
+restoreInput();
 window.addEventListener("hashchange",tabs);tabs();
 
 </script>

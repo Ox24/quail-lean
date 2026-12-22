@@ -78,3 +78,63 @@ select:focus-visible,a:focus-visible{outline:3px solid #cb681b;outline-offset:3p
 .continuation .match{justify-content:space-between}
 #viewWord{font-size:14px;color:var(--green)}
 .continuation button{font-size:12px;padding:7px;margin:3px 0}
+
+/* The mark, type and nested pentagons are embedded in the offline edition. */
+header{padding:19px 0 17px;border-bottom:1px solid var(--ink)}
+#labHome,.toplinks,#linkGoal{display:flex;align-items:center}
+#labHome{gap:20px;letter-spacing:normal;color:var(--ink);font-weight:500;line-height:1.28;font-size:13px}
+#labHome img{display:block;width:151px;height:auto}
+#labHome span{border-left:1px solid #aebcb6;padding-left:19px;max-width:170px}
+.toplinks{gap:24px;font-size:14px;font-weight:600}
+.toplinks a{padding:10px 0;letter-spacing:0}
+header a:hover{text-decoration:underline;text-underline-offset:4px}
+#linkGoal{margin-left:auto;justify-content:center;gap:7px;letter-spacing:0;background:transparent;color:var(--green);border:0;padding:9px 0 9px 6px}
+#linkGoal svg{height:16px;width:16px}
+#linkGoal:hover{text-decoration:underline;text-underline-offset:4px}
+#shareBox{margin:12px 0 0;color:var(--green);font-size:14px}
+#shareText{padding:9px 12px;color:var(--ink);border:1px solid #94aba2;border-radius:4px;cursor:text}
+#experiments a[aria-current] span{font-weight:bold;color:var(--accent)}
+.demo{position:relative;display:flow-root;scroll-margin-top:155px}
+h1{font-size:clamp(34px,4.2vw,52px);margin-top:24px}
+.demo .intro{max-width:min(86%,890px)}
+.lab{background:var(--side);padding:21px 24px;margin-top:24px;border:0;border-left:3px solid var(--green)}
+.labrow code{background:var(--bg);border:1px solid #ced8d1;border-radius:4px}
+.labrow button{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.labrow button:hover{background:var(--green);border-color:var(--green)}
+.lab p:last-child{margin-bottom:3px}
+footer{padding-top:27px}
+@media(min-width:1000px){
+  .demo:before{content:"";position:absolute;right:4px;top:10px;width:136px;height:136px;background:url("__SPIRAL__") center/contain no-repeat;pointer-events:none}
+  .demo .intro{max-width:min(calc(100% - 168px),880px)}
+}
+@media(max-width:740px){
+  header{padding:13px 0}
+  .toplinks{font-size:13px;gap:18px}
+  #labHome span{display:none}
+  #labHome img{width:125px}
+  #experiments{gap:18px}
+  #linkGoal{font-size:13px}
+  .lab{padding:18px}
+  .demo .intro{max-width:none}
+  .demo h1{margin-top:20px}
+}
+@media(max-width:465px){
+  .toplinks{gap:13px;font-size:12px}
+  #experiments{gap:0;justify-content:space-between}
+  #labHome img{width:108px}
+  #linkGoal{font-size:12px;margin:0;padding-left:0;gap:5px}
+  #linkGoal svg{height:13px;width:13px}
+  #experiments a{font-size:12px}
+  h1{font-size:clamp(30px,8.7vw,37px)}
+  .scenario{margin-top:18px}
+}
+@media(max-width:350px){#linkGoal svg{display:none}#labHome img{width:97px}.toplinks{gap:10px}}
+
+h1,h2{text-wrap:balance}
+@media(max-width:465px){
+  #routeCases,#mapCases{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .scenario .choices button{min-height:38px}
+  #routes .scenario .match,#fullCases{width:100%;justify-content:space-between}
+  #routes .scenario #chooseRoute{min-height:36px}
+  #fullCases button{flex:1}
+}

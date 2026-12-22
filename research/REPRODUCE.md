@@ -1,10 +1,12 @@
-# Reproduce Witness Census
+# Reproduce QUAIL
 
 The reference run used Python 3.12.14 on Windows and the standard Lean 4.19.0 release. Run the commands from the repository root. The coordinator and tests require no additional Python packages. Optional plot generation uses [paper/requirements.txt](../paper/requirements.txt).
 
+The name QUAIL stands for Quantifying Unique Answers in Lean. Version 1.2.0 retains the 1.1.0 mathematical results, recorded replies and proof sources. The new `python -m quail` entry point and `python -m census` call the same code. The Lean package name and `Census` imports stay unchanged.
+
 ## Portable CLI
 
-Download [the portable file](https://github.com/Ox24/witness-census/releases/download/v1.1.0/witness-census.pyz) or build it with `python tools/bundle.py`. From the directory containing the file, try `python witness-census.pyz prove --example RankTwo`. The archive extracts project sources into a temporary directory on each invocation. Python and the pinned Lean toolchain are separate dependencies. See [the goal guide](GOALS.md) for user-defined propositions and graph input.
+Download [the portable file](https://github.com/Ox24/quail-lean/releases/download/v1.2.0/quail.pyz) or build it with `python tools/bundle.py`. From the directory containing the file, try `python quail.pyz prove --example RankTwo`. The default build creates byte-identical `dist/quail.pyz` and `dist/witness-census.pyz` files. The archive extracts project sources into a temporary directory on each invocation. Python and the pinned Lean toolchain are separate dependencies. See [the goal guide](GOALS.md) for user-defined propositions and graph input.
 
 ## Offline checks
 
@@ -20,6 +22,7 @@ For kernel verification, install Lean through [the official setup instructions](
 ```sh
 lean --version
 lake build
+lake env lean examples/VerifyQuail.lean
 lake env lean lean/Audit.lean
 python tools/reproduce.py --lean lean
 ```

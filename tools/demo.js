@@ -1,5 +1,5 @@
 // Each frame is recomputed by applying the prefix to the identity.
-const repo="https://github.com/Ox24/witness-census";
+const repo="https://github.com/Ox24/quail-lean";
 const colors=["#00675e","#ac431c","#405c96","#745170"];
 const current=(b,on)=>on?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current");
 const numbers=s=>s.split("").map(Number);
@@ -60,16 +60,16 @@ function lab(key,title,description){
   const panel=document.querySelector('[data-lab="'+key+'"]');
   panel.innerHTML=`<h2>${title}</h2><p>${description}</p>
   <div class="labrow"><code></code><button>Copy command</button></div>
-  <p>Download <a href="${repo}/releases/download/v1.1.0/witness-census.pyz">the portable CLI</a> and use Python 3.12 with Lean 4.19.0. The browser replays the mathematics. Run the command locally to generate and check the Lean proof.</p>`;
+  <p>Download <a href="${repo}/releases/download/v__VERSION__/quail.pyz">the portable CLI</a> and use Python 3.12 with Lean 4.19.0. The browser replays the mathematics. Run the command locally to generate and check the Lean proof.</p>`;
   const code=panel.querySelector(".labrow code"), button=panel.querySelector("button");
   button.onclick=async()=>{
     try{await navigator.clipboard.writeText(code.textContent);button.textContent="Copied"}
     catch{const selection=getSelection();selection.removeAllRanges();selection.selectAllChildren(code);button.textContent="Text selected"}
     setTimeout(()=>button.textContent="Copy command",2400)
   };
-  return next=>{code.textContent="python witness-census.pyz prove '"+next+"'"}
+  return next=>{code.textContent="python quail.pyz prove '"+next+"'"}
 }
-const setRouteGoal=lab("route","Count shortest words in Lean","The command asks for a shortest word <code>w</code> and the exact number <code>k</code> of shortest words. Lean checks both. The ending comparison uses <code>--example Horizon</code>. For the infinite theorem, run <code>python witness-census.pyz prove --example RankTwo</code>. Add <code>--codex</code> to request three fresh proposals. <a href='"+repo+"/blob/v1.1.0/data/goals/RankTwoReplay.lean'>Read the checked worker proof</a>.");
+const setRouteGoal=lab("route","Count shortest words in Lean","The command asks for a shortest word <code>w</code> and the exact number <code>k</code> of shortest words. Lean checks both. The ending comparison uses <code>--example Horizon</code>. For the infinite theorem, run <code>python quail.pyz prove --example RankTwo</code>. The optional <code>--codex</code> flag requests three fresh proposals from a signed-in Codex CLI and can consume account usage. <a href='"+repo+"/blob/v__VERSION__/data/goals/RankTwoReplay.lean'>Read the checked worker proof</a>.");
 const setMapGoal=lab("cycle","Ask for this exact map","The flag <code>true</code> requires all letters. A proof compares the word with every legal competitor, including much longer words. For an impossible target the tool can prove the negation.");
 const setProfileGoal=lab("profile","Prove the minimum for this profile","The goal requests a shortest full word with the selected number of cycles and period. The budget slider is a comparison, so it does not change this minimum.");
 function updateProfileGoal(){setProfileGoal("∃ w, Optimal 17 12 "+selected.a+" "+selected.q+" w")}
@@ -325,12 +325,73 @@ $("cycleSize").onchange=e=>{cycle=e.target.value==="4"?"1123":"001";mapShow()};
 document.querySelectorAll("[data-map]").forEach(b=>b.onclick=()=>{cycle=b.dataset.map;mapShow()});
 document.querySelectorAll("[data-full]").forEach(b=>b.onclick=()=>{full=b.dataset.full==="1";mapShow(false)});
 mapShow();
+
+// Share an input, never a local file path or a record of manual moves.
+function activePanel(){
+  const key=location.hash.slice(1);
+  return ["profiles","routes","maps"].includes(key)?key:"routes"
+}
+function goalLink(){
+  const url=new URL("https://ox24.github.io/quail/explorer.html");
+  const key=activePanel();
+  const params=key==="routes"?{target:routeKey,source:dataset.routes[routeKey].worker?sourceKind:"local"}:
+    key==="maps"?{map:cycle,full:full?"1":"0"}:
+    {length:$("length").value,a:selected.a,q:selected.q};
+  url.search=new URLSearchParams(params);
+  url.hash=key;
+  return url.href
+}
+function restoreInput(){
+  const p=new URLSearchParams(location.search);
+  const own=(data,key)=>Object.prototype.hasOwnProperty.call(data,key);
+  const key=activePanel();
+  if(key==="routes"&&own(dataset.routes,p.get("target"))){
+    routeKey=p.get("target");
+    sourceKind=p.get("source")==="local"?"local":"worker";
+    routeShow()
+  }else if(key==="maps"&&own(dataset.maps,p.get("map"))){
+    cycle=p.get("map");
+    full=p.get("full")!=="0";
+    mapShow()
+  }else if(key==="profiles"){
+    const option=dataset.profiles.find(r=>String(r.a)===p.get("a")&&String(r.q)===p.get("q"));
+    if(option)selected=option;
+    const value=p.get("length");
+    if(/^\d{1,3}$/.test(value)&&Number(value)<=204)setLength(Number(value));
+    else render();
+    updateProfileGoal()
+  }
+}
+let shareTimer;
+function resetLink(){
+  clearTimeout(shareTimer);
+  $("shareBox").hidden=true;
+  $("linkGoal").querySelector("span").textContent="Copy link"
+}
+$("linkGoal").onclick=async()=>{
+  resetLink();
+  const url=goalLink();
+  try{
+    await navigator.clipboard.writeText(url);
+    $("linkGoal").querySelector("span").textContent="Copied";
+    shareTimer=setTimeout(resetLink,2200)
+  }catch{
+    $("shareBox").hidden=false;
+    $("shareText").value=url;
+    $("shareText").focus();
+    $("shareText").select()
+  }
+};
+document.addEventListener("input",resetLink);
+document.querySelectorAll(".demo").forEach(panel=>panel.addEventListener("click",resetLink));
 function tabs(){
-  const key=["profiles","routes","maps"].includes(location.hash.slice(1))?location.hash.slice(1):"routes";
+  const key=activePanel();
+  resetLink();
   routePlayer.pause();mapPlayer.pause();
   document.querySelectorAll("[data-panel]").forEach(a=>{
     const yes=a.dataset.panel===key;
     current(a,yes);$(a.dataset.panel).hidden=!yes
   })
 }
+restoreInput();
 window.addEventListener("hashchange",tabs);tabs();

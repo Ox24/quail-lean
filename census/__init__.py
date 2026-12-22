@@ -1,3 +1,3 @@
-"""Witness Census. An executable companion to the Lean proofs."""
+"""QUAIL. Quantifying Unique Answers in Lean."""
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"

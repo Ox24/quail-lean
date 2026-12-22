@@ -1,6 +1,6 @@
-# Formal statements
+# Formal statements in QUAIL
 
-All names below live under `Census`. The development uses the Lean 4.19.0 standard library. The main entry points are [Census.lean](../lean/Census.lean) and [Audit.lean](../lean/Audit.lean).
+To check the two proofs side by side, run `lake build` and `lake env lean examples/VerifyQuail.lean`. The [short verification file](../examples/VerifyQuail.lean) prints the full proposition and the axioms used by both proofs. The original `Census` namespace is unchanged. The development uses the Lean 4.19.0 standard library. The main entry points are [Census.lean](../lean/Census.lean) and [Audit.lean](../lean/Audit.lean).
 
 ## The tournament proof
 

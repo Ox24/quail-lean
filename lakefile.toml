@@ -1,5 +1,6 @@
+# QUAIL retains the original package name and Census imports for existing Lean users.
 name = "witness-census"
-version = "1.1.0"
+version = "1.2.0"
 defaultTargets = ["Census"]
 
 [[lean_lib]]
