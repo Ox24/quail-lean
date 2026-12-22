@@ -72,3 +72,9 @@ select:focus-visible,a:focus-visible{outline:3px solid #cb681b;outline-offset:3p
 #manualSwitch[aria-pressed=true]{color:white;background:var(--green)}
 #manualSwitch:focus-visible{outline-offset:2px}
 #manual .choices button{padding:8px 9px}
+.continuation{border-top:1px solid var(--rule);padding-top:23px}
+.continuation h3{margin:8px 0;font-weight:500;font-size:21px}
+.continuation #views{margin:13px 0;--n:5}
+.continuation .match{justify-content:space-between}
+#viewWord{font-size:14px;color:var(--green)}
+.continuation button{font-size:12px;padding:7px;margin:3px 0}

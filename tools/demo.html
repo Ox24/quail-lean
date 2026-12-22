@@ -62,6 +62,25 @@
       <p>Three small graphs cover the difficult cases at every odd size. Each agent received one graph. The three problems admit 2,208 combinations of move sequences, but just eight combinations of resulting maps. Try the spare-site case and compare the two endings.</p>
     </article>
   </div>
+  <div class="lessons continuation">
+    <article>
+      <div class="overline">A second experiment</div>
+      <h2>When can agents share a search?</h2>
+      <p>Imagine two agents working backward from the selected target. One will stop after the prefix you give it. The other will add one final arrow. Could any prefix make exactly one of them succeed?</p>
+      <p>Keep only possible final destinations in each row. A dash means the token would finish somewhere else. For this tournament, identical rows always accept the same prefixes. An ending that loses either destination can never work.</p>
+      <p>There are 3,006 different maps on the five sites reachable by a word, including the empty word. For one target, 181 classes of endings suffice. The proof shows that no smaller classification preserves every possible completion.</p>
+    </article>
+    <article>
+      <div class="match"><label for="ending">Last arrow</label><select class="numbers" id="ending"></select></div>
+      <div id="views" class="values"></div>
+      <div aria-live="polite">
+        <h3 id="viewTitle"></h3>
+        <p id="viewReason"></p>
+        <p class="mono" id="viewWord"></p>
+      </div>
+      <p>Try <button id="sameEnd">Same decision</button> <button id="liveEnd">Two live endings</button> <button id="deadEnd">Lost destination</button></p>
+    </article>
+  </div>
   <div class="lab" data-lab="route"></div>
 </section>
 <section id="maps" class="demo" hidden>

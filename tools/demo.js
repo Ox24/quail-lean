@@ -69,7 +69,7 @@ function lab(key,title,description){
   };
   return next=>{code.textContent="python witness-census.pyz prove '"+next+"'"}
 }
-const setRouteGoal=lab("route","Check this route in Lean","The command below constructs a route for the selected target and checks its length against six. For the infinite theorem, run <code>python witness-census.pyz prove --example RankTwo</code>. Add <code>--codex</code> to request three fresh proposals. <a href='"+repo+"/blob/v1.1.0/data/goals/RankTwoReplay.lean'>Read the checked worker proof</a>.");
+const setRouteGoal=lab("route","Count shortest words in Lean","The command asks for a shortest word <code>w</code> and the exact number <code>k</code> of shortest words. Lean checks both. The ending comparison uses <code>--example Horizon</code>. For the infinite theorem, run <code>python witness-census.pyz prove --example RankTwo</code>. Add <code>--codex</code> to request three fresh proposals. <a href='"+repo+"/blob/v1.1.0/data/goals/RankTwoReplay.lean'>Read the checked worker proof</a>.");
 const setMapGoal=lab("cycle","Ask for this exact map","The flag <code>true</code> requires all letters. A proof compares the word with every legal competitor, including much longer words. For an impossible target the tool can prove the negation.");
 const setProfileGoal=lab("profile","Prove the minimum for this profile","The goal requests a shortest full word with the selected number of cycles and period. The budget slider is a comparison, so it does not change this minimum.");
 function updateProfileGoal(){setProfileGoal("∃ w, Optimal 17 12 "+selected.a+" "+selected.q+" w")}
@@ -92,19 +92,56 @@ function svgText(x,y,t,size=15,fill="#18363c",bold=600){
 }
 // Manual mode explores the actual transformation graph without a lookup table.
 const legal=digits(5).flatMap(x=>[1,2].map(d=>[x,(x+d)%5]));
-function shortestFinish(state,goal){
-  const queue=[[state,[]]],seen=new Set([state.join("")]);
+function shortestFinish(state,goal,extra=null){
+  const first=state.join(""),win=goal.join("");
+  const queue=[[state,[]]],seen=new Map([[first,{depth:0,count:1}]]);
   for(let k=0;k<queue.length;k++){
-    const [image,word]=queue[k];
-    if(image.join("")===goal.join(""))return {word,visited:k+1};
+    const [image,word]=queue[k], key=image.join(""),info=seen.get(key);
+    const ok=key===win,other=extra&&image.map(x=>x===extra[0]?extra[1]:x).join("")===win;
+    if(extra?ok!==other:ok)return {word,visited:k+1,count:info.count,first:ok};
     for(const [a,b] of legal){
-      const next=image.map(x=>x===a?b:x),id=next.join("");
-      if(seen.has(id))continue;
-      queue.push([next,word.concat([[a,b]])]);seen.add(id)
+      const next=image.map(x=>x===a?b:x),id=next.join(""),node=seen.get(id);
+      if(node){
+        if(node.depth===info.depth+1)node.count+=info.count;
+      }else{
+        queue.push([next,word.concat([[a,b]])]);seen.set(id,{depth:info.depth+1,count:info.count})
+      }
     }
   }
-  return {word:null,visited:seen.size}
+  return {word:null,visited:seen.size,count:0}
 }
+for(const [i,[a,b]] of legal.entries()){
+  $("ending").append(new Option(a+" → "+b,String(i)))
+}
+function views(){
+  const extra=legal[+$("ending").value], d=dest(target);
+  const a=digits(5),b=act(5,[extra],1);
+  function marked(label,state){
+    return cell(label,state.map(x=>d.includes(x)?
+      '<div style="background:'+paint(target,x)+';color:white">'+x+'</div>':"<div>–</div>"))
+  }
+  $("views").innerHTML=numrow("Site",a)+marked("Stop",a)+marked("Extra",b);
+  const same=!d.includes(extra[0])&&!d.includes(extra[1]);
+  const dead=d.includes(extra[0]);
+  const diff=same?null:shortestFinish(a,target,extra);
+  if(!same&&!diff.word)throw Error("Missing distinguishing prefix");
+  show("viewTitle",same?"Both endings accept the same prefixes":dead?"The extra arrow loses site "+extra[0]:"Both can work, on different prefixes");
+  const why=same?"The arrow only moves tokens between two non-target sites. Merge these endings and keep the cheaper one.":
+    (dead?"No token can end at "+extra[0]+" with that arrow last. ":"The extra arrow can deliver tokens to "+extra[1]+". ")+
+    "The shortest prefix that distinguishes these endings takes "+diff.word.length+" moves. "+
+    (diff.first?"Stopping succeeds.":"Only the extra arrow succeeds.");
+  show("viewReason",why);
+  show("viewWord",same?"":diff.word.map(([x,y])=>x+"→"+y).join("  ·  "))
+}
+function chooseEnd(test){
+  const d=dest(target);
+  $("ending").value=String(legal.findIndex(([i,j])=>test(d.includes(i),d.includes(j))));
+  views()
+}
+$("ending").onchange=views;
+$("sameEnd").onclick=()=>chooseEnd((x,y)=>!x&&!y);
+$("liveEnd").onclick=()=>chooseEnd((x,y)=>!x&&y);
+$("deadEnd").onclick=()=>chooseEnd(x=>x);
 let hand=null,hint=null;
 function manualUpdate(){
   const k=hand.length;
@@ -120,7 +157,7 @@ function manualUpdate(){
   const best=dataset.routes[routeKey].best;
   show("routeHeadline",!left?"These groups cannot separate":solved?(k===best?"A shortest solution":"All targets reached"):left.length+" move"+(left.length===1?"":"s")+" still needed");
   show("routeReason",!left?"Two tokens with different destinations now share a site. Every remaining move keeps them together. Undo the last merge or reset.":solved?"You used "+k+" moves. The minimum from the original position is "+best+".":
-    "A breadth-first search from here visited "+result.visited.toLocaleString("en-US")+" maps. "+(k+left.length===best?"A shortest route is still possible.":"Your best possible finish now costs "+(k+left.length)+" moves in total."));
+    "From here, "+result.count.toLocaleString("en-US")+(result.count===1?" shortest finish exists. ":" shortest finishes exist. ")+"The search examined "+result.visited.toLocaleString("en-US")+" maps. "+(k+left.length===best?"A shortest route is still possible.":"Your best possible finish now costs "+(k+left.length)+" moves in total."));
   const path=hand.map(([x,y])=>x+"→"+y);
   show("routeAccounting",path.length?"Your route so far   "+path.join("  ·  "):"Choose an arrow below the diagram. Each button moves every token at its source. Select Make a best move for a step from the shortest remaining route.");
   show("moveText",!k?"Try to reach the colored sites without merging tokens of different colors.":solved?"All five tokens now match the target.":!left?"This position cannot reach the requested map.":"Last move   "+path.at(-1)+". Follow the token colors to their destinations.")
@@ -194,10 +231,11 @@ function routeShow(){
   show("routeMin",row.best);show("routeActual",size);
   show("routeHeadline",row.best===6?"Five moves fall short":row.best===size?"A shortest route":"A shorter route exists");
   const why=row.best===6?"An exhaustive search reaches this map for the first time at move six.":row.best===size?"This route attains the exact minimum found by exhaustive search.":"The general construction uses one extra move here. It guarantees a bound for every map.";
-  show("routeReason",why+" "+(row.worker?"Compare the saved proposal with the shortest ending found by search.":"At least one root can finish directly, so no worker puzzle is needed."));
+  show("routeReason",why+" "+row.count.toLocaleString("en-US")+(row.count===1?" word attains the minimum. ":" words attain the minimum. ")+(row.worker?"Compare the saved proposal with the shortest ending found by search.":"At least one root can finish directly, so no worker puzzle is needed."));
   const end=route.suffix.length,pre=route.prefix.length;
   show("routeAccounting","The last "+end+" moves alone solve "+route.seeds.length+" inputs "+array(route.seeds)+", including roots "+array(route.roots)+". "+(pre?"Gathering "+pre+" more input"+(pre===1?"":"s")+" first gives "+pre+" + "+end+" = "+size+" moves.":"No gathering is needed."));
-  setRouteGoal("∃ w, Tournament.Routes "+array(target)+" w");
+  setRouteGoal("∃ w k, Directed.Optimum ["+legal.map(([x,y])=>"("+x+","+y+")").join(", ")+"] "+array(target)+" w k");
+  chooseEnd(x=>x);
   if(hand){$("solverToggle").hidden=true;manualUpdate();return}
   routePlayer.load(route.prefix.concat(route.suffix).map(([x,y])=>x+"→"+y),pre)
 }

@@ -11,6 +11,7 @@ from census.probes import decode, plan
 from census.runtime import pack
 from census.maps import solve_map
 from census.tournament import circle_word
+from census.directed import search as directed_search
 from tools.check_tournaments import distances, targets, verify as verify_route
 
 
@@ -64,7 +65,10 @@ def interactive():
     minimum = distances(5, arcs)
     routes = {}
     for table in targets(5):
-        row = {"best": minimum[table]}
+        shortest = directed_search(arcs, table)
+        if shortest["length"] != minimum[table]:
+            raise ArithmeticError("Forward and backward distances disagree")
+        row = {"best": minimum[table], "count": shortest["count"]}
         for key, chosen in (("local", None), ("worker", words)):
             result = circle_word(table, chosen)
             if chosen and result["case"] == "direct":
