@@ -1,0 +1,194 @@
+{
+  "census": {
+    "coincide": {
+      "actions": 2,
+      "by_length": {
+        "4": 2,
+        "5": 2
+      },
+      "credit_sets": 2,
+      "fixed_budget": 0,
+      "words": 4
+    },
+    "return": {
+      "actions": 2,
+      "by_length": {
+        "4": 2,
+        "5": 2
+      },
+      "credit_sets": 2,
+      "fixed_budget": 0,
+      "words": 4
+    },
+    "separate": {
+      "actions": 2,
+      "by_length": {
+        "4": 3,
+        "5": 63,
+        "6": 72
+      },
+      "credit_sets": 2,
+      "fixed_budget": 0,
+      "words": 138
+    }
+  },
+  "circulants": [
+    {
+      "cases": {},
+      "constructed": 0,
+      "distances": {
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 3,
+        "6": 3
+      },
+      "expanded_worker_plans": 0,
+      "gaps": {},
+      "lengths": {},
+      "n": 3
+    },
+    {
+      "cases": {
+        "coincide": 5,
+        "direct": 280,
+        "return": 10,
+        "separate": 5
+      },
+      "constructed": 300,
+      "distances": {
+        "3": 40,
+        "4": 100,
+        "5": 110,
+        "6": 50
+      },
+      "expanded_worker_plans": 20,
+      "gaps": {
+        "0": 290,
+        "1": 10
+      },
+      "lengths": {
+        "3": 40,
+        "4": 97,
+        "5": 106,
+        "6": 57
+      },
+      "n": 5
+    },
+    {
+      "cases": {
+        "coincide": 14,
+        "direct": 2583,
+        "return": 21,
+        "separate": 28
+      },
+      "constructed": 2646,
+      "distances": {
+        "5": 378,
+        "6": 1064,
+        "7": 1008,
+        "8": 196
+      },
+      "expanded_worker_plans": 63,
+      "gaps": {
+        "0": 2567,
+        "1": 79
+      },
+      "lengths": {
+        "5": 378,
+        "6": 1041,
+        "7": 975,
+        "8": 252
+      },
+      "n": 7
+    },
+    {
+      "cases": {
+        "coincide": 27,
+        "direct": 18216,
+        "return": 36,
+        "separate": 81
+      },
+      "constructed": 18360,
+      "distances": {},
+      "expanded_worker_plans": 144,
+      "gaps": {},
+      "lengths": {
+        "10": 946,
+        "7": 3132,
+        "8": 8114,
+        "9": 6168
+      },
+      "n": 9
+    },
+    {
+      "cases": {
+        "coincide": 44,
+        "direct": 112255,
+        "return": 55,
+        "separate": 176
+      },
+      "constructed": 112530,
+      "distances": {},
+      "expanded_worker_plans": 275,
+      "gaps": {},
+      "lengths": {
+        "10": 52749,
+        "11": 34335,
+        "12": 3226,
+        "9": 22220
+      },
+      "n": 11
+    },
+    {
+      "cases": {
+        "coincide": 65,
+        "direct": 638352,
+        "return": 78,
+        "separate": 325
+      },
+      "constructed": 638820,
+      "distances": {},
+      "expanded_worker_plans": 468,
+      "gaps": {},
+      "lengths": {
+        "11": 138918,
+        "12": 308608,
+        "13": 181056,
+        "14": 10238
+      },
+      "n": 13
+    }
+  ],
+  "tournaments": [
+    {
+      "labelled": 8,
+      "maxima": {
+        "6": 2
+      },
+      "n": 3,
+      "strong": 2
+    },
+    {
+      "labelled": 64,
+      "maxima": {
+        "8": 24
+      },
+      "n": 4,
+      "strong": 24
+    },
+    {
+      "labelled": 1024,
+      "maxima": {
+        "11": 120,
+        "6": 24,
+        "7": 120,
+        "8": 160,
+        "9": 120
+      },
+      "n": 5,
+      "strong": 544
+    }
+  ]
+}

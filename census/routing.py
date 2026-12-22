@@ -2,6 +2,7 @@
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+import subprocess
 
 from . import codex
 from .runtime import digest, pack
@@ -73,7 +74,7 @@ def propose(puzzle):
     try:
         word, model = codex.request(puzzle.prompt(), "word", codex.WORD)
         return {"word": word, "model": model}
-    except (OSError, ValueError, RuntimeError, TimeoutError) as error:
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         return {"error": type(error).__name__}
 
 

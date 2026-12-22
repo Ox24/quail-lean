@@ -1,0 +1,30 @@
+{
+  "coincide": {
+    "model": "gpt-6.3-astra",
+    "word": [
+      3,
+      5,
+      0,
+      3
+    ]
+  },
+  "return": {
+    "model": "gpt-6.3-astra",
+    "word": [
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  "separate": {
+    "model": "gpt-6.3-astra",
+    "word": [
+      5,
+      3,
+      6,
+      0,
+      4
+    ]
+  }
+}
